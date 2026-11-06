@@ -28,7 +28,6 @@ node tools/seed/seed.mjs
 ```bash
 flutter build web --dart-define=USE_EMULATOR=true
 ```
-실제 프로젝트로 실행할 때는 에뮬레이터 없이 아래처럼 빌드한다. 규칙을 바꾸면 `deploy --only firestore:rules`로 따로 배포한다.```bashflutter run --dart-define-from-file=dart_defines.json```
 
 ```bash
 npx -y http-server build/web -p 5173 -s -c-1
@@ -37,6 +36,7 @@ npx -y http-server build/web -p 5173 -s -c-1
 - 웹 디버그 서버(`flutter run -d web-server`)는 재접속 시 멈추는 일이 있어 릴리스 빌드로 확인한다.
 - `USE_EMULATOR`로 빌드하면 웹에서 세션이 저장되지 않아 새로고침 시 로그아웃된다. 저장된 세션이 실제 Auth 서버를 호출하는 문제를 막기 위한 것이다.
 - 에뮬레이터 데이터는 재시작하면 사라진다.
+- 실제 프로젝트 실행: `flutter run --dart-define-from-file=dart_defines.json`. 규칙을 바꾸면 `npx -y firebase-tools@latest deploy --only firestore:rules`로 따로 배포한다.
 - Android 확인: `flutter build apk --debug --dart-define=USE_EMULATOR=true --dart-define-from-file=dart_defines.json` 후 설치한다. 큐넷은 CORS 때문에 웹에서는 항상 실패 화면이 나온다.
 - 에셋 재생성: `bash scripts/export_fx.sh`. 신규 이펙트 원본은 `fx_src/`에 둔다.
 - 시드는 기본적으로 로컬 에뮬레이터로 간다. 실제 프로젝트에 넣을 때만 `GOOGLE_APPLICATION_CREDENTIALS`에 서비스 계정 키 경로를 지정한다. 시드는 문서를 덮어쓰기만 하고 지우지 않는다.
