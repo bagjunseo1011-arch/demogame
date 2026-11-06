@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/game_rules.dart';
@@ -39,6 +40,9 @@ class StudyQuestApp extends ConsumerWidget {
     return MaterialApp.router(
       title: '스터디 퀘스트',
       theme: pixelTheme,
+      locale: const Locale('ko'),
+      supportedLocales: const [Locale('ko')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
     );

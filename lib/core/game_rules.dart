@@ -3,6 +3,9 @@ const useEmulator = bool.fromEnvironment('USE_EMULATOR');
 
 /// Every tunable number in the game lives here. See docs/BUILD_PLAN.md.
 abstract final class GameRules {
+  static const defaultTargetLevel = 10;
+  static const maxTargetLevel = 99;
+
   static const startLevel = 1;
   static const startExp = 0;
   static const startGold = 0;
@@ -12,6 +15,10 @@ abstract final class GameRules {
   static const startAtk = 10;
   static const startDef = 5;
   static const startSpd = 5;
+
+  static const questSize = 10;
+  static const questClearScore = 6;
+  static const reviewPerQuest = 3;
 
   // Battle stage, in art pixels.
   static const stageWidth = 180;

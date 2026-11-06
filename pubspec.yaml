@@ -12,8 +12,11 @@ dependencies:
   firebase_core: ^5.1.0
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_riverpod: ^3.4.3
   go_router: ^18.1.3
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

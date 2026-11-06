@@ -8,6 +8,11 @@ import '../features/auth/login_screen.dart';
 import '../features/character/create_character_screen.dart';
 import '../features/character/user_profile.dart';
 import '../features/debug/battle_preview_screen.dart';
+import '../features/exam/exam_form_screen.dart';
+import '../features/quest/quest_screen.dart';
+import '../features/quest/quiz_screen.dart';
+import '../features/quest/result_screen.dart';
+import '../features/quest/wrong_notes_screen.dart';
 import '../fx/pixel_fx.dart';
 import 'game_rules.dart';
 import 'theme.dart';
@@ -54,6 +59,20 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const _SplashScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/exam/new', builder: (_, _) => const ExamFormScreen()),
+      GoRoute(
+        path: '/quest/play/:date',
+        builder: (_, state) => QuizScreen(date: state.pathParameters['date']!),
+      ),
+      GoRoute(
+        path: '/quest/result/:date',
+        builder: (_, state) =>
+            ResultScreen(date: state.pathParameters['date']!),
+      ),
+      GoRoute(
+        path: '/quest/wrong',
+        builder: (_, _) => const WrongNotesScreen(),
+      ),
       GoRoute(
         path: '/create',
         builder: (_, _) => const CreateCharacterScreen(),
@@ -66,7 +85,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
-          _tab('/quest', const _Placeholder('퀘스트는 다음 단계에서 열립니다.')),
+          _tab('/quest', const QuestScreen()),
           _tab('/battle', const _BattleTab()),
           _tab('/character', const _CharacterTab()),
         ],

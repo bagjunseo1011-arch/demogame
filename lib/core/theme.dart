@@ -8,6 +8,9 @@ const pixelText = Color(0xFFE8E4F2);
 const pixelDim = Color(0xFFA8A2BC);
 const pixelRed = Color(0xFFEC7A5A);
 
+/// Questions and explanations: sentences need more room than UI labels.
+const readingText = TextStyle(fontSize: 16, height: 1.5);
+
 const _square = RoundedRectangleBorder(
   side: BorderSide(color: pixelLine, width: 2),
 );
@@ -28,6 +31,8 @@ final pixelTheme = ThemeData(
   colorScheme: const ColorScheme.dark(
     primary: pixelGold,
     onPrimary: pixelBg,
+    secondaryContainer: pixelLine,
+    onSecondaryContainer: pixelGold,
     surface: pixelPanel,
     onSurface: pixelText,
     error: pixelRed,

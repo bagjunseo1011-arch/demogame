@@ -12,3 +12,6 @@ node_modules/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# API keys
+dart_defines.json

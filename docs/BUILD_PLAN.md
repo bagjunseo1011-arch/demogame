@@ -4,17 +4,25 @@
 
 ## 현재 상태 (2026-11-06)
 
-- Phase 0, 1 완료. 다음은 Phase 2.
+- Phase 0, 1, 2, 3 완료. 다음은 Phase 4.
 - 패키지명은 `com.studyquest.app`.
-- git 저장소만 초기화했고 커밋과 원격은 없다. 커밋은 사용자가 요청할 때만 한다.
+- 원격은 `bagjunseo1011-arch/demogame`이고 `main`에 Phase 1까지 올라가 있다. Phase 2, 3은 미커밋이다. 커밋은 사용자가 요청할 때만 한다.
+- `seed/questions.json`의 100문제는 초안이다. 정답과 해설은 사용자 검수 전이다.
 - 실제 Firebase 프로젝트 없이 로컬 에뮬레이터(`demo-studyquest`)로 개발 중이다. `lib/firebase_options.dart`는 임시값이다.
-- 설치됨: Flutter, Dart, Node, git, Java. 없음: Android SDK, adb, 전역 Firebase CLI, FlutterFire CLI.
-- 연결 가능한 기기: Windows, Chrome, Edge. Android 기기와 에뮬레이터는 없다.
+- 설치됨: Flutter, Dart, Node, git, Java, Android SDK. 없음: 전역 Firebase CLI, FlutterFire CLI.
+- Android 에뮬레이터 이름은 `Medium_Phone_API_37.0`이다.
+- 큐넷 키는 gitignore된 `dart_defines.json`에 있다.
 
 ## 로컬 실행
 
 ```bash
 npx -y firebase-tools@latest emulators:start --project demo-studyquest
+```
+
+에뮬레이터를 켤 때마다 문제를 다시 적재한다. 처음 한 번은 `tools/seed`에서 `npm install`을 실행한다.
+
+```bash
+node tools/seed/seed.mjs
 ```
 
 ```bash
@@ -28,7 +36,9 @@ npx -y http-server build/web -p 5173 -s -c-1
 - 웹 디버그 서버(`flutter run -d web-server`)는 재접속 시 멈추는 일이 있어 릴리스 빌드로 확인한다.
 - `USE_EMULATOR`로 빌드하면 웹에서 세션이 저장되지 않아 새로고침 시 로그아웃된다. 저장된 세션이 실제 Auth 서버를 호출하는 문제를 막기 위한 것이다.
 - 에뮬레이터 데이터는 재시작하면 사라진다.
+- Android 확인: `flutter build apk --debug --dart-define=USE_EMULATOR=true --dart-define-from-file=dart_defines.json` 후 설치한다. 큐넷은 CORS 때문에 웹에서는 항상 실패 화면이 나온다.
 - 에셋 재생성: `bash scripts/export_fx.sh`. 신규 이펙트 원본은 `fx_src/`에 둔다.
+- 시드는 기본적으로 로컬 에뮬레이터로 간다. 실제 프로젝트에 넣을 때만 `GOOGLE_APPLICATION_CREDENTIALS`에 서비스 계정 키 경로를 지정한다. 시드는 문서를 덮어쓰기만 하고 지우지 않는다.
 
 ## 시작 전 사용자 준비물
 
@@ -207,7 +217,9 @@ iOS 빌드는 Windows에서 검증할 수 없다. iOS는 코드만 호환되게 
 
 - 서버 없이 앱에서 보상을 처리하므로 사용자가 자기 문서를 조작하는 것은 막지 못한다. `questions`의 정답도 앱에서 읽힌다. 과제 범위에서는 허용하고, 출시 시 Cloud Functions로 옮긴다.
 - 날짜는 기기 시계에 의존한다.
+- 큐넷 키는 앱 안에 포함되므로 추출될 수 있다. 무료 개발계정 키라 과제 범위에서는 허용하고, 출시 시 서버로 옮긴다.
 - 전투 중 앱을 종료하면 소모한 에너지는 돌아오지 않는다.
+- 토익 세트는 문법과 어휘를 무작위로 뽑으므로 과목 비율이 매일 달라진다. 과목 보너스에 쏠림이 보이면 Phase 4에서 비율을 고정한다.
 
 ## 계획 변경
 
@@ -222,3 +234,12 @@ Phase를 나누거나 바꾸면 이 파일을 먼저 수정하고 사유를 아�
 | 2026-11-06 | Phase 1을 Firebase 에뮬레이터로 진행 | 실제 프로젝트가 아직 없음 |
 | 2026-11-06 | 주인공 x=46, 몬스터 x=108로 조정 | 공격 준비 자세에서 검이 무대 밖으로 잘림 |
 | 2026-11-06 | 프로필 읽기 실패 시 재시도 화면, 캐릭터 생성은 transaction으로 처리 | 일시적 오류로 기존 프로필을 덮어쓸 수 있음 |
+| 2026-11-06 | 큐넷 일정은 회차별로 병합하고 시작일을 시험일로 사용 | API가 접수기간별로 중복 응답하고, 시험일이 기간으로 제공됨 |
+| 2026-11-06 | 진행 중인 회차를 고르면 오늘 날짜로 등록 | 지난 날짜는 시험일로 등록할 수 없음 |
+| 2026-11-06 | 시험 삭제 기능 추가 | 잘못 등록하면 수정할 방법이 없음 |
+| 2026-11-06 | `quests/{date}`에 `exam`, `reviewIds`, `answers` 추가 | 시험을 바꿔도 세트 유지, 복습 표시, 결과 다시 보기, 풀이 이어 하기에 필요 |
+| 2026-11-06 | 고른 답을 즉시 저장하고 `score` 유무로 제출을 판별 | 뒤로 가기나 앱 종료로 풀던 답이 사라지지 않게 함 |
+| 2026-11-06 | 복습 대상이 아니어도 오답 노트에 있는 문제를 맞히면 삭제 | 문제가 부족해 재출제될 때도 같은 규칙 적용 |
+| 2026-11-06 | 복습 동점은 오래된 오답부터 | wrongCount만으로는 순서가 정해지지 않음 |
+| 2026-11-06 | 문제은행 전체를 세션당 한 번 읽음 | 100문제 규모라 세트 구성, 풀이, 오답 노트가 같은 데이터를 쓰는 편이 단순함 |
+| 2026-11-06 | `ui/quest-complete` 연출은 Phase 4로 유지 | 보상 화면과 함께 들어감 |
