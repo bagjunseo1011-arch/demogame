@@ -1,0 +1,236 @@
+[
+  {
+    "id": "slime",
+    "name": "슬라임",
+    "image": "slime",
+    "hp": 52,
+    "atk": 8,
+    "def": 2,
+    "spd": 3,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "frog",
+    "name": "개구리",
+    "image": "frog",
+    "hp": 64,
+    "atk": 9,
+    "def": 3,
+    "spd": 5,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "snake",
+    "name": "뱀",
+    "image": "snake",
+    "hp": 72,
+    "atk": 10,
+    "def": 3,
+    "spd": 6,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "frog-fierce",
+    "name": "사나운 개구리",
+    "image": "frog",
+    "hp": 78,
+    "atk": 11,
+    "def": 4,
+    "spd": 6,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "snake-venom",
+    "name": "맹독 뱀",
+    "image": "snake",
+    "hp": 86,
+    "atk": 12,
+    "def": 4,
+    "spd": 7,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "boss-slime",
+    "name": "왕관 슬라임",
+    "image": "boss-slime",
+    "hp": 114,
+    "atk": 15,
+    "def": 5,
+    "spd": 6,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": true
+  },
+  {
+    "id": "bat",
+    "name": "박쥐",
+    "image": "bat",
+    "hp": 102,
+    "atk": 13,
+    "def": 5,
+    "spd": 6,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "eyeball",
+    "name": "눈알",
+    "image": "eyeball",
+    "hp": 110,
+    "atk": 14,
+    "def": 6,
+    "spd": 6,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "wisp",
+    "name": "도깨비불",
+    "image": "wisp",
+    "hp": 118,
+    "atk": 15,
+    "def": 6,
+    "spd": 7,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "bat-vampire",
+    "name": "흡혈 박쥐",
+    "image": "bat",
+    "hp": 126,
+    "atk": 15,
+    "def": 7,
+    "spd": 7,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "wisp-pale",
+    "name": "창백한 도깨비불",
+    "image": "wisp",
+    "hp": 136,
+    "atk": 16,
+    "def": 7,
+    "spd": 8,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "boss-golem",
+    "name": "수정 골렘",
+    "image": "boss-golem",
+    "hp": 154,
+    "atk": 15,
+    "def": 8,
+    "spd": 7,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": true
+  },
+  {
+    "id": "ghost",
+    "name": "유령",
+    "image": "ghost",
+    "hp": 124,
+    "atk": 16,
+    "def": 8,
+    "spd": 8,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "jellyfish",
+    "name": "해파리",
+    "image": "jellyfish",
+    "hp": 136,
+    "atk": 16,
+    "def": 8,
+    "spd": 8,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "flying-skull",
+    "name": "불타는 해골",
+    "image": "flying-skull",
+    "hp": 142,
+    "atk": 16,
+    "def": 9,
+    "spd": 9,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "ghost-vengeful",
+    "name": "원한의 유령",
+    "image": "ghost",
+    "hp": 144,
+    "atk": 16,
+    "def": 9,
+    "spd": 9,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "skull-blazing",
+    "name": "타오르는 해골",
+    "image": "flying-skull",
+    "hp": 152,
+    "atk": 16,
+    "def": 10,
+    "spd": 10,
+    "pattern": {
+      "heavyEvery": 3
+    },
+    "boss": false
+  },
+  {
+    "id": "boss-wraith",
+    "name": "폐허의 망령",
+    "image": "boss-wraith",
+    "hp": 200,
+    "atk": 13,
+    "def": 10,
+    "spd": 10,
+    "pattern": {
+      "heavyEvery": 2
+    },
+    "boss": true
+  }
+]

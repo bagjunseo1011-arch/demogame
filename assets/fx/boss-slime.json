@@ -1,0 +1,1623 @@
+{
+ "frames": [
+  {
+   "filename": "boss-slime 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 1",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 2",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 3",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 4",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 5",
+   "frame": {
+    "x": 580,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 6",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 7",
+   "frame": {
+    "x": 812,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 8",
+   "frame": {
+    "x": 928,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 9",
+   "frame": {
+    "x": 0,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 10",
+   "frame": {
+    "x": 116,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 11",
+   "frame": {
+    "x": 232,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 12",
+   "frame": {
+    "x": 348,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 13",
+   "frame": {
+    "x": 464,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 14",
+   "frame": {
+    "x": 580,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 15",
+   "frame": {
+    "x": 696,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 16",
+   "frame": {
+    "x": 812,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 17",
+   "frame": {
+    "x": 928,
+    "y": 112,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 18",
+   "frame": {
+    "x": 0,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 19",
+   "frame": {
+    "x": 116,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 20",
+   "frame": {
+    "x": 232,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 21",
+   "frame": {
+    "x": 348,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 22",
+   "frame": {
+    "x": 464,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 23",
+   "frame": {
+    "x": 580,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 24",
+   "frame": {
+    "x": 696,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 25",
+   "frame": {
+    "x": 812,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 26",
+   "frame": {
+    "x": 928,
+    "y": 224,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 27",
+   "frame": {
+    "x": 0,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 28",
+   "frame": {
+    "x": 116,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 29",
+   "frame": {
+    "x": 232,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 30",
+   "frame": {
+    "x": 348,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 31",
+   "frame": {
+    "x": 464,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 32",
+   "frame": {
+    "x": 580,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 33",
+   "frame": {
+    "x": 696,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 34",
+   "frame": {
+    "x": 812,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 35",
+   "frame": {
+    "x": 928,
+    "y": 336,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 36",
+   "frame": {
+    "x": 0,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 37",
+   "frame": {
+    "x": 116,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 38",
+   "frame": {
+    "x": 232,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 39",
+   "frame": {
+    "x": 348,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 40",
+   "frame": {
+    "x": 464,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 41",
+   "frame": {
+    "x": 580,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 42",
+   "frame": {
+    "x": 696,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 43",
+   "frame": {
+    "x": 812,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 44",
+   "frame": {
+    "x": 928,
+    "y": 448,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 45",
+   "frame": {
+    "x": 0,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 46",
+   "frame": {
+    "x": 116,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 47",
+   "frame": {
+    "x": 232,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 48",
+   "frame": {
+    "x": 348,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 49",
+   "frame": {
+    "x": 464,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 50",
+   "frame": {
+    "x": 580,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 51",
+   "frame": {
+    "x": 696,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 52",
+   "frame": {
+    "x": 812,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 53",
+   "frame": {
+    "x": 928,
+    "y": 560,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 54",
+   "frame": {
+    "x": 0,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 55",
+   "frame": {
+    "x": 116,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 56",
+   "frame": {
+    "x": 232,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 57",
+   "frame": {
+    "x": 348,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 58",
+   "frame": {
+    "x": 464,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 59",
+   "frame": {
+    "x": 580,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 60",
+   "frame": {
+    "x": 696,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 61",
+   "frame": {
+    "x": 812,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 62",
+   "frame": {
+    "x": 928,
+    "y": 672,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 63",
+   "frame": {
+    "x": 0,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 64",
+   "frame": {
+    "x": 116,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 65",
+   "frame": {
+    "x": 232,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 66",
+   "frame": {
+    "x": 348,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 67",
+   "frame": {
+    "x": 464,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 68",
+   "frame": {
+    "x": 580,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 69",
+   "frame": {
+    "x": 696,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 70",
+   "frame": {
+    "x": 812,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-slime 71",
+   "frame": {
+    "x": 928,
+    "y": 784,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 112
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "boss-slime.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1044,
+   "h": 896
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "boss-slime",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/boss-slime",
+   "name": "Crowned slime",
+   "fps": 30,
+   "loop": true,
+   "frames": 72,
+   "frameSize": [
+    116,
+    112
+   ],
+   "pivot": [
+    58,
+    100
+   ],
+   "columns": 9
+  }
+ }
+}

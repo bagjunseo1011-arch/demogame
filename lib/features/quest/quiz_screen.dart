@@ -42,7 +42,7 @@ class _QuizState extends State<_Quiz> {
     try {
       await submitQuest(widget.quest, widget.questions, _answers);
       if (mounted) {
-        context.pushReplacement('/quest/result/${widget.quest.date}');
+        context.pushReplacement('/quest/result/${widget.quest.date}?fresh=1');
       }
     } catch (_) {
       if (!mounted) return;

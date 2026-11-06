@@ -33,7 +33,7 @@
 | 강공격 | `melee/heavy-cleave` | 78 | 220x128 | 약 2.6초. 대검으로 바뀌는 점은 감수 | ✅ |
 | 방어 | `impacts/shield-block` | 34 | 148x104 | 몬스터 타격 시 재생 | ✅ |
 | 포션 | `holy/heal` | 58 | 80x104 | | ✅ |
-| 레벨업 | `ui/level-up` | 97 | 176x138 | 결과 화면에서 재생 | ✅ |
+| 레벨업 | `ui/level-up` | 109 | 188x150 | 결과 화면에서 재생. 외형별 act 시트 | ✅ |
 | 패배 | `spawn/shatter-death` | 100 | 172x96 | 얼음 연출 | ✅ |
 
 ### 주인공 외형
@@ -58,23 +58,23 @@ Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
 | 1 초원 | 뱀 | `critters/snake` | 136x56 | 얇아서 존재감이 약함 | ✅ |
 | 2 동굴 | 박쥐 | `critters/bat` | 112x80 | 프레임 안에서 움직임 | ✅ |
 | 2 동굴 | 눈알 | `critters/eyeball` | 96x108 | | ✅ |
-| 2 동굴 | 도깨비불 | `critters/wisp` | 128x104 | | ⬜ |
+| 2 동굴 | 도깨비불 | `critters/wisp` | 128x104 | | ✅ |
 | 3 폐허 | 유령 | `critters/ghost` | 96x100 | | ✅ |
 | 3 폐허 | 불타는 해골 | `critters/flying-skull` | 96x132 | 존재감이 가장 강함 | ✅ |
-| 3 폐허 | 해파리 | `critters/jellyfish` | 96x120 | 수중 느낌이라 교체 가능 | ⬜ |
+| 3 폐허 | 해파리 | `critters/jellyfish` | 96x120 | 수중 느낌이라 교체 가능 | ✅ |
 
 월드 2·3의 이름은 기획서에 없어서 "동굴", "폐허"는 제안값이다. 필요하면 팔레트 변형을 추가한다.
 
-**보스 4종은 신규 제작한다:** 월드 보스 3종 + D-day 보스. `critters`에 보스 체급 이펙트가 없다.
+**월드 보스 3종은 `fx_src/critters/boss-slime`, `boss-golem`, `boss-wraith`로 제작했다.** 보스는 뒤집지 않고 그대로 그린다. D-day 보스는 Phase 6에서 만든다.
 
 ## 전투 이펙트 (주인공/몬스터 위에 겹침)
 
 | 상황 | 소스 | 비고 | 확인 |
 |---|---|---|---|
-| 몬스터 일반 공격 피격 | `impacts/hit-spark` | | ⬜ |
-| 몬스터 강공격 피격 | `impacts/crit-hit` | 216x136 | ⬜ |
+| 일반 공격 피격 | `impacts/hit-spark` | | ✅ |
+| 강공격 피격 | `impacts/crit-hit` | 216x136 | ✅ |
 | 몬스터 등장 | `spawn/poof` | | ⬜ |
-| 몬스터 처치 | `spawn/poof` + 페이드, 또는 `spawn/coin-drop` | | ⬜ |
+| 몬스터 처치 | `spawn/poof` | | ✅ |
 | 데미지 숫자 | Flutter 텍스트 | 명세의 `Stack` + `AnimatedOpacity` | ✅ |
 
 ## 결과·보상 연출
@@ -82,8 +82,8 @@ Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
 | 상황 | 소스 | 옵션 | 확인 |
 |---|---|---|---|
 | 퀘스트 클리어 | `ui/quest-complete` | 기본 | ✅ |
-| 전투 승리 | `ui/quest-complete` | `{"text":"VICTORY!"}` | ✅ 원본 확인, 옵션 시안은 ⬜ |
-| 전투 패배 | `ui/quest-complete` | `{"text":"DEFEAT"}` + 어두운 팔레트 | ⬜ |
+| 전투 승리 | `ui/quest-complete` | `{"text":"VICTORY!"}` | ✅ |
+| 전투 패배 | `ui/quest-complete` | `{"text":"DEFEAT"}` + 회색 `palette`, `ribbon` | ✅ |
 | 축하 | `ui/confetti` | | ⬜ |
 | 골드 획득 | `ui/coin-collect` | | ⬜ |
 | 보물상자 | `pickups/chest-open` | 139프레임으로 시트가 큼 | ⬜ |
@@ -119,5 +119,5 @@ HERO_PAL='{"A":"#7fd8e8",...}' node --import file:///<절대경로>/scripts/hero
 
 - 결과는 `assets/fx/<이름>.png`, `.json`으로 복사한다. 쓰는 것만 포함한다.
 - 전 과정을 `scripts/export_fx.sh`에 남긴다.
-- 표본 시트는 60KB~390KB였다. 약 45장 기준 15MB 이내를 목표로 하고, Phase 5 끝에 실측한다.
+- 표본 시트는 60KB~390KB였다. 약 45장 기준 15MB 이내를 목표로 했고, Phase 5 끝 실측은 시트 42장에 12MB다.
 - 프레임이 많은 시트는 화면 진입 시 불러오고 나갈 때 해제한다.

@@ -43,11 +43,19 @@ class PixelFx extends StatefulWidget {
     required this.artWidth,
     required this.artHeight,
     required this.scale,
+    this.origin,
+    this.onDone,
   });
 
   final String name;
   final int artWidth, artHeight;
   final double scale;
+
+  /// Where the sheet's pivot sits in the box; feet at the bottom centre if null.
+  final Offset? origin;
+
+  /// Called once when a one-shot sheet has played through.
+  final VoidCallback? onDone;
 
   @override
   State<PixelFx> createState() => _PixelFxState();
@@ -57,6 +65,7 @@ class _PixelFxState extends State<PixelFx>
     with SingleTickerProviderStateMixin, FrameTicker {
   PixelSheet? _sheet;
   double _t = 0;
+  bool _finished = false;
 
   @override
   void initState() {
@@ -76,7 +85,15 @@ class _PixelFxState extends State<PixelFx>
   }
 
   @override
-  void onTick(double dt) => _t += dt;
+  void onTick(double dt) {
+    final info = _sheet?.info;
+    if (info == null) return;
+    _t += dt;
+    if (!_finished && !info.loop && _t >= info.seconds) {
+      _finished = true;
+      widget.onDone?.call();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,8 +109,8 @@ class _PixelFxState extends State<PixelFx>
                   sheet,
                   sheet.info.frameAt(_t),
                   widget.scale,
-                  widget.artWidth / 2,
-                  widget.artHeight - 2,
+                  widget.origin?.dx ?? widget.artWidth / 2,
+                  widget.origin?.dy ?? widget.artHeight - 2,
                 ),
               ),
             ),

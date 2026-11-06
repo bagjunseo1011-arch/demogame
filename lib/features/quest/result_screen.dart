@@ -1,42 +1,111 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/game_rules.dart';
 import '../../core/theme.dart';
+import '../../fx/pixel_fx.dart';
+import '../auth/auth_providers.dart';
+import '../character/growth.dart';
+import '../character/user_profile.dart';
 import 'quest.dart';
 import 'question_views.dart';
 
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key, required this.date});
+  const ResultScreen({super.key, required this.date, this.fresh = false});
   final String date;
+
+  /// Just submitted, as opposed to reopened: plays the celebration.
+  final bool fresh;
 
   @override
   Widget build(BuildContext context) => QuestLoader(
     date: date,
     builder: (quest, questions) => Scaffold(
       appBar: AppBar(title: const Text('퀘스트 결과')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: Stack(
         children: [
-          _ScoreCard(quest, questions.length),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            onPressed: () => context.push('/quest/wrong'),
-            child: const Text('오답 노트'),
+          ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _ScoreCard(quest, questions.length),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => context.push('/quest/wrong'),
+                child: const Text('오답 노트'),
+              ),
+              for (final (i, question) in questions.indexed) ...[
+                const SizedBox(height: 12),
+                _AnswerCard(
+                  number: i + 1,
+                  question: question,
+                  picked: quest.answers[i],
+                  review: quest.reviewIds.contains(question.id),
+                ),
+              ],
+            ],
           ),
-          for (final (i, question) in questions.indexed) ...[
-            const SizedBox(height: 12),
-            _AnswerCard(
-              number: i + 1,
-              question: question,
-              picked: quest.answers[i],
-              review: quest.reviewIds.contains(question.id),
-            ),
-          ],
+          if (fresh) Positioned.fill(child: _Celebration(quest)),
         ],
       ),
     ),
   );
+}
+
+/// Plays over the result, then gets out of the way. Taps pass through it.
+class _Celebration extends ConsumerStatefulWidget {
+  const _Celebration(this.quest);
+  final Quest quest;
+
+  @override
+  ConsumerState<_Celebration> createState() => _CelebrationState();
+}
+
+class _CelebrationState extends ConsumerState<_Celebration> {
+  int _step = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final quest = widget.quest;
+    final reward = quest.reward;
+    final look = ref.watch(profileProvider).value?.look;
+    if (reward == null ||
+        look == null ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return const SizedBox.shrink();
+    }
+    final steps = [
+      if (quest.cleared)
+        (name: 'quest-complete', w: 204, h: 92, origin: const Offset(102, 46)),
+      if (reward.leveledUp)
+        (
+          name: 'hero_${look}_level-up',
+          w: 188,
+          h: 150,
+          origin: const Offset(94, 120),
+        ),
+    ];
+    if (_step >= steps.length) return const SizedBox.shrink();
+    final step = steps[_step];
+    return IgnorePointer(
+      child: ColoredBox(
+        color: const Color(0xB3000000),
+        child: LayoutBuilder(
+          builder: (context, box) => Center(
+            child: PixelFx(
+              key: ValueKey(step.name),
+              name: step.name,
+              artWidth: step.w,
+              artHeight: step.h,
+              origin: step.origin,
+              scale: artScale(context, box.maxWidth, step.w),
+              onDone: () => setState(() => _step++),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ScoreCard extends StatelessWidget {
@@ -65,9 +134,39 @@ class _ScoreCard extends StatelessWidget {
                   ? '퀘스트 클리어!'
                   : '정답 ${GameRules.questClearScore}개 이상이면 클리어입니다.',
             ),
+            if (quest.reward case final reward?) ...[
+              const SizedBox(height: 12),
+              _RewardList(reward, cleared: quest.cleared),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+class _RewardList extends StatelessWidget {
+  const _RewardList(this.reward, {required this.cleared});
+  final QuestReward reward;
+  final bool cleared;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = [
+      'EXP +${reward.exp}',
+      if (cleared)
+        reward.energy > 0 ? '전투 에너지 +${reward.energy}' : '전투 에너지가 가득 찼습니다.',
+      if (reward.leveledUp) ...[
+        'Lv.${reward.fromLevel} → Lv.${reward.toLevel}',
+        '스탯 포인트 +${reward.statPoints}',
+      ],
+      for (final (i, label) in statLabels.indexed)
+        if (reward.bonus.values[i] > 0) '$label +${reward.bonus.values[i]}',
+      if (cleared) '연속 출석 ${reward.streak}일',
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [for (final line in lines) Text(line)],
     );
   }
 }

@@ -1,0 +1,2019 @@
+{
+ "frames": [
+  {
+   "filename": "boss-wraith 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 1",
+   "frame": {
+    "x": 124,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 2",
+   "frame": {
+    "x": 248,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 3",
+   "frame": {
+    "x": 372,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 4",
+   "frame": {
+    "x": 496,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 5",
+   "frame": {
+    "x": 620,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 6",
+   "frame": {
+    "x": 744,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 7",
+   "frame": {
+    "x": 868,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 8",
+   "frame": {
+    "x": 992,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 9",
+   "frame": {
+    "x": 1116,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 10",
+   "frame": {
+    "x": 1240,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 11",
+   "frame": {
+    "x": 0,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 12",
+   "frame": {
+    "x": 124,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 13",
+   "frame": {
+    "x": 248,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 14",
+   "frame": {
+    "x": 372,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 15",
+   "frame": {
+    "x": 496,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 16",
+   "frame": {
+    "x": 620,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 17",
+   "frame": {
+    "x": 744,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 18",
+   "frame": {
+    "x": 868,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 19",
+   "frame": {
+    "x": 992,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 20",
+   "frame": {
+    "x": 1116,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 21",
+   "frame": {
+    "x": 1240,
+    "y": 142,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 22",
+   "frame": {
+    "x": 0,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 23",
+   "frame": {
+    "x": 124,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 24",
+   "frame": {
+    "x": 248,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 25",
+   "frame": {
+    "x": 372,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 26",
+   "frame": {
+    "x": 496,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 27",
+   "frame": {
+    "x": 620,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 28",
+   "frame": {
+    "x": 744,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 29",
+   "frame": {
+    "x": 868,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 30",
+   "frame": {
+    "x": 992,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 31",
+   "frame": {
+    "x": 1116,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 32",
+   "frame": {
+    "x": 1240,
+    "y": 284,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 33",
+   "frame": {
+    "x": 0,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 34",
+   "frame": {
+    "x": 124,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 35",
+   "frame": {
+    "x": 248,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 36",
+   "frame": {
+    "x": 372,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 37",
+   "frame": {
+    "x": 496,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 38",
+   "frame": {
+    "x": 620,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 39",
+   "frame": {
+    "x": 744,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 40",
+   "frame": {
+    "x": 868,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 41",
+   "frame": {
+    "x": 992,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 42",
+   "frame": {
+    "x": 1116,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 43",
+   "frame": {
+    "x": 1240,
+    "y": 426,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 44",
+   "frame": {
+    "x": 0,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 45",
+   "frame": {
+    "x": 124,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 46",
+   "frame": {
+    "x": 248,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 47",
+   "frame": {
+    "x": 372,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 48",
+   "frame": {
+    "x": 496,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 49",
+   "frame": {
+    "x": 620,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 50",
+   "frame": {
+    "x": 744,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 51",
+   "frame": {
+    "x": 868,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 52",
+   "frame": {
+    "x": 992,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 53",
+   "frame": {
+    "x": 1116,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 54",
+   "frame": {
+    "x": 1240,
+    "y": 568,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 55",
+   "frame": {
+    "x": 0,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 56",
+   "frame": {
+    "x": 124,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 57",
+   "frame": {
+    "x": 248,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 58",
+   "frame": {
+    "x": 372,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 59",
+   "frame": {
+    "x": 496,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 60",
+   "frame": {
+    "x": 620,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 61",
+   "frame": {
+    "x": 744,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 62",
+   "frame": {
+    "x": 868,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 63",
+   "frame": {
+    "x": 992,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 64",
+   "frame": {
+    "x": 1116,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 65",
+   "frame": {
+    "x": 1240,
+    "y": 710,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 66",
+   "frame": {
+    "x": 0,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 67",
+   "frame": {
+    "x": 124,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 68",
+   "frame": {
+    "x": 248,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 69",
+   "frame": {
+    "x": 372,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 70",
+   "frame": {
+    "x": 496,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 71",
+   "frame": {
+    "x": 620,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 72",
+   "frame": {
+    "x": 744,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 73",
+   "frame": {
+    "x": 868,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 74",
+   "frame": {
+    "x": 992,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 75",
+   "frame": {
+    "x": 1116,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 76",
+   "frame": {
+    "x": 1240,
+    "y": 852,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 77",
+   "frame": {
+    "x": 0,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 78",
+   "frame": {
+    "x": 124,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 79",
+   "frame": {
+    "x": 248,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 80",
+   "frame": {
+    "x": 372,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 81",
+   "frame": {
+    "x": 496,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 82",
+   "frame": {
+    "x": 620,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 83",
+   "frame": {
+    "x": 744,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 84",
+   "frame": {
+    "x": 868,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 85",
+   "frame": {
+    "x": 992,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 86",
+   "frame": {
+    "x": 1116,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 87",
+   "frame": {
+    "x": 1240,
+    "y": 994,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 88",
+   "frame": {
+    "x": 0,
+    "y": 1136,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-wraith 89",
+   "frame": {
+    "x": 124,
+    "y": 1136,
+    "w": 124,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 142
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "boss-wraith.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1364,
+   "h": 1278
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "boss-wraith",
+    "from": 0,
+    "to": 89,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/boss-wraith",
+   "name": "Ruin wraith",
+   "fps": 30,
+   "loop": true,
+   "frames": 90,
+   "frameSize": [
+    124,
+    142
+   ],
+   "pivot": [
+    62,
+    126
+   ],
+   "columns": 11
+  }
+ }
+}

@@ -1,0 +1,1887 @@
+{
+ "frames": [
+  {
+   "filename": "boss-golem 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 1",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 2",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 3",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 4",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 5",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 6",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 7",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 8",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 9",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 10",
+   "frame": {
+    "x": 0,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 11",
+   "frame": {
+    "x": 120,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 12",
+   "frame": {
+    "x": 240,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 13",
+   "frame": {
+    "x": 360,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 14",
+   "frame": {
+    "x": 480,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 15",
+   "frame": {
+    "x": 600,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 16",
+   "frame": {
+    "x": 720,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 17",
+   "frame": {
+    "x": 840,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 18",
+   "frame": {
+    "x": 960,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 19",
+   "frame": {
+    "x": 1080,
+    "y": 130,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 20",
+   "frame": {
+    "x": 0,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 21",
+   "frame": {
+    "x": 120,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 22",
+   "frame": {
+    "x": 240,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 23",
+   "frame": {
+    "x": 360,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 24",
+   "frame": {
+    "x": 480,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 25",
+   "frame": {
+    "x": 600,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 26",
+   "frame": {
+    "x": 720,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 27",
+   "frame": {
+    "x": 840,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 28",
+   "frame": {
+    "x": 960,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 29",
+   "frame": {
+    "x": 1080,
+    "y": 260,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 30",
+   "frame": {
+    "x": 0,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 31",
+   "frame": {
+    "x": 120,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 32",
+   "frame": {
+    "x": 240,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 33",
+   "frame": {
+    "x": 360,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 34",
+   "frame": {
+    "x": 480,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 35",
+   "frame": {
+    "x": 600,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 36",
+   "frame": {
+    "x": 720,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 37",
+   "frame": {
+    "x": 840,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 38",
+   "frame": {
+    "x": 960,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 39",
+   "frame": {
+    "x": 1080,
+    "y": 390,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 40",
+   "frame": {
+    "x": 0,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 41",
+   "frame": {
+    "x": 120,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 42",
+   "frame": {
+    "x": 240,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 43",
+   "frame": {
+    "x": 360,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 44",
+   "frame": {
+    "x": 480,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 45",
+   "frame": {
+    "x": 600,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 46",
+   "frame": {
+    "x": 720,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 47",
+   "frame": {
+    "x": 840,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 48",
+   "frame": {
+    "x": 960,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 49",
+   "frame": {
+    "x": 1080,
+    "y": 520,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 50",
+   "frame": {
+    "x": 0,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 51",
+   "frame": {
+    "x": 120,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 52",
+   "frame": {
+    "x": 240,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 53",
+   "frame": {
+    "x": 360,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 54",
+   "frame": {
+    "x": 480,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 55",
+   "frame": {
+    "x": 600,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 56",
+   "frame": {
+    "x": 720,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 57",
+   "frame": {
+    "x": 840,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 58",
+   "frame": {
+    "x": 960,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 59",
+   "frame": {
+    "x": 1080,
+    "y": 650,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 60",
+   "frame": {
+    "x": 0,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 61",
+   "frame": {
+    "x": 120,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 62",
+   "frame": {
+    "x": 240,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 63",
+   "frame": {
+    "x": 360,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 64",
+   "frame": {
+    "x": 480,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 65",
+   "frame": {
+    "x": 600,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 66",
+   "frame": {
+    "x": 720,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 67",
+   "frame": {
+    "x": 840,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 68",
+   "frame": {
+    "x": 960,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 69",
+   "frame": {
+    "x": 1080,
+    "y": 780,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 70",
+   "frame": {
+    "x": 0,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 71",
+   "frame": {
+    "x": 120,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 72",
+   "frame": {
+    "x": 240,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 73",
+   "frame": {
+    "x": 360,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 74",
+   "frame": {
+    "x": 480,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 75",
+   "frame": {
+    "x": 600,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 76",
+   "frame": {
+    "x": 720,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 77",
+   "frame": {
+    "x": 840,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 78",
+   "frame": {
+    "x": 960,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 79",
+   "frame": {
+    "x": 1080,
+    "y": 910,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 80",
+   "frame": {
+    "x": 0,
+    "y": 1040,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 81",
+   "frame": {
+    "x": 120,
+    "y": 1040,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 82",
+   "frame": {
+    "x": 240,
+    "y": 1040,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "boss-golem 83",
+   "frame": {
+    "x": 360,
+    "y": 1040,
+    "w": 120,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 130
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "boss-golem.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1200,
+   "h": 1170
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "boss-golem",
+    "from": 0,
+    "to": 83,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/boss-golem",
+   "name": "Crystal golem",
+   "fps": 30,
+   "loop": true,
+   "frames": 84,
+   "frameSize": [
+    120,
+    130
+   ],
+   "pivot": [
+    60,
+    118
+   ],
+   "columns": 10
+  }
+ }
+}

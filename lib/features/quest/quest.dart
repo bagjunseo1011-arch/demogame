@@ -7,16 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/game_rules.dart';
 import '../auth/auth_providers.dart';
+import '../character/growth.dart';
+import '../character/user_profile.dart';
 import '../exam/exam.dart';
 
-enum Subject {
-  grammar('토익 문법'),
-  vocab('토익 어휘'),
-  engineer('정보처리기사');
-
-  const Subject(this.label);
-  final String label;
-}
+export '../character/growth.dart' show Subject;
 
 /// A questions/{qid} document.
 class Question {
@@ -131,6 +126,7 @@ class Quest {
     required this.answers,
     required this.score,
     required this.cleared,
+    required this.reward,
   });
 
   factory Quest.fromMap(String date, Map<String, dynamic> m) => Quest(
@@ -141,6 +137,10 @@ class Quest {
     answers: (m['answers'] as List).cast<int?>(),
     score: m['score'] as int?,
     cleared: m['cleared'] as bool? ?? false,
+    // Null on quests submitted before rewards existed.
+    reward: m['reward'] == null
+        ? null
+        : QuestReward.fromMap(Map<String, dynamic>.from(m['reward'] as Map)),
   );
 
   static Map<String, dynamic> start(QuestSet set, ExamType exam) => {
@@ -159,6 +159,7 @@ class Quest {
   final List<int?> answers;
   final int? score;
   final bool cleared;
+  final QuestReward? reward;
 
   bool get submitted => score != null;
   int get answeredCount => answers.nonNulls.length;
@@ -233,21 +234,37 @@ Future<void> startQuest({
 void saveDraft(String date, List<int?> answers) =>
     _questsOf(_uid).doc(date).update({'answers': answers}).ignore();
 
-/// Grades once; the transaction keeps a second submit from counting misses twice.
+/// Grades and pays once; the transaction keeps a second submit from counting
+/// misses or rewards twice.
 Future<void> submitQuest(
   Quest quest,
   List<Question> questions,
   List<int?> answers,
 ) {
   final result = gradeQuest(questions, answers);
+  final correct = result.correct.toSet();
+  final bySubject = <Subject, int>{};
+  for (final q in questions.where((q) => correct.contains(q.id))) {
+    bySubject.update(q.subject, (n) => n + 1, ifAbsent: () => 1);
+  }
   final doc = _questsOf(_uid).doc(quest.date);
+  final user = userDoc(_uid);
   final wrong = _wrongOf(_uid);
   return FirebaseFirestore.instance.runTransaction((tx) async {
     if ((await tx.get(doc)).data()?['score'] != null) return;
+    final granted = grantQuestReward(
+      UserProfile.fromMap((await tx.get(user)).data()!),
+      score: result.score,
+      cleared: result.cleared,
+      correctBySubject: bySubject,
+      date: quest.date,
+    );
+    tx.update(user, granted.profile.toMap());
     tx.update(doc, {
       'answers': answers,
       'score': result.score,
       'cleared': result.cleared,
+      'reward': granted.reward.toMap(),
     });
     for (final id in result.wrong) {
       tx.set(wrong.doc(id), {

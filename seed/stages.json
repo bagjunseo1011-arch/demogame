@@ -1,0 +1,254 @@
+[
+  {
+    "id": "w1-1",
+    "world": 1,
+    "order": 1,
+    "monsterIds": [
+      "slime"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 10
+    }
+  },
+  {
+    "id": "w1-2",
+    "world": 1,
+    "order": 2,
+    "monsterIds": [
+      "frog"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 15
+    }
+  },
+  {
+    "id": "w1-3",
+    "world": 1,
+    "order": 3,
+    "monsterIds": [
+      "snake"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 20,
+      "equipment": {
+        "id": "wood-sword",
+        "name": "나무 검",
+        "slot": "weapon",
+        "atk": 2
+      }
+    }
+  },
+  {
+    "id": "w1-4",
+    "world": 1,
+    "order": 4,
+    "monsterIds": [
+      "frog-fierce"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 25
+    }
+  },
+  {
+    "id": "w1-5",
+    "world": 1,
+    "order": 5,
+    "monsterIds": [
+      "snake-venom"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 30
+    }
+  },
+  {
+    "id": "w1-6",
+    "world": 1,
+    "order": 6,
+    "monsterIds": [
+      "boss-slime"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 65,
+      "equipment": {
+        "id": "leather-armor",
+        "name": "가죽 갑옷",
+        "slot": "armor",
+        "def": 2
+      }
+    }
+  },
+  {
+    "id": "w2-1",
+    "world": 2,
+    "order": 1,
+    "monsterIds": [
+      "bat"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 40
+    }
+  },
+  {
+    "id": "w2-2",
+    "world": 2,
+    "order": 2,
+    "monsterIds": [
+      "eyeball"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 45
+    }
+  },
+  {
+    "id": "w2-3",
+    "world": 2,
+    "order": 3,
+    "monsterIds": [
+      "wisp"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 50,
+      "equipment": {
+        "id": "iron-sword",
+        "name": "철 검",
+        "slot": "weapon",
+        "atk": 4
+      }
+    }
+  },
+  {
+    "id": "w2-4",
+    "world": 2,
+    "order": 4,
+    "monsterIds": [
+      "bat-vampire"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 55
+    }
+  },
+  {
+    "id": "w2-5",
+    "world": 2,
+    "order": 5,
+    "monsterIds": [
+      "wisp-pale"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 60
+    }
+  },
+  {
+    "id": "w2-6",
+    "world": 2,
+    "order": 6,
+    "monsterIds": [
+      "boss-golem"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 95,
+      "equipment": {
+        "id": "chain-armor",
+        "name": "사슬 갑옷",
+        "slot": "armor",
+        "def": 4
+      }
+    }
+  },
+  {
+    "id": "w3-1",
+    "world": 3,
+    "order": 1,
+    "monsterIds": [
+      "ghost"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 70
+    }
+  },
+  {
+    "id": "w3-2",
+    "world": 3,
+    "order": 2,
+    "monsterIds": [
+      "jellyfish"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 75
+    }
+  },
+  {
+    "id": "w3-3",
+    "world": 3,
+    "order": 3,
+    "monsterIds": [
+      "flying-skull"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 80,
+      "equipment": {
+        "id": "crystal-sword",
+        "name": "수정 검",
+        "slot": "weapon",
+        "atk": 6
+      }
+    }
+  },
+  {
+    "id": "w3-4",
+    "world": 3,
+    "order": 4,
+    "monsterIds": [
+      "ghost-vengeful"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 85
+    }
+  },
+  {
+    "id": "w3-5",
+    "world": 3,
+    "order": 5,
+    "monsterIds": [
+      "skull-blazing"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 90
+    }
+  },
+  {
+    "id": "w3-6",
+    "world": 3,
+    "order": 6,
+    "monsterIds": [
+      "boss-wraith"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 125,
+      "equipment": {
+        "id": "mithril-armor",
+        "name": "미스릴 갑옷",
+        "slot": "armor",
+        "def": 6
+      }
+    }
+  }
+]

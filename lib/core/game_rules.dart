@@ -20,6 +20,28 @@ abstract final class GameRules {
   static const questClearScore = 6;
   static const reviewPerQuest = 3;
 
+  static const expPerCorrect = 10;
+  static const energyPerClear = 10;
+  static const maxEnergy = 100;
+  static const statPointsPerLevel = 3;
+  static const correctPerBonus = 5;
+  static const streakPerSpd = 3;
+  static int expToLevelUp(int level) => level * 100;
+
+  static const entryEnergy = 5;
+  static const stagesPerWorld = 5;
+  static const heavyMultiplier = 1.8;
+  static const heavyCooldown = 3;
+  static const enemyHeavyMultiplier = 1.5;
+  static const potionsPerBattle = 2;
+  static const potionHeal = 0.3;
+  static const guardFactor = 0.5;
+  static const defenseFactor = 0.5;
+  static const damageMin = 0.9;
+  static const damageMax = 1.1;
+  static const dodgePerSpd = 0.02;
+  static const maxDodge = 0.3;
+
   // Battle stage, in art pixels.
   static const stageWidth = 180;
   static const stageHeight = 150;

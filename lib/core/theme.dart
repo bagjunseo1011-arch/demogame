@@ -7,6 +7,7 @@ const pixelGold = Color(0xFFFFD25A);
 const pixelText = Color(0xFFE8E4F2);
 const pixelDim = Color(0xFFA8A2BC);
 const pixelRed = Color(0xFFEC7A5A);
+const pixelGreen = Color(0xFF6FD26A);
 
 /// Questions and explanations: sentences need more room than UI labels.
 const readingText = TextStyle(fontSize: 16, height: 1.5);

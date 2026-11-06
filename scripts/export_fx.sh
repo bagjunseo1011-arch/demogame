@@ -30,6 +30,14 @@ VERDANT='{"A":"#c4eb8a","B":"#7fc25a","C":"#4f9445","D":"#2f6a3f","E":"#3f7f42",
 
 for entry in "azure:$AZURE" "ember:$EMBER" "verdant:$VERDANT"; do
   look=${entry%%:*} pal=${entry#*:}
-  for id in hero/idle melee/sword-slash; do hero "$id" "$look" "$pal"; done
+  for id in hero/idle melee/sword-slash ui/level-up melee/heavy-cleave impacts/shield-block holy/heal spawn/shatter-death; do hero "$id" "$look" "$pal"; done
 done
 fx critters/slime
+fx ui/quest-complete
+fx ui/quest-complete '{"text":"VICTORY!"}' victory
+fx ui/quest-complete '{"text":"DEFEAT","ribbon":["#16121e","#2a2436","#46405a","#6a6282","#8a8298","#a8a0bc","#c8c2d6"],"palette":["#1a1622","#3a3448","#5a5470","#7a7490","#9a94ac","#c0bad0","#e0dcec","#ffffff"]}' defeat
+for id in frog snake bat eyeball wisp ghost flying-skull jellyfish boss-slime boss-golem boss-wraith; do fx critters/$id; done
+for id in meadow cave ruins; do fx scenes/$id; done
+fx impacts/hit-spark
+fx impacts/crit-hit
+fx spawn/poof

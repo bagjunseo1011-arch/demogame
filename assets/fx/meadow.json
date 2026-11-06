@@ -1,0 +1,1095 @@
+{
+ "frames": [
+  {
+   "filename": "meadow 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 1",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 2",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 3",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 4",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 5",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 6",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 7",
+   "frame": {
+    "x": 0,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 8",
+   "frame": {
+    "x": 180,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 9",
+   "frame": {
+    "x": 360,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 10",
+   "frame": {
+    "x": 540,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 11",
+   "frame": {
+    "x": 720,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 12",
+   "frame": {
+    "x": 900,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 13",
+   "frame": {
+    "x": 1080,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 14",
+   "frame": {
+    "x": 0,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 15",
+   "frame": {
+    "x": 180,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 16",
+   "frame": {
+    "x": 360,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 17",
+   "frame": {
+    "x": 540,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 18",
+   "frame": {
+    "x": 720,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 19",
+   "frame": {
+    "x": 900,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 20",
+   "frame": {
+    "x": 1080,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 21",
+   "frame": {
+    "x": 0,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 22",
+   "frame": {
+    "x": 180,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 23",
+   "frame": {
+    "x": 360,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 24",
+   "frame": {
+    "x": 540,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 25",
+   "frame": {
+    "x": 720,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 26",
+   "frame": {
+    "x": 900,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 27",
+   "frame": {
+    "x": 1080,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 28",
+   "frame": {
+    "x": 0,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 29",
+   "frame": {
+    "x": 180,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 30",
+   "frame": {
+    "x": 360,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 31",
+   "frame": {
+    "x": 540,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 32",
+   "frame": {
+    "x": 720,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 33",
+   "frame": {
+    "x": 900,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 34",
+   "frame": {
+    "x": 1080,
+    "y": 600,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 35",
+   "frame": {
+    "x": 0,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 36",
+   "frame": {
+    "x": 180,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 37",
+   "frame": {
+    "x": 360,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 38",
+   "frame": {
+    "x": 540,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 39",
+   "frame": {
+    "x": 720,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 40",
+   "frame": {
+    "x": 900,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 41",
+   "frame": {
+    "x": 1080,
+    "y": 750,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 42",
+   "frame": {
+    "x": 0,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 43",
+   "frame": {
+    "x": 180,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 44",
+   "frame": {
+    "x": 360,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 45",
+   "frame": {
+    "x": 540,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 46",
+   "frame": {
+    "x": 720,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  },
+  {
+   "filename": "meadow 47",
+   "frame": {
+    "x": 900,
+    "y": 900,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "meadow.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1260,
+   "h": 1050
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "meadow",
+    "from": 0,
+    "to": 47,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "scenes/meadow",
+   "name": "Dusk meadow",
+   "fps": 12,
+   "loop": true,
+   "frames": 48,
+   "frameSize": [
+    180,
+    150
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "columns": 7
+  }
+ }
+}
