@@ -8,8 +8,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/game_rules.dart';
+import 'core/notifications.dart';
 import 'core/router.dart';
+import 'core/sound.dart';
 import 'core/theme.dart';
+import 'features/auth/auth_providers.dart';
+import 'features/exam/exam.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -25,11 +29,33 @@ Future<void> main() async {
     if (kIsWeb) await FirebaseAuth.instance.setPersistence(Persistence.NONE);
     FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
   }
+  try {
+    await initNotifications();
+  } catch (e) {
+    // Alerts are optional; the app must start without them.
+    debugPrint('notifications unavailable: $e');
+  }
+  try {
+    await Sound.init();
+  } catch (e) {
+    debugPrint('sound unavailable: $e');
+  }
+  registerLicenses();
+  runApp(const ProviderScope(child: StudyQuestApp()));
+}
+
+/// The fonts and pixel art bundled outside pub packages.
+void registerLicenses() {
   LicenseRegistry.addLicense(() async* {
     final ofl = await rootBundle.loadString('assets/fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(const ['Galmuri'], ofl);
+    for (final file in ['LICENSE', 'NOTICE']) {
+      final text = await rootBundle.loadString(
+        'assets/licenses/pixelfx_$file.txt',
+      );
+      yield LicenseEntryWithLineBreaks(const ['pixelfx'], text);
+    }
   });
-  runApp(const ProviderScope(child: StudyQuestApp()));
 }
 
 class StudyQuestApp extends ConsumerWidget {
@@ -37,6 +63,13 @@ class StudyQuestApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(
+      profileProvider.select((p) => p.value?.soundOn ?? true),
+      (_, on) => Sound.setEnabled(on),
+    );
+    ref.listen(examsProvider, (_, exams) {
+      if (exams.value case final list?) syncExamNotifications(list).ignore();
+    });
     return MaterialApp.router(
       title: '스터디 퀘스트',
       theme: pixelTheme,

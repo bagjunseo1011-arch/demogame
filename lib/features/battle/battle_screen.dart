@@ -2,41 +2,56 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/game_rules.dart';
+import '../../core/sound.dart';
 import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../../fx/pixel_sheet.dart';
 import '../auth/auth_providers.dart';
+import '../character/user_profile.dart';
+import '../exam/exam.dart';
 import 'battle_controller.dart';
 import 'battle_engine.dart';
 import 'world.dart';
 
-const _backdrops = {1: 'meadow', 2: 'cave', 3: 'ruins'};
+const _backdrops = {0: 'ruins', 1: 'meadow', 2: 'cave', 3: 'ruins'};
 
 /// Sheet centre to hero chest, in art pixels above the floor.
 const _chestY = 22.0;
 
 class BattleScreen extends ConsumerWidget {
-  const BattleScreen({super.key, required this.stageId});
+  const BattleScreen({super.key, required this.stageId, this.examId});
   final String stageId;
+
+  /// Which exam a D-day boss battle is for.
+  final String? examId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final world = ref.watch(worldProvider).value;
     final profile = ref.watch(profileProvider).value;
-    if (world == null || profile == null) {
+    final exams = ref.watch(examsProvider).value;
+    if (world == null || profile == null || exams == null) {
       return const Scaffold(body: Center(child: Text('불러오는 중...')));
     }
-    final stage = world.stages.firstWhere((s) => s.id == stageId);
-    final s = profile.stats;
+    final exam = exams.where((e) => e.id == examId).firstOrNull;
+    final stage = stageId == GameRules.ddayStageId
+        ? world.dday!
+        : world.stages.firstWhere((s) => s.id == stageId);
+    final monster = world.monsters[stage.monsterId]!;
+    final s = profile.battleStats;
     return _Battle(
-      look: profile.look,
+      job: profile.job,
+      dday: exam,
       setup: (
         stage: stage,
-        monster: world.monsters[stage.monsterId]!,
+        monster: exam == null
+            ? monster
+            : monster.withStats(ddayStats(exam.targetLevel)),
         hero: Combatant(maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd),
       ),
     );
@@ -44,9 +59,10 @@ class BattleScreen extends ConsumerWidget {
 }
 
 class _Battle extends ConsumerStatefulWidget {
-  const _Battle({required this.look, required this.setup});
-  final String look;
+  const _Battle({required this.job, required this.setup, this.dday});
+  final HeroJob job;
   final BattleSetup setup;
+  final Exam? dday;
 
   @override
   ConsumerState<_Battle> createState() => _BattleState();
@@ -69,10 +85,17 @@ class _Number {
 }
 
 class _BattleState extends ConsumerState<_Battle>
-    with SingleTickerProviderStateMixin, FrameTicker {
+    with SingleTickerProviderStateMixin {
   // Kept from the first build: a later profile change must not start a new fight.
   late final BattleSetup _setup = widget.setup;
   late final _battle = battleProvider(_setup);
+
+  late final Ticker _ticker;
+  late final AppLifecycleListener _lifecycle;
+  Duration _lastFrame = Duration.zero;
+
+  /// Bumped every frame for the stage painter alone.
+  final _frame = ValueNotifier(0);
 
   Map<String, PixelSheet>? _sheets;
   double _idleT = 0, _monsterT = 0, _clipT = 0;
@@ -103,26 +126,58 @@ class _BattleState extends ConsumerState<_Battle>
   bool? _settled; // null until the win is saved; false if saving failed
   bool _settling = false;
 
+  /// Taken before any reward, so the result can tell what is new.
+  UserProfile? _startedWith;
+
   BattleController get _ctrl => ref.read(_battle.notifier);
   BattleEngine get _engine => _ctrl.engine;
   Monster get _monster => _setup.monster;
+
+  String? get _title {
+    final exam = widget.dday;
+    return exam == null ? null : ddayTitle(exam.type.label);
+  }
 
   double get _monsterHome => GameRules.monsterX + (_monster.boss ? 8.0 : 0.0);
 
   @override
   void initState() {
     super.initState();
+    _startedWith = ref.read(profileProvider).value;
+    _ticker = createTicker(_onFrame)..start();
+    _lifecycle = AppLifecycleListener(
+      onHide: Sound.pause,
+      onShow: Sound.resume,
+    );
+    Sound.playMusic('bgm${_setup.stage.world == 0 ? 3 : _setup.stage.world}');
     _load();
   }
 
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _frame.dispose();
+    _lifecycle.dispose();
+    Sound.stopMusic();
+    super.dispose();
+  }
+
+  void _onFrame(Duration now) {
+    final dt = (now - _lastFrame).inMicroseconds / 1e6;
+    _lastFrame = now;
+    _tick(dt);
+    _frame.value++;
+  }
+
   Future<void> _load() async {
-    final hero = 'hero_${widget.look}';
+    final job = widget.job;
+    final hero = 'hero_${job.id}';
     final names = [
       _backdrops[_setup.stage.world]!,
       _monster.image,
       '${hero}_idle',
-      '${hero}_sword-slash',
-      '${hero}_heavy-cleave',
+      '${hero}_${job.attackSheet}',
+      '${hero}_${job.heavySheet}',
       '${hero}_shield-block',
       '${hero}_heal',
       '${hero}_shatter-death',
@@ -154,10 +209,8 @@ class _BattleState extends ConsumerState<_Battle>
     await _play(_ctrl.start());
   }
 
-  @override
-  void onTick(double dt) {
-    final sheets = _sheets;
-    if (sheets == null) return;
+  void _tick(double dt) {
+    if (_sheets == null) return;
     _idleT += dt;
     _shakeT = max(0, _shakeT - dt);
     _pushT = max(0, _pushT - dt);
@@ -235,7 +288,7 @@ class _BattleState extends ConsumerState<_Battle>
   }
 
   void _number(String text, double x, Color color) {
-    _numbers.add(_Number(_nextNumber++, text, x, color));
+    setState(() => _numbers.add(_Number(_nextNumber++, text, x, color)));
   }
 
   void _burst(String sheet, double x, double y) {
@@ -248,6 +301,8 @@ class _BattleState extends ConsumerState<_Battle>
   /// Plays events back in order, then ends the battle if it is over.
   Future<void> _play(List<BattleEvent> events) async {
     setState(() => _playing = true);
+    // Saved before the animations, so leaving early cannot lose a won fight.
+    if (_engine.phase == BattlePhase.win) unawaited(_settle());
     for (final event in events) {
       if (!mounted) return;
       await switch (event) {
@@ -265,9 +320,16 @@ class _BattleState extends ConsumerState<_Battle>
     setState(() => _playing = false);
   }
 
-  Future<void> _heroHit(HitEvent e) => _heroAct(
-    e.heavy ? 'heavy' : 'slash',
+  /// Starts the hero's attack; its sound fires as the sheet begins.
+  Future<void> _attack({required bool heavy, required VoidCallback onHit}) {
+    Sound.play(widget.job.attackSound);
+    return _heroAct(heavy ? 'heavy' : 'slash', onHit: onHit);
+  }
+
+  Future<void> _heroHit(HitEvent e) => _attack(
+    heavy: e.heavy,
     onHit: () {
+      Sound.play(e.heavy ? 'heavy' : 'hit');
       _ctrl.show(e);
       _burst(
         e.heavy ? 'crit' : 'spark',
@@ -278,9 +340,10 @@ class _BattleState extends ConsumerState<_Battle>
     },
   );
 
-  Future<void> _heroMiss(DodgeEvent e) => _heroAct(
-    e.heavy ? 'heavy' : 'slash',
+  Future<void> _heroMiss(DodgeEvent e) => _attack(
+    heavy: e.heavy,
     onHit: () {
+      Sound.play('dodge');
       _freeze = 0;
       _ctrl.show(e);
       _number('회피', _monsterHome, pixelDim);
@@ -288,6 +351,7 @@ class _BattleState extends ConsumerState<_Battle>
   );
 
   Future<void> _guard(GuardEvent e) async {
+    Sound.play('guard');
     _ctrl.show(e);
     await _wait(0.4);
   }
@@ -295,6 +359,7 @@ class _BattleState extends ConsumerState<_Battle>
   Future<void> _potion(PotionEvent e) => _heroAct(
     'heal',
     onHit: () {
+      Sound.play('potion');
       _ctrl.show(e);
       _number('+${e.healed}', GameRules.heroX.toDouble(), pixelGreen);
     },
@@ -305,6 +370,7 @@ class _BattleState extends ConsumerState<_Battle>
     if (!mounted) return;
     await _lungeTo2(1, e.heavy ? 0.32 : 0.2);
     if (!mounted) return;
+    Sound.play(e.guarded ? 'guard' : 'hurt');
     _ctrl.show(e);
     _number('${e.damage}', GameRules.heroX.toDouble(), pixelRed);
     if (e.guarded) {
@@ -326,6 +392,7 @@ class _BattleState extends ConsumerState<_Battle>
     if (!mounted) return;
     await _lungeTo2(1, e.heavy ? 0.32 : 0.2);
     if (!mounted) return;
+    Sound.play('dodge');
     _ctrl.show(e);
     _number('회피', GameRules.heroX.toDouble(), pixelDim);
     await _lungeTo2(0, 0.3);
@@ -341,11 +408,12 @@ class _BattleState extends ConsumerState<_Battle>
       if (mounted) setState(() => _heroGone = true);
     }
     if (!mounted) return;
+    Sound.stopMusic();
+    Sound.play(won ? 'win' : 'lose');
     setState(() {
       _banner = _sheets![won ? 'victory' : 'defeat'];
       _bannerT = 0;
     });
-    if (won) await _settle();
   }
 
   Future<void> _settle() async {
@@ -354,7 +422,13 @@ class _BattleState extends ConsumerState<_Battle>
       _settled = null;
     });
     try {
-      await settleWin(_setup.stage, _engine.turn);
+      final exam = widget.dday;
+      await settleWin(
+        _setup.stage,
+        _engine.turn,
+        progressId: exam == null ? null : 'dday-${exam.id}',
+        title: _title,
+      );
       if (mounted) {
         setState(() {
           _settled = true;
@@ -372,19 +446,20 @@ class _BattleState extends ConsumerState<_Battle>
   }
 
   Future<bool> _confirmLeave() async {
+    final won = _engine.phase == BattlePhase.win;
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('전투를 포기할까요?'),
-        content: const Text('소모한 에너지는 돌아오지 않습니다.'),
+        title: Text(won ? '보상이 아직 저장되지 않았습니다' : '전투를 포기할까요?'),
+        content: Text(won ? '지금 나가면 보상을 받지 못할 수 있습니다.' : '소모한 에너지는 돌아오지 않습니다.'),
         actions: [
           TextButton(
             onPressed: () => context.pop(false),
-            child: const Text('계속 싸우기'),
+            child: Text(won ? '기다리기' : '계속 싸우기'),
           ),
           TextButton(
             onPressed: () => context.pop(true),
-            child: const Text('포기'),
+            child: Text(won ? '나가기' : '포기'),
           ),
         ],
       ),
@@ -401,12 +476,18 @@ class _BattleState extends ConsumerState<_Battle>
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final router = GoRouter.of(context);
-        if (_banner != null || await _confirmLeave()) router.pop();
+        final phase = _engine.phase;
+        final safe =
+            phase == BattlePhase.lose ||
+            (phase == BattlePhase.win && _settled == true);
+        if (safe || await _confirmLeave()) router.pop();
       },
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            '${_setup.stage.world}-${_setup.stage.order} ${_monster.name}',
+            widget.dday != null
+                ? 'D-day 보스 ${_monster.name}'
+                : '${_setup.stage.world}-${_setup.stage.order} ${_monster.name}',
           ),
         ),
         body: LayoutBuilder(
@@ -450,34 +531,11 @@ class _BattleState extends ConsumerState<_Battle>
     );
   }
 
-  Widget _stage(double scale) {
-    final s = _sheets;
-    if (s == null) return const ColoredBox(color: pixelBg);
-    final clip = _clip;
-    final hero = clip ?? s['idle']!;
-    return CustomPaint(
-      painter: _StagePainter(
-        scale: scale,
-        back: s['back']!,
-        backFrame: s['back']!.info.frameAt(_idleT),
-        hero: _heroGone ? null : hero,
-        heroFrame: clip == null
-            ? hero.info.frameAt(_idleT)
-            : hero.info.frameAt(_clipT),
-        monster: _monsterGone ? null : s['monster'],
-        monsterFrame: s['monster']!.info.frameAt(_monsterT),
-        monsterX:
-            _monsterHome -
-            _lunge * (_monsterHome - GameRules.heroX - 24) +
-            _pushAmp * (_pushT / 0.3),
-        flipMonster: !_monster.boss,
-        shake: _shakeAmp * (_shakeT / _shakeLength) * sin(_shakeT * 90),
-        bursts: _bursts,
-        banner: _banner,
-        bannerFrame: _banner?.info.frameAt(_bannerT) ?? 0,
-      ),
-    );
-  }
+  Widget _stage(double scale) => _sheets == null
+      ? const ColoredBox(color: pixelBg)
+      : RepaintBoundary(
+          child: CustomPaint(painter: _StagePainter(this, scale)),
+        );
 
   Widget _actions() {
     final e = _engine;
@@ -533,8 +591,12 @@ class _BattleState extends ConsumerState<_Battle>
             const SizedBox(height: 8),
             if (won) ...[
               Text('골드 +${stage.gold}'),
-              if (item != null && !_alreadyOwned(item))
+              if (item != null &&
+                  !(_startedWith?.owned.containsKey(item.id) ?? false))
                 Text('장비 획득: ${item.name}'),
+              if (_title case final title?
+                  when !(_startedWith?.titles.contains(title) ?? false))
+                Text('칭호 획득: $title'),
               if (_settled == false) ...[
                 const SizedBox(height: 4),
                 const Text(
@@ -565,12 +627,6 @@ class _BattleState extends ConsumerState<_Battle>
       ),
     );
   }
-
-  late final _ownedAtStart = Map<String, dynamic>.from(
-    ref.read(profileProvider).value?.equipment['owned'] as Map? ?? const {},
-  );
-
-  bool _alreadyOwned(Equipment item) => _ownedAtStart.containsKey(item.id);
 }
 
 class _HpBars extends StatelessWidget {
@@ -727,56 +783,67 @@ class _Log extends StatelessWidget {
   );
 }
 
+/// Repaints itself every frame, so the screen around it rebuilds only when
+/// something on it changes.
 class _StagePainter extends CustomPainter {
-  _StagePainter({
-    required this.scale,
-    required this.back,
-    required this.backFrame,
-    required this.hero,
-    required this.heroFrame,
-    required this.monster,
-    required this.monsterFrame,
-    required this.monsterX,
-    required this.flipMonster,
-    required this.shake,
-    required this.bursts,
-    required this.banner,
-    required this.bannerFrame,
-  });
-
-  final double scale, monsterX, shake;
-  final PixelSheet back;
-  final PixelSheet? hero, monster, banner;
-  final int backFrame, heroFrame, monsterFrame, bannerFrame;
-  final bool flipMonster;
-  final List<_Burst> bursts;
+  _StagePainter(this.b, this.scale) : super(repaint: b._frame);
+  final _BattleState b;
+  final double scale;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final sheets = b._sheets!;
     canvas.clipRect(Offset.zero & size);
     canvas.scale(scale);
     final floor = GameRules.stageFloorY.toDouble();
-    final dx = shake.roundToDouble();
-    back.draw(canvas, backFrame, 0, 0);
-    monster?.draw(
-      canvas,
-      monsterFrame,
-      monsterX.roundToDouble() + dx,
-      floor,
-      flip: flipMonster,
-    );
-    hero?.draw(canvas, heroFrame, GameRules.heroX + dx, floor);
-    for (final b in bursts) {
-      b.sheet.draw(canvas, b.sheet.info.frameAt(b.t), b.x + dx, b.y);
+    final dx =
+        (b._shakeAmp * (b._shakeT / b._shakeLength) * sin(b._shakeT * 90))
+            .roundToDouble();
+
+    final back = sheets['back']!;
+    back.draw(canvas, back.info.frameAt(b._idleT), 0, 0);
+    if (!b._monsterGone) {
+      final monster = sheets['monster']!;
+      final home = b._monsterHome;
+      final x =
+          home -
+          b._lunge * (home - GameRules.heroX - 24) +
+          b._pushAmp * (b._pushT / 0.3);
+      monster.draw(
+        canvas,
+        monster.info.frameAt(b._monsterT),
+        x.roundToDouble() + dx,
+        floor,
+        flip: !b._monster.boss,
+      );
     }
+    if (!b._heroGone) {
+      final clip = b._clip;
+      final hero = clip ?? sheets['idle']!;
+      hero.draw(
+        canvas,
+        hero.info.frameAt(clip == null ? b._idleT : b._clipT),
+        GameRules.heroX + dx,
+        floor,
+      );
+    }
+    for (final burst in b._bursts) {
+      burst.sheet.draw(
+        canvas,
+        burst.sheet.info.frameAt(burst.t),
+        burst.x + dx,
+        burst.y,
+      );
+    }
+    final banner = b._banner;
     banner?.draw(
       canvas,
-      bannerFrame,
+      banner.info.frameAt(b._bannerT),
       GameRules.stageWidth / 2,
       GameRules.stageHeight / 3,
     );
   }
 
   @override
-  bool shouldRepaint(_StagePainter old) => true;
+  bool shouldRepaint(_StagePainter old) => old.scale != scale;
 }

@@ -28,6 +28,9 @@ abstract final class GameRules {
   static const streakPerSpd = 3;
   static int expToLevelUp(int level) => level * 100;
 
+  /// The D-day boss's stage in `stages`, outside the worlds.
+  static const ddayStageId = 'dday';
+
   static const entryEnergy = 5;
   static const stagesPerWorld = 5;
   static const heavyMultiplier = 1.8;

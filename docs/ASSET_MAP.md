@@ -46,7 +46,7 @@ Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
 ```
 
 - 키: `A B C D E F G J`(밝음에서 어두움), `k`(외곽선), `m`(표식).
-- 외형 3종 × 주인공 시트 7종 = 시트 21장. 시험한 청록색은 `A #7fd8e8 B #3fa7c9 C #2a7aa3 D #1f5580 E #2a6a90 F #1b4468 G #16304d J #10233a m #ffd25a`.
+- 직업 3종 × 주인공 시트 7종 = 시트 21장. 마법사와 궁수의 대기·공격·강공격은 `fx_src/hero`에 신규 제작했고, 방어·포션·패배·레벨업은 무기가 없어 색만 바꾼다. 시험한 청록색은 `A #7fd8e8 B #3fa7c9 C #2a7aa3 D #1f5580 E #2a6a90 F #1b4468 G #16304d J #10233a m #ffd25a`.
 - 장비는 스프라이트에 반영하지 않고 스탯만 반영한다.
 
 ## 몬스터 (루프 시트, 왼쪽을 보도록 `flip`)
@@ -65,7 +65,7 @@ Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
 
 월드 2·3의 이름은 기획서에 없어서 "동굴", "폐허"는 제안값이다. 필요하면 팔레트 변형을 추가한다.
 
-**월드 보스 3종은 `fx_src/critters/boss-slime`, `boss-golem`, `boss-wraith`로 제작했다.** 보스는 뒤집지 않고 그대로 그린다. D-day 보스는 Phase 6에서 만든다.
+**월드 보스 3종은 `fx_src/critters/boss-slime`, `boss-golem`, `boss-wraith`로 제작했다.** 보스는 뒤집지 않고 그대로 그린다. D-day 보스는 `fx_src/critters/boss-dday`로 제작했다.
 
 ## 전투 이펙트 (주인공/몬스터 위에 겹침)
 
@@ -99,7 +99,7 @@ Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
 | `hero/idle` | 대기 루프 없음 | 1 |
 | 월드 배경 3종 (`scenes/meadow`, `cave`, `ruins`) | 타일셋 없음. 180x150 어두운 루프 | 5 |
 | 월드 보스 3종 | 보스 체급 없음 | 5 |
-| D-day 보스 | 특별 보스 필요 | 6 |
+| D-day 보스 (`critters/boss-dday`) | 특별 보스 필요 | 6 ✅ |
 
 모두 `pixelfx:pixelfx` 절차를 따른다: 드래프트, contact sheet 확인, 최소 3회 수정, `node tools/check.mjs <id>` 통과.
 
@@ -119,5 +119,5 @@ HERO_PAL='{"A":"#7fd8e8",...}' node --import file:///<절대경로>/scripts/hero
 
 - 결과는 `assets/fx/<이름>.png`, `.json`으로 복사한다. 쓰는 것만 포함한다.
 - 전 과정을 `scripts/export_fx.sh`에 남긴다.
-- 표본 시트는 60KB~390KB였다. 약 45장 기준 15MB 이내를 목표로 했고, Phase 5 끝 실측은 시트 42장에 12MB다.
+- 표본 시트는 60KB~390KB였다. 약 45장 기준 15MB 이내를 목표로 했고, Phase 6 끝 실측은 시트 43장에 12MB다.
 - 프레임이 많은 시트는 화면 진입 시 불러오고 나갈 때 해제한다.

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/dates.dart';
 import '../../core/theme.dart';
+import 'ai_explanation.dart';
 import 'quest.dart';
 import 'question_views.dart';
 
@@ -67,6 +68,8 @@ class _Notes extends StatelessWidget {
       itemBuilder: (_, i) {
         final (wrong, question) = notes[i];
         return Card(
+          // The list is live: state must stay with its question when it reorders.
+          key: ValueKey(question.id),
           clipBehavior: Clip.antiAlias,
           child: ExpansionTile(
             shape: const Border(),
@@ -84,7 +87,11 @@ class _Notes extends StatelessWidget {
             ),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            children: [QuestionReview(question)],
+            children: [
+              QuestionReview(question, picked: wrong.lastPicked),
+              const SizedBox(height: 12),
+              AiExplanation(question: question, picked: wrong.lastPicked),
+            ],
           ),
         );
       },

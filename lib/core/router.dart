@@ -14,6 +14,7 @@ import '../features/quest/quest_screen.dart';
 import '../features/quest/quiz_screen.dart';
 import '../features/quest/result_screen.dart';
 import '../features/quest/wrong_notes_screen.dart';
+import '../features/subscribe/subscribe_screen.dart';
 
 /// Where a user in this state may be; null keeps them on [location].
 String? redirectFor({
@@ -78,14 +79,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WrongNotesScreen(),
       ),
       GoRoute(path: '/character/stats', builder: (_, _) => const StatsScreen()),
+      GoRoute(path: '/subscribe', builder: (_, _) => const SubscribeScreen()),
       GoRoute(
         path: '/create',
         builder: (_, _) => const CreateCharacterScreen(),
       ),
       GoRoute(
         path: '/battle/fight/:sid',
-        builder: (_, state) =>
-            BattleScreen(stageId: state.pathParameters['sid']!),
+        builder: (_, state) => BattleScreen(
+          stageId: state.pathParameters['sid']!,
+          examId: state.uri.queryParameters['exam'],
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _TabShell(shell),

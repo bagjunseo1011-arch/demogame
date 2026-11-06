@@ -1,12 +1,62 @@
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 
-/// Hero looks; each id names the `hero_{id}_*` sheets in assets/fx.
-const heroLooks = [
-  (id: 'azure', label: '푸른 기사'),
-  (id: 'ember', label: '붉은 기사'),
-  (id: 'verdant', label: '초록 기사'),
+/// A playable class. [id] names its `hero_{id}_*` sheets in assets/fx and is
+/// stored as `look`.
+class HeroJob {
+  const HeroJob({
+    required this.id,
+    required this.label,
+    required this.blurb,
+    required this.stats,
+    required this.attackSheet,
+    required this.heavySheet,
+    required this.attackSound,
+  });
+
+  final String id, label, blurb, attackSheet, heavySheet, attackSound;
+  final Stats stats;
+}
+
+const heroJobs = [
+  HeroJob(
+    id: 'azure',
+    label: '기사',
+    blurb: '튼튼하고 고르다',
+    stats: Stats(
+      hp: GameRules.startHp,
+      atk: GameRules.startAtk,
+      def: GameRules.startDef,
+      spd: GameRules.startSpd,
+    ),
+    attackSheet: 'sword-slash',
+    heavySheet: 'heavy-cleave',
+    attackSound: 'slash',
+  ),
+  HeroJob(
+    id: 'mage',
+    label: '마법사',
+    blurb: '공격이 강하다',
+    stats: Stats(hp: 98, atk: 12, def: 4, spd: 5),
+    attackSheet: 'fire-bolt',
+    heavySheet: 'thunder-bolt',
+    attackSound: 'magic',
+  ),
+  HeroJob(
+    id: 'archer',
+    label: '궁수',
+    blurb: '빠르고 먼저 공격한다',
+    stats: Stats(hp: 95, atk: 10, def: 4, spd: 6),
+    attackSheet: 'bow-shot',
+    heavySheet: 'bow-power',
+    attackSound: 'arrow',
+  ),
 ];
+
+/// The class for a stored look. Heroes from before classes were knights in
+/// three colours, and all of them are knights now.
+HeroJob jobOf(String look) =>
+    heroJobs.firstWhere((j) => j.id == look, orElse: () => heroJobs.first);
 
 /// In the order of [Stats.values].
 const statLabels = ['체력', '공격력', '방어력', '민첩'];
@@ -18,6 +68,8 @@ class Stats {
     required this.def,
     required this.spd,
   });
+
+  static const zero = Stats(hp: 0, atk: 0, def: 0, spd: 0);
 
   factory Stats.fromMap(Map<String, dynamic> m) => Stats(
     hp: m['hp'] as int,
@@ -45,6 +97,27 @@ class Stats {
   };
 }
 
+/// A piece of gear, as stored in stage rewards and `equipment.owned`.
+class Equipment {
+  const Equipment(this.data);
+  final Map<String, dynamic> data;
+
+  String get id => data['id'] as String;
+  String get name => data['name'] as String;
+
+  /// `weapon` or `armor`.
+  String get slot => data['slot'] as String;
+
+  Stats get bonus => Stats(
+    hp: data['hp'] as int? ?? 0,
+    atk: data['atk'] as int? ?? 0,
+    def: data['def'] as int? ?? 0,
+    spd: data['spd'] as int? ?? 0,
+  );
+}
+
+const equipmentSlots = {'weapon': '무기', 'armor': '방어구'};
+
 /// The users/{uid} document.
 class UserProfile {
   const UserProfile({
@@ -59,6 +132,9 @@ class UserProfile {
     this.subjectCorrect = const {},
     this.streak = 0,
     this.lastClearDate,
+    this.titles = const [],
+    this.isPremium = false,
+    this.soundOn = true,
   });
 
   factory UserProfile.newHero(String look) => UserProfile(
@@ -67,12 +143,7 @@ class UserProfile {
     exp: GameRules.startExp,
     gold: GameRules.startGold,
     energy: GameRules.startEnergy,
-    stats: const Stats(
-      hp: GameRules.startHp,
-      atk: GameRules.startAtk,
-      def: GameRules.startDef,
-      spd: GameRules.startSpd,
-    ),
+    stats: jobOf(look).stats,
     statPoints: GameRules.startStatPoints,
     equipment: const {},
   );
@@ -86,12 +157,15 @@ class UserProfile {
     stats: Stats.fromMap(Map<String, dynamic>.from(m['stats'] as Map)),
     statPoints: m['statPoints'] as int,
     equipment: Map<String, dynamic>.from(m['equipment'] as Map),
-    // Heroes made before Phase 4 lack these three.
+    // Heroes made before Phase 4 lack these, and before Phase 6 the last two.
     subjectCorrect: Map<String, int>.from(
       m['subjectCorrect'] as Map? ?? const {},
     ),
     streak: m['streak'] as int? ?? 0,
     lastClearDate: m['lastClearDate'] as String?,
+    titles: List<String>.from(m['titles'] as List? ?? const []),
+    isPremium: m['isPremium'] as bool? ?? false,
+    soundOn: m['soundOn'] as bool? ?? true,
   );
 
   final String look;
@@ -103,6 +177,32 @@ class UserProfile {
   final Map<String, int> subjectCorrect;
   final int streak;
   final String? lastClearDate;
+  final List<String> titles;
+
+  /// Set by the subscribe screen: there is no real payment behind it.
+  final bool isPremium;
+  final bool soundOn;
+
+  HeroJob get job => jobOf(look);
+
+  /// Gear won so far, by id.
+  Map<String, Equipment> get owned => {
+    for (final e in Map<String, dynamic>.from(
+      equipment['owned'] as Map? ?? const {},
+    ).entries)
+      e.key: Equipment(Map<String, dynamic>.from(e.value as Map)),
+  };
+
+  /// What is worn in a slot, or null when it is empty.
+  Equipment? equipped(String slot) => owned[equipment[slot]];
+
+  Stats get gearBonus => equipmentSlots.keys
+      .map(equipped)
+      .nonNulls
+      .fold(Stats.zero, (sum, e) => sum + e.bonus);
+
+  /// What the hero fights with.
+  Stats get battleStats => stats + gearBonus;
 
   /// The streak as of [today]: a missed day has already broken it.
   int streakOn(DateTime today) {
@@ -132,6 +232,9 @@ class UserProfile {
     subjectCorrect: subjectCorrect ?? this.subjectCorrect,
     streak: streak ?? this.streak,
     lastClearDate: lastClearDate ?? this.lastClearDate,
+    titles: titles,
+    isPremium: isPremium,
+    soundOn: soundOn,
   );
 
   Map<String, dynamic> toMap() => {
@@ -146,5 +249,8 @@ class UserProfile {
     'subjectCorrect': subjectCorrect,
     'streak': streak,
     'lastClearDate': lastClearDate,
+    'titles': titles,
+    'isPremium': isPremium,
+    'soundOn': soundOn,
   };
 }

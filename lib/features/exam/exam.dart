@@ -51,6 +51,14 @@ Exam? nextExam(Iterable<Exam> exams, DateTime today) {
   return best;
 }
 
+/// The exam whose D-day boss is out today: the one that falls tomorrow.
+Exam? ddayExam(Iterable<Exam> exams, DateTime today) {
+  for (final e in exams) {
+    if (daysUntil(e.date, today) == 1) return e;
+  }
+  return null;
+}
+
 CollectionReference<Map<String, dynamic>> _examsOf(String uid) =>
     userDoc(uid).collection('exams');
 

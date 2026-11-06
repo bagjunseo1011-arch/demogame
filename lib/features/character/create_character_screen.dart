@@ -15,7 +15,7 @@ class CreateCharacterScreen extends StatefulWidget {
 }
 
 class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
-  String _look = heroLooks.first.id;
+  String _look = heroJobs.first.id;
   bool _busy = false;
   String? _error;
 
@@ -59,11 +59,11 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('함께 공부할 기사를 골라 주세요.'),
+                      const Text('함께 공부할 직업을 골라 주세요.'),
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          for (final look in heroLooks)
+                          for (final look in heroJobs)
                             Expanded(child: _lookTile(look, width)),
                         ],
                       ),
@@ -87,7 +87,7 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
     );
   }
 
-  Widget _lookTile(({String id, String label}) look, double width) {
+  Widget _lookTile(HeroJob look, double width) {
     final selected = look.id == _look;
     return Semantics(
       button: true,

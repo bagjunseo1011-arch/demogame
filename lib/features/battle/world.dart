@@ -38,15 +38,35 @@ class Monster {
   final Combatant stats;
   final int heavyEvery;
   final bool boss;
+
+  Monster withStats(Combatant stats) => Monster(
+    id: id,
+    name: name,
+    image: image,
+    stats: stats,
+    heavyEvery: heavyEvery,
+    boss: boss,
+  );
 }
 
-/// Dropped on a stage's first clear; equipped from Phase 6 on.
-class Equipment {
-  const Equipment(this.data);
-  final Map<String, dynamic> data;
-  String get id => data['id'] as String;
-  String get name => data['name'] as String;
+/// The D-day boss for an exam whose target is [level]: a fair fight for someone
+/// who has studied steadily up to it. Study bonuses grow with the level squared,
+/// so the boss does too; test/phase6_test.dart holds the win rates.
+Combatant ddayStats(int level) {
+  final studied = level * (level - 1);
+  final heroAtk = 10 + 1.5 * (level - 1) + studied / 2;
+  final heroHp = 100 + 0.75 * (level - 1) + studied / 2;
+  final heroDef = 5 + 0.75 * (level - 1);
+  return Combatant(
+    maxHp: (heroAtk * 8.5).round(),
+    atk: (heroHp * (0.19 - 0.42 / (level + 3)) + heroDef / 2).round(),
+    def: (heroAtk * 0.25).round(),
+    spd: 5 + level ~/ 2,
+  );
 }
+
+/// The title for beating the D-day boss of an exam.
+String ddayTitle(String examLabel) => '$examLabel 정복자';
 
 /// A stages/{sid} document.
 class Stage {
@@ -106,23 +126,29 @@ bool isUnlocked(
   return i == 0 || (progress[ordered[i - 1].id]?.cleared ?? false);
 }
 
-typedef GameWorld = ({Map<String, Monster> monsters, List<Stage> stages});
+typedef GameWorld = ({
+  Map<String, Monster> monsters,
+  List<Stage> stages,
+  Stage? dday,
+});
 
 /// Read once a session: this data only changes with a new seed.
 final worldProvider = FutureProvider<GameWorld>((ref) async {
   final db = FirebaseFirestore.instance;
   final monsters = await db.collection('monsters').get();
-  final stages = await db.collection('stages').get();
+  final docs = await db.collection('stages').get();
+  final stages = [for (final d in docs.docs) Stage.fromMap(d.id, d.data())];
   return (
     monsters: {
       for (final d in monsters.docs) d.id: Monster.fromMap(d.id, d.data()),
     },
-    stages: [for (final d in stages.docs) Stage.fromMap(d.id, d.data())]
+    stages: stages.where((s) => s.id != GameRules.ddayStageId).toList()
       ..sort(
         (a, b) => a.world != b.world
             ? a.world.compareTo(b.world)
             : a.order.compareTo(b.order),
       ),
+    dday: stages.where((s) => s.id == GameRules.ddayStageId).firstOrNull,
   );
 });
 
@@ -151,12 +177,18 @@ Future<void> enterStage(Stage stage) {
   });
 }
 
-/// Gold and the best turn count; gear only the first time it drops.
+/// Gold and the best turn count; gear only the first time it drops. A D-day
+/// win is recorded per exam under [progressId] and adds its [title].
 /// ponytail: a retry after a lost commit response could pay gold twice; needs
 /// a battle id checked here if that ever matters.
-Future<void> settleWin(Stage stage, int turns) {
+Future<void> settleWin(
+  Stage stage,
+  int turns, {
+  String? progressId,
+  String? title,
+}) {
   final user = userDoc(_uid);
-  final doc = _progressOf(_uid).doc(stage.id);
+  final doc = _progressOf(_uid).doc(progressId ?? stage.id);
   return FirebaseFirestore.instance.runTransaction((tx) async {
     final userSnap = await tx.get(user);
     final progress = await tx.get(doc);
@@ -168,6 +200,8 @@ Future<void> settleWin(Stage stage, int turns) {
     );
     tx.update(user, {
       'gold': p.gold + stage.gold,
+      if (title != null && !p.titles.contains(title))
+        'titles': [...p.titles, title],
       if (item != null)
         'equipment': {
           ...p.equipment,

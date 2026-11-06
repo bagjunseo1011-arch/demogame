@@ -68,8 +68,8 @@
     "id": "boss-slime",
     "name": "왕관 슬라임",
     "image": "boss-slime",
-    "hp": 114,
-    "atk": 15,
+    "hp": 110,
+    "atk": 17,
     "def": 5,
     "spd": 6,
     "pattern": {
@@ -121,7 +121,7 @@
     "name": "흡혈 박쥐",
     "image": "bat",
     "hp": 126,
-    "atk": 15,
+    "atk": 16,
     "def": 7,
     "spd": 7,
     "pattern": {
@@ -134,7 +134,7 @@
     "name": "창백한 도깨비불",
     "image": "wisp",
     "hp": 136,
-    "atk": 16,
+    "atk": 17,
     "def": 7,
     "spd": 8,
     "pattern": {
@@ -146,8 +146,8 @@
     "id": "boss-golem",
     "name": "수정 골렘",
     "image": "boss-golem",
-    "hp": 154,
-    "atk": 15,
+    "hp": 152,
+    "atk": 19,
     "def": 8,
     "spd": 7,
     "pattern": {
@@ -159,8 +159,8 @@
     "id": "ghost",
     "name": "유령",
     "image": "ghost",
-    "hp": 124,
-    "atk": 16,
+    "hp": 144,
+    "atk": 17,
     "def": 8,
     "spd": 8,
     "pattern": {
@@ -172,8 +172,8 @@
     "id": "jellyfish",
     "name": "해파리",
     "image": "jellyfish",
-    "hp": 136,
-    "atk": 16,
+    "hp": 154,
+    "atk": 18,
     "def": 8,
     "spd": 8,
     "pattern": {
@@ -185,8 +185,8 @@
     "id": "flying-skull",
     "name": "불타는 해골",
     "image": "flying-skull",
-    "hp": 142,
-    "atk": 16,
+    "hp": 144,
+    "atk": 19,
     "def": 9,
     "spd": 9,
     "pattern": {
@@ -198,8 +198,8 @@
     "id": "ghost-vengeful",
     "name": "원한의 유령",
     "image": "ghost",
-    "hp": 144,
-    "atk": 16,
+    "hp": 160,
+    "atk": 20,
     "def": 9,
     "spd": 9,
     "pattern": {
@@ -211,8 +211,8 @@
     "id": "skull-blazing",
     "name": "타오르는 해골",
     "image": "flying-skull",
-    "hp": 152,
-    "atk": 16,
+    "hp": 146,
+    "atk": 21,
     "def": 10,
     "spd": 10,
     "pattern": {
@@ -224,10 +224,23 @@
     "id": "boss-wraith",
     "name": "폐허의 망령",
     "image": "boss-wraith",
-    "hp": 200,
-    "atk": 13,
+    "hp": 190,
+    "atk": 18,
     "def": 10,
     "spd": 10,
+    "pattern": {
+      "heavyEvery": 2
+    },
+    "boss": true
+  },
+  {
+    "id": "boss-dday",
+    "name": "시험의 마도서",
+    "image": "boss-dday",
+    "hp": 1,
+    "atk": 1,
+    "def": 1,
+    "spd": 1,
     "pattern": {
       "heavyEvery": 2
     },

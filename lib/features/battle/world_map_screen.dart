@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
+import '../exam/exam.dart';
 import 'world.dart';
 
 class WorldMapScreen extends ConsumerWidget {
@@ -37,6 +39,18 @@ class WorldMapScreen extends ConsumerWidget {
               '입장할 때마다 에너지 ${GameRules.entryEnergy}이 듭니다.',
               style: const TextStyle(color: pixelDim),
             ),
+            if (w.dday case final stage?)
+              if (ref.watch(examsProvider).value case final exams?)
+                if (ddayExam(exams, seoulToday()) case final exam?)
+                  _DdayCard(
+                    exam: exam,
+                    stage: stage,
+                    monster: w.monsters[stage.monsterId]!.withStats(
+                      ddayStats(exam.targetLevel),
+                    ),
+                    cleared: progress.containsKey('dday-${exam.id}'),
+                    level: ref.watch(profileProvider).value?.level ?? 0,
+                  ),
             for (final number in worldNames.keys) ...[
               const SizedBox(height: 16),
               Text(
@@ -77,6 +91,64 @@ class _Retry extends StatelessWidget {
   );
 }
 
+/// Out only on the eve of an exam, and open only at the exam's target level.
+class _DdayCard extends StatelessWidget {
+  const _DdayCard({
+    required this.exam,
+    required this.stage,
+    required this.monster,
+    required this.cleared,
+    required this.level,
+  });
+  final Exam exam;
+  final Stage stage;
+  final Monster monster;
+  final bool cleared;
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = level >= exam.targetLevel;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        child: ListTile(
+          enabled: ready && !cleared,
+          title: Text(
+            'D-day 보스 ${monster.name}',
+            style: const TextStyle(color: pixelRed),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              cleared
+                  ? '격파 완료! 내일 시험을 응원합니다.'
+                  : ready
+                  ? '내일은 ${exam.type.label} 시험입니다. 도전하세요!'
+                  : 'Lv.${exam.targetLevel} 이상이면 도전할 수 있습니다. 현재 Lv.$level',
+              style: const TextStyle(color: pixelDim),
+            ),
+          ),
+          onTap: ready && !cleared
+              ? () => showDialog<void>(
+                  barrierDismissible: false,
+                  context: context,
+                  builder: (_) => _EnterDialog(
+                    stage: stage,
+                    monster: monster,
+                    query: '?exam=${exam.id}',
+                    rewards:
+                        '${ddayTitle(exam.type.label)} 칭호, '
+                        '${stage.equipment?.name ?? ''}',
+                  ),
+                )
+              : null,
+        ),
+      ),
+    );
+  }
+}
+
 class _StageTile extends StatelessWidget {
   const _StageTile({
     required this.stage,
@@ -114,6 +186,7 @@ class _StageTile extends StatelessWidget {
         ),
         onTap: open
             ? () => showDialog<void>(
+                barrierDismissible: false,
                 context: context,
                 builder: (_) => _EnterDialog(stage: stage, monster: monster),
               )
@@ -124,9 +197,18 @@ class _StageTile extends StatelessWidget {
 }
 
 class _EnterDialog extends StatefulWidget {
-  const _EnterDialog({required this.stage, required this.monster});
+  const _EnterDialog({
+    required this.stage,
+    required this.monster,
+    this.query = '',
+    this.rewards,
+  });
   final Stage stage;
   final Monster monster;
+  final String query;
+
+  /// Overrides the reward line built from the stage.
+  final String? rewards;
 
   @override
   State<_EnterDialog> createState() => _EnterDialogState();
@@ -144,7 +226,7 @@ class _EnterDialogState extends State<_EnterDialog> {
       await enterStage(widget.stage);
       if (!mounted) return;
       context.pop();
-      unawaited(router.push('/battle/fight/${widget.stage.id}'));
+      unawaited(router.push('/battle/fight/${widget.stage.id}${widget.query}'));
     } on NotEnoughEnergy {
       if (!mounted) return;
       context.pop();
@@ -171,38 +253,41 @@ class _EnterDialogState extends State<_EnterDialog> {
     final m = widget.monster;
     final s = m.stats;
     final item = widget.stage.equipment;
-    return AlertDialog(
-      title: Text(m.name),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: PixelFx(
-              name: m.image,
-              artWidth: 124,
-              artHeight: 128,
-              scale: 1,
+    return PopScope(
+      canPop: !_entering,
+      child: AlertDialog(
+        title: Text(m.name),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: PixelFx(
+                name: m.image,
+                artWidth: 124,
+                artHeight: 128,
+                scale: 1,
+              ),
             ),
+            const SizedBox(height: 8),
+            Text('HP ${s.maxHp} · 공격 ${s.atk} · 방어 ${s.def} · 민첩 ${s.spd}'),
+            const SizedBox(height: 4),
+            Text(
+              '보상: ${widget.rewards ?? '골드 ${widget.stage.gold}${item == null ? '' : ', ${item.name}'}'}',
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: _entering ? null : () => context.pop(),
+            child: const Text('닫기'),
           ),
-          const SizedBox(height: 8),
-          Text('HP ${s.maxHp} · 공격 ${s.atk} · 방어 ${s.def} · 민첩 ${s.spd}'),
-          const SizedBox(height: 4),
-          Text(
-            '보상: 골드 ${widget.stage.gold}${item == null ? '' : ', ${item.name}'}',
+          FilledButton(
+            onPressed: _entering ? null : _enter,
+            child: Text('입장 (에너지 ${widget.stage.energyCost})'),
           ),
         ],
       ),
-      actions: [
-        TextButton(
-          onPressed: _entering ? null : () => context.pop(),
-          child: const Text('닫기'),
-        ),
-        FilledButton(
-          onPressed: _entering ? null : _enter,
-          child: Text('입장 (에너지 ${widget.stage.energyCost})'),
-        ),
-      ],
     );
   }
 }

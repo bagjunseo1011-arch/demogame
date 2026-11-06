@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/game_rules.dart';
+import '../../core/sound.dart';
 import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
 import '../character/growth.dart';
 import '../character/user_profile.dart';
+import 'ai_explanation.dart';
 import 'quest.dart';
 import 'question_views.dart';
 
@@ -63,12 +65,13 @@ class _Celebration extends ConsumerStatefulWidget {
 
 class _CelebrationState extends ConsumerState<_Celebration> {
   int _step = 0;
+  int? _played;
 
   @override
   Widget build(BuildContext context) {
     final quest = widget.quest;
     final reward = quest.reward;
-    final look = ref.watch(profileProvider).value?.look;
+    final look = ref.watch(profileProvider).value?.job.id;
     if (reward == null ||
         look == null ||
         MediaQuery.disableAnimationsOf(context)) {
@@ -87,6 +90,10 @@ class _CelebrationState extends ConsumerState<_Celebration> {
     ];
     if (_step >= steps.length) return const SizedBox.shrink();
     final step = steps[_step];
+    if (_played != _step) {
+      _played = _step;
+      Sound.play(step.w == 204 ? 'clear' : 'levelup');
+    }
     return IgnorePointer(
       child: ColoredBox(
         color: const Color(0xB3000000),
@@ -202,6 +209,10 @@ class _AnswerCard extends StatelessWidget {
             Text(question.text, style: readingText),
             const SizedBox(height: 12),
             QuestionReview(question, picked: picked),
+            if (!right) ...[
+              const SizedBox(height: 12),
+              AiExplanation(question: question, picked: picked),
+            ],
           ],
         ),
       ),

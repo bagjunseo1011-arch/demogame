@@ -50,17 +50,22 @@ class WrongAnswer {
     required this.id,
     required this.wrongCount,
     required this.lastWrongAt,
+    this.lastPicked,
   });
 
   factory WrongAnswer.fromMap(String id, Map<String, dynamic> m) => WrongAnswer(
     id: id,
     wrongCount: m['wrongCount'] as int,
     lastWrongAt: (m['lastWrongAt'] as Timestamp).toDate().toUtc(),
+    lastPicked: m['lastPicked'] as int?,
   );
 
   final String id;
   final int wrongCount;
   final DateTime lastWrongAt;
+
+  /// The choice made on the last miss, for the AI explanation.
+  final int? lastPicked;
 }
 
 typedef QuestSet = ({List<String> questionIds, List<String> reviewIds});
@@ -242,6 +247,7 @@ Future<void> submitQuest(
   List<int?> answers,
 ) {
   final result = gradeQuest(questions, answers);
+  final picked = {for (final (i, q) in questions.indexed) q.id: answers[i]};
   final correct = result.correct.toSet();
   final bySubject = <Subject, int>{};
   for (final q in questions.where((q) => correct.contains(q.id))) {
@@ -270,6 +276,7 @@ Future<void> submitQuest(
       tx.set(wrong.doc(id), {
         'wrongCount': FieldValue.increment(1),
         'lastWrongAt': FieldValue.serverTimestamp(),
+        'lastPicked': picked[id],
       }, SetOptions(merge: true));
     }
     for (final id in result.correct) {

@@ -1,0 +1,2148 @@
+{
+ "frames": [
+  {
+   "filename": "thunder-bolt 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 1",
+   "frame": {
+    "x": 188,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 2",
+   "frame": {
+    "x": 376,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 3",
+   "frame": {
+    "x": 564,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 4",
+   "frame": {
+    "x": 752,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 5",
+   "frame": {
+    "x": 940,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 6",
+   "frame": {
+    "x": 1128,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 7",
+   "frame": {
+    "x": 1316,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 8",
+   "frame": {
+    "x": 1504,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 9",
+   "frame": {
+    "x": 0,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 10",
+   "frame": {
+    "x": 188,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 11",
+   "frame": {
+    "x": 376,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 12",
+   "frame": {
+    "x": 564,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 13",
+   "frame": {
+    "x": 752,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 14",
+   "frame": {
+    "x": 940,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 15",
+   "frame": {
+    "x": 1128,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 16",
+   "frame": {
+    "x": 1316,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 17",
+   "frame": {
+    "x": 1504,
+    "y": 162,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 18",
+   "frame": {
+    "x": 0,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 19",
+   "frame": {
+    "x": 188,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 20",
+   "frame": {
+    "x": 376,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 21",
+   "frame": {
+    "x": 564,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 22",
+   "frame": {
+    "x": 752,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 23",
+   "frame": {
+    "x": 940,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 24",
+   "frame": {
+    "x": 1128,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 25",
+   "frame": {
+    "x": 1316,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 26",
+   "frame": {
+    "x": 1504,
+    "y": 324,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 27",
+   "frame": {
+    "x": 0,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 28",
+   "frame": {
+    "x": 188,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 29",
+   "frame": {
+    "x": 376,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 30",
+   "frame": {
+    "x": 564,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 31",
+   "frame": {
+    "x": 752,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 32",
+   "frame": {
+    "x": 940,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 33",
+   "frame": {
+    "x": 1128,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 34",
+   "frame": {
+    "x": 1316,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 35",
+   "frame": {
+    "x": 1504,
+    "y": 486,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 36",
+   "frame": {
+    "x": 0,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 37",
+   "frame": {
+    "x": 188,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 38",
+   "frame": {
+    "x": 376,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 39",
+   "frame": {
+    "x": 564,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 40",
+   "frame": {
+    "x": 752,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 41",
+   "frame": {
+    "x": 940,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 42",
+   "frame": {
+    "x": 1128,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 43",
+   "frame": {
+    "x": 1316,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 44",
+   "frame": {
+    "x": 1504,
+    "y": 648,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 45",
+   "frame": {
+    "x": 0,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 46",
+   "frame": {
+    "x": 188,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 47",
+   "frame": {
+    "x": 376,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 48",
+   "frame": {
+    "x": 564,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 49",
+   "frame": {
+    "x": 752,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 50",
+   "frame": {
+    "x": 940,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 51",
+   "frame": {
+    "x": 1128,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 52",
+   "frame": {
+    "x": 1316,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 53",
+   "frame": {
+    "x": 1504,
+    "y": 810,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 54",
+   "frame": {
+    "x": 0,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 55",
+   "frame": {
+    "x": 188,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 56",
+   "frame": {
+    "x": 376,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 57",
+   "frame": {
+    "x": 564,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 58",
+   "frame": {
+    "x": 752,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 59",
+   "frame": {
+    "x": 940,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 60",
+   "frame": {
+    "x": 1128,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 61",
+   "frame": {
+    "x": 1316,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 62",
+   "frame": {
+    "x": 1504,
+    "y": 972,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 63",
+   "frame": {
+    "x": 0,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 64",
+   "frame": {
+    "x": 188,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 65",
+   "frame": {
+    "x": 376,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 66",
+   "frame": {
+    "x": 564,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 67",
+   "frame": {
+    "x": 752,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 68",
+   "frame": {
+    "x": 940,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 69",
+   "frame": {
+    "x": 1128,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 70",
+   "frame": {
+    "x": 1316,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 71",
+   "frame": {
+    "x": 1504,
+    "y": 1134,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 72",
+   "frame": {
+    "x": 0,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 73",
+   "frame": {
+    "x": 188,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 74",
+   "frame": {
+    "x": 376,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 75",
+   "frame": {
+    "x": 564,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 76",
+   "frame": {
+    "x": 752,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 77",
+   "frame": {
+    "x": 940,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 78",
+   "frame": {
+    "x": 1128,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 79",
+   "frame": {
+    "x": 1316,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 80",
+   "frame": {
+    "x": 1504,
+    "y": 1296,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 81",
+   "frame": {
+    "x": 0,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 82",
+   "frame": {
+    "x": 188,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 83",
+   "frame": {
+    "x": 376,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 84",
+   "frame": {
+    "x": 564,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 85",
+   "frame": {
+    "x": 752,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 86",
+   "frame": {
+    "x": 940,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 87",
+   "frame": {
+    "x": 1128,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 88",
+   "frame": {
+    "x": 1316,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  },
+  {
+   "filename": "thunder-bolt 89",
+   "frame": {
+    "x": 1504,
+    "y": 1458,
+    "w": 188,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 188,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 188,
+    "h": 162
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "thunder-bolt.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1692,
+   "h": 1620
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "thunder-bolt",
+    "from": 0,
+    "to": 89,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "hero/thunder-bolt",
+   "name": "Thunder bolt",
+   "fps": 30,
+   "loop": false,
+   "frames": 90,
+   "frameSize": [
+    188,
+    162
+   ],
+   "pivot": [
+    52,
+    136
+   ],
+   "columns": 9,
+   "act": {
+    "windup": 0,
+    "recovery": 0,
+    "onBody": false,
+    "targets": [],
+    "hits": [
+     {
+      "t": 0.76,
+      "freeze": 0.14,
+      "shake": 0.32,
+      "amp": 3,
+      "push": 2.8
+     }
+    ],
+    "poses": [
+     {
+      "t": 0,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 8,
+       "by": -19,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "staff",
+       "sa": -1.25
+      }
+     },
+     {
+      "t": 0.26,
+      "how": "smooth",
+      "pose": {
+       "crouch": 1,
+       "fx": 4,
+       "fy": -42,
+       "bx": 8,
+       "by": -22,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "staff",
+       "sa": -1.5,
+       "lean": -2
+      }
+     },
+     {
+      "t": 0.72,
+      "how": "smooth",
+      "pose": {
+       "crouch": -1,
+       "fx": 4,
+       "fy": -42,
+       "bx": 8,
+       "by": -22,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "staff",
+       "sa": -1.5,
+       "lean": -2,
+       "y": -1
+      }
+     },
+     {
+      "t": 0.76,
+      "how": "snap",
+      "pose": {
+       "crouch": 5,
+       "fx": 19,
+       "fy": -24,
+       "bx": -6,
+       "by": -22,
+       "ffx": 12,
+       "fbx": -10,
+       "weapon": "staff",
+       "sa": -0.3,
+       "lean": 5,
+       "toeB": true
+      }
+     },
+     {
+      "t": 1.3,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 19,
+       "fy": -24,
+       "bx": -6,
+       "by": -22,
+       "ffx": 12,
+       "fbx": -10,
+       "weapon": "staff",
+       "sa": -0.3,
+       "lean": 5,
+       "toeB": true
+      }
+     },
+     {
+      "t": 1.8,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 8,
+       "by": -19,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "staff",
+       "sa": -1.25
+      }
+     },
+     {
+      "t": 2.8,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 8,
+       "by": -19,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "staff",
+       "sa": -1.25
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -250,5 +250,23 @@
         "def": 6
       }
     }
+  },
+  {
+    "id": "dday",
+    "world": 0,
+    "order": 1,
+    "monsterIds": [
+      "boss-dday"
+    ],
+    "energyCost": 5,
+    "rewards": {
+      "gold": 200,
+      "equipment": {
+        "id": "pass-sword",
+        "name": "합격의 검",
+        "slot": "weapon",
+        "atk": 10
+      }
+    }
   }
 ]

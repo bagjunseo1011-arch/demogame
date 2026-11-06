@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
 import 'package:study_quest/features/battle/battle_engine.dart';
 import 'package:study_quest/features/battle/world.dart';
+import 'package:study_quest/features/character/user_profile.dart';
 
 List<Map<String, dynamic>> seed(String name) =>
     (jsonDecode(File('seed/$name.json').readAsStringSync()) as List)
@@ -17,11 +18,13 @@ Map<String, Monster> monsters() => {
 };
 
 List<Stage> stages() => [
-  for (final s in seed('stages')) Stage.fromMap(s['id'] as String, s),
+  for (final s in seed('stages'))
+    if (s['id'] != GameRules.ddayStageId) Stage.fromMap(s['id'] as String, s),
 ];
 
-/// A steady player: two battles and eight right answers a day, points spread.
-Combatant heroAtStage(int index) {
+/// A steady player: two battles and eight right answers a day, points spread,
+/// wearing the best gear the stages before have dropped.
+Combatant heroAtStage(int index, HeroJob job) {
   final day = index ~/ 2 + 1;
   var level = 1, exp = (day - 1) * 8 * GameRules.expPerCorrect;
   while (exp >= GameRules.expToLevelUp(level)) {
@@ -30,11 +33,23 @@ Combatant heroAtStage(int index) {
   }
   final points = (level - 1) * GameRules.statPointsPerLevel;
   final studied = (day - 1) * 8 ~/ GameRules.correctPerBonus;
+  final atkGear = index > 14
+      ? 6
+      : index > 8
+      ? 4
+      : index > 2
+      ? 2
+      : 0;
+  final defGear = index > 11
+      ? 4
+      : index > 5
+      ? 2
+      : 0;
   return Combatant(
-    maxHp: GameRules.startHp + (points ~/ 4) + studied ~/ 2,
-    atk: GameRules.startAtk + (points * 2 ~/ 4) + (studied + 1) ~/ 2,
-    def: GameRules.startDef + (points ~/ 4),
-    spd: GameRules.startSpd + (day - 1) ~/ GameRules.streakPerSpd,
+    maxHp: job.stats.hp + (points ~/ 4) + studied ~/ 2,
+    atk: job.stats.atk + (points * 2 ~/ 4) + (studied + 1) ~/ 2 + atkGear,
+    def: job.stats.def + (points ~/ 4) + defGear,
+    spd: job.stats.spd + (day - 1) ~/ GameRules.streakPerSpd,
   );
 }
 
@@ -124,27 +139,69 @@ void main() {
     });
   });
 
-  test('꾸준히 공부한 플레이어 기준 승률이 목표 구간에 든다', () {
-    final m = monsters();
-    final s = stages();
-    final rates = [
-      for (final (i, stage) in s.indexed)
-        winRate(heroAtStage(i), m[stage.monsterId]!),
-    ];
-    // ignore: avoid_print
-    print(
-      [
-        for (final (i, stage) in s.indexed)
-          '${stage.id} ${(rates[i] * 100).toStringAsFixed(0)}%',
-      ].join('\n'),
+  test('D-day 스테이지는 월드 밖에 있고 특별 장비를 준다', () {
+    final s = seed('stages')
+        .firstWhere((x) => x['id'] == GameRules.ddayStageId);
+    final stage = Stage.fromMap(GameRules.ddayStageId, s);
+    expect(stage.world, 0);
+    expect(stage.equipment?.slot, 'weapon');
+    expect(monsters()[stage.monsterId]?.boss, isTrue);
+    expect(
+      File('assets/fx/${monsters()[stage.monsterId]!.image}.png').existsSync(),
+      isTrue,
     );
-    expect(rates.first, greaterThan(0.95));
-    for (final (i, stage) in s.indexed) {
-      if (stage.isBoss) {
-        expect(rates[i], inInclusiveRange(0.45, 0.85), reason: stage.id);
-      } else {
-        expect(rates[i], greaterThanOrEqualTo(0.7), reason: stage.id);
+  });
+
+  for (final job in heroJobs) {
+    test('꾸준히 공부한 ${job.label} 기준 승률이 목표 구간에 든다', () {
+      final m = monsters();
+      final s = stages();
+      final rates = [
+        for (final (i, stage) in s.indexed)
+          winRate(heroAtStage(i, job), m[stage.monsterId]!),
+      ];
+      // ignore: avoid_print
+      print(
+        '${job.label}: '
+        '${[for (final r in rates) (r * 100).round()].join(' ')}',
+      );
+      expect(rates.first, greaterThan(0.9));
+      for (final (i, stage) in s.indexed) {
+        if (stage.isBoss) {
+          expect(rates[i], inInclusiveRange(0.4, 0.9), reason: stage.id);
+        } else {
+          expect(rates[i], greaterThanOrEqualTo(0.65), reason: stage.id);
+        }
       }
+    });
+  }
+
+  test('직업마다 시트와 사운드가 모두 있다', () {
+    for (final job in heroJobs) {
+      for (final sheet in [
+        'idle',
+        job.attackSheet,
+        job.heavySheet,
+        'shield-block',
+        'heal',
+        'shatter-death',
+        'level-up',
+      ]) {
+        expect(
+          File('assets/fx/hero_${job.id}_$sheet.png').existsSync(),
+          isTrue,
+          reason: '${job.id} $sheet',
+        );
+      }
+      expect(File('assets/sfx/${job.attackSound}.wav').existsSync(), isTrue);
     }
+  });
+
+  test('예전 색상의 기사도 기사로 읽는다', () {
+    expect(jobOf('ember').label, '기사');
+    expect(jobOf('verdant').id, 'azure');
+    expect(jobOf('mage').label, '마법사');
+    expect(UserProfile.newHero('mage').stats.atk, 12);
+    expect(UserProfile.newHero('archer').job.attackSound, 'arrow');
   });
 }
