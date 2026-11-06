@@ -1,0 +1,224 @@
+# BUILD_PLAN: 스터디 퀘스트
+
+참조 문서 우선순위: 이 계획의 결정 사항 > `docs/FEATURE_SPEC.md` > `docs/PRD.md`. 에셋은 `docs/ASSET_MAP.md`를 따른다.
+
+## 현재 상태 (2026-11-06)
+
+- Phase 0, 1 완료. 다음은 Phase 2.
+- 패키지명은 `com.studyquest.app`.
+- git 저장소만 초기화했고 커밋과 원격은 없다. 커밋은 사용자가 요청할 때만 한다.
+- 실제 Firebase 프로젝트 없이 로컬 에뮬레이터(`demo-studyquest`)로 개발 중이다. `lib/firebase_options.dart`는 임시값이다.
+- 설치됨: Flutter, Dart, Node, git, Java. 없음: Android SDK, adb, 전역 Firebase CLI, FlutterFire CLI.
+- 연결 가능한 기기: Windows, Chrome, Edge. Android 기기와 에뮬레이터는 없다.
+
+## 로컬 실행
+
+```bash
+npx -y firebase-tools@latest emulators:start --project demo-studyquest
+```
+
+```bash
+flutter build web --dart-define=USE_EMULATOR=true
+```
+
+```bash
+npx -y http-server build/web -p 5173 -s -c-1
+```
+
+- 웹 디버그 서버(`flutter run -d web-server`)는 재접속 시 멈추는 일이 있어 릴리스 빌드로 확인한다.
+- `USE_EMULATOR`로 빌드하면 웹에서 세션이 저장되지 않아 새로고침 시 로그아웃된다. 저장된 세션이 실제 Auth 서버를 호출하는 문제를 막기 위한 것이다.
+- 에뮬레이터 데이터는 재시작하면 사라진다.
+- 에셋 재생성: `bash scripts/export_fx.sh`. 신규 이펙트 원본은 `fx_src/`에 둔다.
+
+## 시작 전 사용자 준비물
+
+| 항목 | 필요한 시점 |
+|---|---|
+| Android 에뮬레이터 또는 실기기 | Phase 2 이전, 권장 Phase 1 |
+| Firebase 프로젝트, `firebase login` | Phase 1 |
+| 큐넷 API 키 (공공데이터포털) | Phase 2 |
+| 시드용 서비스 계정 키 (커밋 금지) | Phase 3 |
+| 문제 100개 초안 검수 | Phase 3 |
+| Firebase AI Logic 활성화 | Phase 6 |
+
+iOS 빌드는 Windows에서 검증할 수 없다. iOS는 코드만 호환되게 유지하고, 동작 확인은 범위에서 제외한다.
+
+## 전 Phase 공통 규칙
+
+- 수치는 `lib/core/game_rules.dart`에만 둔다. 값을 바꾸면 보고에 남긴다.
+- 전투·보상 계산은 Flutter와 Firebase를 import하지 않는 순수 Dart로 작성하고 `Random`을 주입한다.
+- API 키, 서비스 계정 키는 커밋하지 않는다. 키 파일은 gitignore한다.
+- 사용자 승인 없이 Firebase 프로젝트 생성, 배포, push를 하지 않는다.
+- 쓰이지 않는 추상화를 만들지 않는다. 새 패키지는 이유를 보고한다.
+
+## 게임 규칙 기본값
+
+| 항목 | 값 |
+|---|---|
+| 초기값 | level 1, exp 0, gold 0, energy 0, hp 100, atk 10, def 5, spd 5, statPoints 0 |
+| 퀘스트 | 정답 6개 이상 클리어, 정답당 10 EXP, 하루 1회 |
+| 날짜 | `DateTime.now().toUtc() + 9시간`, 문서 키 `yyyy-MM-dd` |
+| 레벨업 | 필요 EXP = 레벨 × 100, 레벨당 statPoints 3 |
+| 에너지 | 클리어 +10, 입장 -5, 상한 100, 자연 회복 없음 |
+| 전투 | 공격 1.0배, 강공격 1.8배(쿨타임 3턴), 포션 전투당 2회·최대 HP 30% |
+| 공식 | 데미지 `max(1, ATK×배율 − DEF×0.5) × 0.9~1.1` 반올림 |
+| 회피 | `clamp((내 SPD − 적 SPD) × 2%, 0, 30%)` |
+| 턴 | 속도 동률이면 플레이어 선공, 방어 시 받는 피해 50% |
+| 몬스터 | 3턴마다 강공격 1.5배 |
+| 보너스 | 과목 누적 정답 5개당 해당 스탯 +1, 연속 출석 3일마다 SPD +1 |
+| 복습 | 세트당 최대 3문제, wrongCount 큰 순, 복습에서 맞히면 오답 노트에서 삭제 |
+| 시험 | 여러 개면 가장 임박한 시험 기준, 토익 일정은 직접 입력 |
+| 스테이지 | 이전 스테이지 클리어 시 해금, 월드 보스는 6번째 |
+| 로그인 | 이메일/비밀번호 |
+| 구독 | 결제 없음, `isPremium` 플래그와 안내 화면 |
+
+## 애니메이션 재생 결정 (Phase 0에서 변경됨)
+
+- 주인공 act 시트에는 freeze가 포함되어 있다. 재생기에서 시트를 멈추지 않는다.
+- 타격 프레임 = `round((act.windup + hits[0].t) × fps)`.
+- 그 프레임에 몬스터를 `hits[0].freeze`초 멈추고, 끝나면 `push` 값만큼 밀어낸 뒤 복귀시킨다. 데미지 숫자와 HP 감소도 이 시점에 시작한다.
+- 화면 흔들림은 `hits[0].shake`, `amp`를 사용한다.
+- 시트 재생 속도는 상수 하나로 둔다. 강공격이 2.6초라 체감이 길면 여기서 조정한다.
+- lottie는 사용하지 않는다.
+
+---
+
+## Phase 1: 기반과 수직 슬라이스
+
+**의존:** 없음. **모델:** 재생기 설계 Opus, 나머지 Sonnet. **롤백:** 프로젝트 폴더 재생성.
+
+**맥락:** 빈 폴더에서 시작한다. 기술적으로 가장 위험한 부분은 시트 재생과 타격 동기화이므로 가장 먼저 검증한다.
+
+**할 일**
+1. `flutter create`로 프로젝트 생성. 패키지명은 사용자에게 확인한다.
+2. Riverpod, go_router, 한글 픽셀 폰트, 다크 픽셀 테마, 하단 탭 3개.
+3. `scripts/export_fx.sh`, `scripts/hero_pal.mjs`. pixelfx를 커밋 `a841596`에 고정.
+4. `hero/idle` 제작. 주인공 시트와 `critters/slime` 내보내기.
+5. `PixelFx` 위젯: `CustomPainter` + `drawImageRect`, JSON 파싱, pivot, 정수배 확대, 루프/1회 재생, 프레임 콜백.
+6. 디버그 화면: 무대에서 슬라임을 대상으로 공격 재생, 타격 프레임 동기화 확인.
+7. Firebase Auth 로그인, 캐릭터 생성(외형 3종), `users/{uid}` 생성, 재로그인 복원.
+8. 인증 없이 탭 접근 차단.
+
+**검증:** `flutter analyze`, `flutter test`, Chrome에서 로그인과 디버그 전투 화면 실행.
+
+**완료 조건:** FEATURE_SPEC 1.1, 1.2, 10.1 수용 기준 충족. 픽셀이 흐려지지 않고 슬래시가 슬라임에 정확히 닿는다.
+
+## Phase 2: 시험 등록
+
+**의존:** Phase 1. **모델:** Sonnet. **롤백:** `features/exam` 제거.
+
+**맥락:** 시험은 출제 과목과 D-day 보스의 기준이다. 큐넷은 브라우저 CORS에 막힐 수 있으므로 Android에서 확인한다.
+
+**할 일**
+1. 시험 등록(종류, 시험일, 목표 레벨), `users/{uid}/exams/{examId}`.
+2. 큐넷 API 명세를 먼저 확인하고 일정 불러오기 구현. 키는 `--dart-define-from-file`.
+3. 실패 시 직접 입력, 로딩·빈 상태.
+4. 퀘스트 탭 상단 D-day 카드.
+
+**검증:** D-day 계산 단위 테스트, Android에서 실제 API 호출 확인.
+
+**완료 조건:** FEATURE_SPEC 2.1~2.3 수용 기준 충족. Android 확인이 불가하면 미검증으로 보고한다.
+
+## Phase 3: 퀘스트와 오답 노트
+
+**의존:** Phase 2. **모델:** Sonnet. **롤백:** `features/quest` 제거, 시드 재적재.
+
+**맥락:** 핵심 학습 루프다. 문제은행은 앱에서 쓰기 금지이므로 관리자 스크립트로 적재한다.
+
+**할 일**
+1. 문제 스키마 확정. 과목 필드(토익 문법/어휘, 정보처리기사)를 포함한다.
+2. 자작 문제 100개 초안 `seed/questions.json`. 기출 복제 금지, 사용자 검수 필수.
+3. `tools/seed`: firebase-admin 시드 스크립트.
+4. 세트 구성: 시험별 10문제, 복습 최대 3문제, 부족 시 재출제, `quests/{date}.questionIds` 저장.
+5. 풀이, 채점, 결과·해설 화면.
+6. 오답 노트 저장, 목록, 복습에서 맞히면 삭제.
+7. Firestore Rules 초안.
+
+**검증:** 세트 구성·채점·복습 선택 테스트 먼저 작성(`ecc:tdd-workflow`). Chrome에서 전체 흐름 실행.
+
+**완료 조건:** FEATURE_SPEC 3.x, 4.1, 4.2 수용 기준 충족. 재접속해도 오늘의 세트가 유지된다.
+
+## Phase 4: 성장과 보상
+
+**의존:** Phase 3. **모델:** Sonnet. **롤백:** 보상 호출부 제거.
+
+**맥락:** 공부와 전투를 잇는 단계다. 보상은 중복 지급되면 안 된다.
+
+**할 일**
+1. 보상 계산 순수 함수: EXP, 에너지(상한 적용), 과목 보너스, 다중 레벨업.
+2. `quests/{date}.rewarded`와 transaction으로 지급.
+3. 레벨업 처리와 `ui/level-up` 재생, `ui/quest-complete`.
+4. 연속 출석 계산(퀘스트 클리어일 기준).
+5. 스탯 분배 화면, 캐릭터 탭(`fl_chart` 레이더, 골드).
+
+**검증:** 보상·레벨업·스트릭 경계 테스트(자정, 1일 공백, 한 번에 2레벨). 같은 날 재제출로 중복 지급 시험.
+
+**완료 조건:** FEATURE_SPEC 5.x, 9.1 수용 기준 충족.
+
+## Phase 5: 전투와 월드
+
+**의존:** Phase 1, 4. **모델:** 전투 엔진 Opus, 나머지 Sonnet. **롤백:** `features/battle` 제거.
+
+**맥락:** 전투 로직과 연출을 분리한다. 엔진은 이벤트 목록을 내고 화면은 그것을 재생한다.
+
+**할 일**
+1. 순수 Dart `BattleEngine`: 상태 머신, 공식, 쿨타임, 방어, 포션, 몬스터 패턴.
+2. Riverpod Notifier `BattleState`(내 HP, 적 HP, 턴, 로그).
+3. 무대 화면: HP바, 행동 버튼 2×2, 전투 로그, 데미지 숫자.
+4. 몬스터 돌진과 피격 이펙트, 방어·포션 연출.
+5. 몬스터 9종·배경 3종·월드 보스 3종 제작 및 내보내기. ASSET_MAP의 ⬜ 항목 확정.
+6. 몬스터 스탯표, `seed/monsters.json`, `seed/stages.json`(월드 3 × 스테이지 5 + 보스).
+7. 월드맵, 해금, 입장 에너지 차감(transaction), 부족 안내.
+8. 승패 결과, 골드·장비 지급, `stageProgress`(cleared, bestTurns) 갱신.
+
+**검증:** 엔진 테스트(시드 고정 전체 전투, 회피 0 하한, 쿨타임, 동시 사망 없음). 시뮬레이션으로 스테이지별 승률 확인. Android에서 프레임 끊김 확인. 전체 에셋 용량 측정.
+
+**완료 조건:** FEATURE_SPEC 6.x, 7.x 수용 기준 충족. 공부 → 에너지 → 전투 → 보상 루프가 한 번에 이어진다.
+
+## Phase 6: 마무리
+
+**의존:** Phase 5. **모델:** Sonnet, 보안 점검 Opus. **롤백:** 기능별 제거.
+
+**할 일**
+1. D-day 보스 제작, 시험 전날 등장, 레벨 조건, 칭호와 특별 장비.
+2. 장비 착용, 전투 스탯 합산.
+3. AI 맞춤 해설(`firebase_ai`), 실패 시 기본 해설 유지. 모델명은 구현 시점에 확인.
+4. 로컬 알림, 권한 처리. 알림 시점 기본값: 매일 20시 퀘스트, 시험 전날.
+5. 구독 플래그와 안내 화면.
+6. 라이선스 화면. 앱 아이콘은 사용자에게 확인.
+7. Firestore Rules 확정, `ecc:security-reviewer` 점검.
+
+**검증:** 수용 기준 전수 대조표 작성. `/ecc:flutter-review`. Android에서 신규 가입부터 D-day 보스까지 통과.
+
+**완료 조건:** FEATURE_SPEC 전 항목이 충족 또는 사유 있는 미구현으로 정리된다.
+
+---
+
+## Phase 완료 절차
+
+1. `/ecc:flutter-test`, `flutter analyze` 경고 0.
+2. `/ecc:flutter-review` 지적 사항 수정.
+3. FEATURE_SPEC 수용 기준을 하나씩 대조해 보고.
+4. 앱을 실행해 해당 화면 확인. 못 했으면 그렇게 보고.
+5. 신규 이펙트는 `node tools/check.mjs` 통과.
+6. `/ecc:save-session` 후 멈춤.
+
+## 알려진 한계
+
+- 서버 없이 앱에서 보상을 처리하므로 사용자가 자기 문서를 조작하는 것은 막지 못한다. `questions`의 정답도 앱에서 읽힌다. 과제 범위에서는 허용하고, 출시 시 Cloud Functions로 옮긴다.
+- 날짜는 기기 시계에 의존한다.
+- 전투 중 앱을 종료하면 소모한 에너지는 돌아오지 않는다.
+
+## 계획 변경
+
+Phase를 나누거나 바꾸면 이 파일을 먼저 수정하고 사유를 아래에 남긴다.
+
+| 날짜 | 변경 | 사유 |
+|---|---|---|
+| 2026-11-06 | 초안 작성 | Phase 0 |
+| 2026-11-06 | `ui/victory` 신규 제작 취소 | `ui/quest-complete`의 `text` 옵션으로 해결 |
+| 2026-11-06 | hit-stop을 몬스터에만 적용 | act 시트에 freeze가 포함됨 |
+| 2026-11-06 | 외형을 `HERO_PAL` 대신 `DUMMY_PAL` 덮어쓰기로 변경 | 24x38 캐릭터가 `DUMMY_PAL`을 사용 |
+| 2026-11-06 | Phase 1을 Firebase 에뮬레이터로 진행 | 실제 프로젝트가 아직 없음 |
+| 2026-11-06 | 주인공 x=46, 몬스터 x=108로 조정 | 공격 준비 자세에서 검이 무대 밖으로 잘림 |
+| 2026-11-06 | 프로필 읽기 실패 시 재시도 화면, 캐릭터 생성은 transaction으로 처리 | 일시적 오류로 기존 프로필을 덮어쓸 수 있음 |

@@ -1,0 +1,14 @@
+tools/pixelfx/
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+node_modules/
+*.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

@@ -1,0 +1,123 @@
+# ASSET_MAP: 게임 상황별 pixelfx 에셋
+
+기준 커밋: pixelfx `a841596` (2026-10-31). `tools/pixelfx`는 gitignore 대상이므로 이 커밋에 고정해서 재현한다.
+
+확인 표시: ✅ contact sheet 또는 act strip을 직접 확인함 / ⬜ 메타데이터만 확인함, 사용하는 Phase에서 렌더링을 보고 확정.
+
+## 먼저 알아야 할 사실 (실제 렌더링으로 확인)
+
+1. **주인공은 회색 마네킹이다.** 24x38 캐릭터는 `DUMMY_PAL`을 쓴다. `HERO_PAL`은 12x19 소형 캐릭터 전용이라 이번 앱에 쓸 수 없다.
+2. **색 변경은 저장소 수정 없이 가능하다.** `node --import`로 `DUMMY_PAL`을 렌더 전에 덮어쓰는 방식을 시험했고 동작한다. 아래 "주인공 외형" 참고. 잔상(`ghost`)은 회색으로 남는데, 이번 시험에서 거슬릴 정도는 아니었다.
+3. **act 시트에는 hit-stop이 프레임으로 구워져 있다.** 주인공 시트를 앱에서 또 멈추면 정지가 2배가 된다. 앱에서 멈출 대상은 몬스터뿐이다.
+4. **act 시트 JSON의 `meta.image`는 실제 파일명과 다르다.** (`sword-slash.png` vs `melee-sword-slash.sheet.png`) 앱은 이 값을 믿지 말고 내보낼 때 이름을 통일한다.
+5. **동적 숫자는 시트로 만들 수 없다.** `ui/damage-number`의 숫자는 구워져 있다. 데미지 숫자는 명세대로 Flutter 텍스트로 그리고, 타격 불꽃만 시트를 쓴다.
+6. **시트 안 글자는 ASCII 영어다.** "LEVEL UP!" 등 연출 문구는 영어로 유지한다. 한글 UI는 앱 폰트로 표시한다.
+7. **몬스터에는 공격 동작이 없다.** `critters`는 대기 루프뿐이다. 몬스터 공격은 Flutter의 돌진(`AnimatedSlide`) + 주인공 쪽 타격 이펙트로 만든다.
+8. **`act`의 표적은 짚 인형이다.** 반드시 `--no-target`으로 내보낸다. 표적 거리는 `sword-slash` 58px, `heavy-cleave` 66px이다.
+9. **`gallery/fonts`의 Patch Pixel 폰트는 MIT가 아니다.** 앱에 포함하지 않는다.
+
+## 전투 무대 규격
+
+- 가상 무대: 폭 180px, 높이 150px, 바닥선 y=124.
+- 주인공 발 x=46, 몬스터 기준 x=108 (주인공 + 62px, 두 공격의 표적 거리 사이). 검을 뒤로 뺄 때 왼쪽이 잘리지 않도록 46으로 조정함.
+- 확대: `floor(화면 물리 픽셀 폭 / 180)` 정수배, `FilterQuality.none`.
+- 무대는 항상 어두운 배경. 시트의 글로우는 어두운 바탕에서만 제대로 보인다.
+- 큰 이펙트(`heavy-cleave` 220x128)는 무대 밖으로 나가는 먼지를 잘라낸다.
+
+## 주인공 (act 시트)
+
+| 상황 | 소스 | 프레임 | 크기 | 비고 | 확인 |
+|---|---|---|---|---|---|
+| 대기 | **신규** `hero/idle` | 루프 | 미정 | 검을 든 호흡 루프. 공격 첫 포즈와 맞춤 | - |
+| 공격 | `melee/sword-slash` | 49 | 150x116 | 약 1.6초 | ✅ |
+| 강공격 | `melee/heavy-cleave` | 78 | 220x128 | 약 2.6초. 대검으로 바뀌는 점은 감수 | ✅ |
+| 방어 | `impacts/shield-block` | 34 | 148x104 | 몬스터 타격 시 재생 | ✅ |
+| 포션 | `holy/heal` | 58 | 80x104 | | ✅ |
+| 레벨업 | `ui/level-up` | 97 | 176x138 | 결과 화면에서 재생 | ✅ |
+| 패배 | `spawn/shatter-death` | 100 | 172x96 | 얼음 연출 | ✅ |
+
+### 주인공 외형
+
+```js
+// scripts/hero_pal.mjs : node --import 로 렌더 전에 적재
+import { pathToFileURL } from "node:url";
+const { DUMMY_PAL } = await import(pathToFileURL(process.cwd() + "/src/core/actor.js").href);
+Object.assign(DUMMY_PAL, JSON.parse(process.env.HERO_PAL));
+```
+
+- 키: `A B C D E F G J`(밝음에서 어두움), `k`(외곽선), `m`(표식).
+- 외형 3종 × 주인공 시트 7종 = 시트 21장. 시험한 청록색은 `A #7fd8e8 B #3fa7c9 C #2a7aa3 D #1f5580 E #2a6a90 F #1b4468 G #16304d J #10233a m #ffd25a`.
+- 장비는 스프라이트에 반영하지 않고 스탯만 반영한다.
+
+## 몬스터 (루프 시트, 왼쪽을 보도록 `flip`)
+
+| 월드 | 몬스터 | 소스 | 크기 | 메모 | 확인 |
+|---|---|---|---|---|---|
+| 1 초원 | 슬라임 | `critters/slime` | 112x88 | 가장 읽기 좋음 | ✅ |
+| 1 초원 | 개구리 | `critters/frog` | 112x88 | | ✅ |
+| 1 초원 | 뱀 | `critters/snake` | 136x56 | 얇아서 존재감이 약함 | ✅ |
+| 2 동굴 | 박쥐 | `critters/bat` | 112x80 | 프레임 안에서 움직임 | ✅ |
+| 2 동굴 | 눈알 | `critters/eyeball` | 96x108 | | ✅ |
+| 2 동굴 | 도깨비불 | `critters/wisp` | 128x104 | | ⬜ |
+| 3 폐허 | 유령 | `critters/ghost` | 96x100 | | ✅ |
+| 3 폐허 | 불타는 해골 | `critters/flying-skull` | 96x132 | 존재감이 가장 강함 | ✅ |
+| 3 폐허 | 해파리 | `critters/jellyfish` | 96x120 | 수중 느낌이라 교체 가능 | ⬜ |
+
+월드 2·3의 이름은 기획서에 없어서 "동굴", "폐허"는 제안값이다. 필요하면 팔레트 변형을 추가한다.
+
+**보스 4종은 신규 제작한다:** 월드 보스 3종 + D-day 보스. `critters`에 보스 체급 이펙트가 없다.
+
+## 전투 이펙트 (주인공/몬스터 위에 겹침)
+
+| 상황 | 소스 | 비고 | 확인 |
+|---|---|---|---|
+| 몬스터 일반 공격 피격 | `impacts/hit-spark` | | ⬜ |
+| 몬스터 강공격 피격 | `impacts/crit-hit` | 216x136 | ⬜ |
+| 몬스터 등장 | `spawn/poof` | | ⬜ |
+| 몬스터 처치 | `spawn/poof` + 페이드, 또는 `spawn/coin-drop` | | ⬜ |
+| 데미지 숫자 | Flutter 텍스트 | 명세의 `Stack` + `AnimatedOpacity` | ✅ |
+
+## 결과·보상 연출
+
+| 상황 | 소스 | 옵션 | 확인 |
+|---|---|---|---|
+| 퀘스트 클리어 | `ui/quest-complete` | 기본 | ✅ |
+| 전투 승리 | `ui/quest-complete` | `{"text":"VICTORY!"}` | ✅ 원본 확인, 옵션 시안은 ⬜ |
+| 전투 패배 | `ui/quest-complete` | `{"text":"DEFEAT"}` + 어두운 팔레트 | ⬜ |
+| 축하 | `ui/confetti` | | ⬜ |
+| 골드 획득 | `ui/coin-collect` | | ⬜ |
+| 보물상자 | `pickups/chest-open` | 139프레임으로 시트가 큼 | ⬜ |
+| 칭호 획득 | `ui/achievement` | `{"title":"TITLE","text":"UNLOCKED"}` | ⬜ |
+| 골드/포션 아이콘 | `pickups/coin-spin`, `pickups/potion` | 루프 | ⬜ |
+
+기획 초안의 "신규 `ui/victory`"는 `text` 옵션으로 해결되므로 만들지 않는다.
+
+## 신규 제작 목록
+
+| 항목 | 이유 | Phase |
+|---|---|---|
+| `hero/idle` | 대기 루프 없음 | 1 |
+| 월드 배경 3종 (`scenes/meadow`, `cave`, `ruins`) | 타일셋 없음. 180x150 어두운 루프 | 5 |
+| 월드 보스 3종 | 보스 체급 없음 | 5 |
+| D-day 보스 | 특별 보스 필요 | 6 |
+
+모두 `pixelfx:pixelfx` 절차를 따른다: 드래프트, contact sheet 확인, 최소 3회 수정, `node tools/check.mjs <id>` 통과.
+
+## 앱 코드로 만드는 것
+
+- 버튼, 패널, 탭, 아이콘, HP바, 월드맵 UI: Flutter 위젯으로 픽셀풍 구현. pixelfx에 없음.
+- 한글: OFL 라이선스 픽셀 폰트(Galmuri 계열).
+- 라이선스 표시: pixelfx `LICENSE`, `NOTICE.md`, 폰트 라이선스를 `LicenseRegistry`에 등록.
+
+## 내보내기 규칙
+
+```bash
+node tools/render.mjs <id> --sheet                     # records/<id>/<name>.png, .json
+node tools/act.mjs <id> --sheet --no-target            # records/act/<cat>-<name>.sheet.png, .json
+HERO_PAL='{"A":"#7fd8e8",...}' node --import file:///<절대경로>/scripts/hero_pal.mjs tools/act.mjs <id> --sheet --no-target
+```
+
+- 결과는 `assets/fx/<이름>.png`, `.json`으로 복사한다. 쓰는 것만 포함한다.
+- 전 과정을 `scripts/export_fx.sh`에 남긴다.
+- 표본 시트는 60KB~390KB였다. 약 45장 기준 15MB 이내를 목표로 하고, Phase 5 끝에 실측한다.
+- 프레임이 많은 시트는 화면 진입 시 불러오고 나갈 때 해제한다.
