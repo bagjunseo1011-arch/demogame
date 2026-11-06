@@ -6,10 +6,10 @@
 
 - Phase 0, 1, 2, 3 완료. 다음은 Phase 4.
 - 패키지명은 `com.studyquest.app`.
-- 원격은 `bagjunseo1011-arch/demogame`이고 `main`에 Phase 1까지 올라가 있다. Phase 2, 3은 미커밋이다. 커밋은 사용자가 요청할 때만 한다.
+- 원격은 `bagjunseo1011-arch/demogame`이고 `main`에는 Phase 1까지 올라가 있다. Phase 2, 3과 Firebase 연결은 로컬 커밋만 있다.
 - `seed/questions.json`의 100문제는 초안이다. 정답과 해설은 사용자 검수 전이다.
-- 실제 Firebase 프로젝트 없이 로컬 에뮬레이터(`demo-studyquest`)로 개발 중이다. `lib/firebase_options.dart`는 임시값이다.
-- 설치됨: Flutter, Dart, Node, git, Java, Android SDK. 없음: 전역 Firebase CLI, FlutterFire CLI.
+- Firebase 프로젝트 `rpgstudy-e7b50`에 Android, iOS, Web 앱을 등록했다. 일반 빌드는 이 프로젝트로, `USE_EMULATOR=true` 빌드는 로컬 에뮬레이터(`demo-studyquest`)로 연결된다. Firestore(서울), 이메일 로그인, 보안 규칙, 초안 문제 100개가 실제 프로젝트에 적용되어 있다.
+- 설치됨: Flutter, Dart, Node, git, Java, Android SDK. 없음: 전역 Firebase CLI, FlutterFire CLI. Firebase CLI는 `npx`로 실행한다(PowerShell에서는 `npx.cmd`).
 - Android 에뮬레이터 이름은 `Medium_Phone_API_37.0`이다.
 - 큐넷 키는 gitignore된 `dart_defines.json`에 있다.
 
@@ -28,6 +28,7 @@ node tools/seed/seed.mjs
 ```bash
 flutter build web --dart-define=USE_EMULATOR=true
 ```
+실제 프로젝트로 실행할 때는 에뮬레이터 없이 아래처럼 빌드한다. 규칙을 바꾸면 `deploy --only firestore:rules`로 따로 배포한다.```bashflutter run --dart-define-from-file=dart_defines.json```
 
 ```bash
 npx -y http-server build/web -p 5173 -s -c-1
@@ -45,7 +46,6 @@ npx -y http-server build/web -p 5173 -s -c-1
 | 항목 | 필요한 시점 |
 |---|---|
 | Android 에뮬레이터 또는 실기기 | Phase 2 이전, 권장 Phase 1 |
-| Firebase 프로젝트, `firebase login` | Phase 1 |
 | 큐넷 API 키 (공공데이터포털) | Phase 2 |
 | 시드용 서비스 계정 키 (커밋 금지) | Phase 3 |
 | 문제 100개 초안 검수 | Phase 3 |
@@ -243,3 +243,4 @@ Phase를 나누거나 바꾸면 이 파일을 먼저 수정하고 사유를 아�
 | 2026-11-06 | 복습 동점은 오래된 오답부터 | wrongCount만으로는 순서가 정해지지 않음 |
 | 2026-11-06 | 문제은행 전체를 세션당 한 번 읽음 | 100문제 규모라 세트 구성, 풀이, 오답 노트가 같은 데이터를 쓰는 편이 단순함 |
 | 2026-11-06 | `ui/quest-complete` 연출은 Phase 4로 유지 | 보상 화면과 함께 들어감 |
+| 2026-11-06 | `firebase_options.dart`를 FlutterFire 없이 CLI 설정값으로 작성, `google-services.json` 미사용 | 이메일 로그인과 Firestore는 Dart 초기화로 충분하고, 전역 CLI와 Gradle 플러그인이 필요 없음 |
