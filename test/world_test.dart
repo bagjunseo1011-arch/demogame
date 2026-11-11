@@ -24,6 +24,10 @@ List<Stage> stages() => [
 
 /// A steady player: two battles and eight right answers a day, points spread,
 /// wearing the best gear the stages before have dropped.
+// The v1 economy the current monster table was tuned for. v2-3 replaces this
+// with the quiz-accuracy simulation and retunes the monsters.
+const _v1CorrectPerBonus = 5, _v1StreakPerSpd = 3;
+
 Combatant heroAtStage(int index, HeroJob job) {
   final day = index ~/ 2 + 1;
   var level = 1, exp = (day - 1) * 8 * GameRules.expPerCorrect;
@@ -32,7 +36,7 @@ Combatant heroAtStage(int index, HeroJob job) {
     level++;
   }
   final points = (level - 1) * GameRules.statPointsPerLevel;
-  final studied = (day - 1) * 8 ~/ GameRules.correctPerBonus;
+  final studied = (day - 1) * 8 ~/ _v1CorrectPerBonus;
   final atkGear = index > 14
       ? 6
       : index > 8
@@ -49,7 +53,7 @@ Combatant heroAtStage(int index, HeroJob job) {
     maxHp: job.stats.hp + (points ~/ 4) + studied ~/ 2,
     atk: job.stats.atk + (points * 2 ~/ 4) + (studied + 1) ~/ 2 + atkGear,
     def: job.stats.def + (points ~/ 4) + defGear,
-    spd: job.stats.spd + (day - 1) ~/ GameRules.streakPerSpd,
+    spd: job.stats.spd + (day - 1) ~/ _v1StreakPerSpd,
   );
 }
 
@@ -176,32 +180,47 @@ void main() {
     });
   }
 
-  test('직업마다 시트와 사운드가 모두 있다', () {
+  test('직업마다 효과 시트, 사운드, 남녀 스프라이트가 모두 있다', () {
     for (final job in heroJobs) {
-      for (final sheet in [
-        'idle',
-        job.attackSheet,
-        job.heavySheet,
-        'shield-block',
-        'heal',
-        'shatter-death',
-        'level-up',
-      ]) {
-        expect(
-          File('assets/fx/hero_${job.id}_$sheet.png').existsSync(),
-          isTrue,
-          reason: '${job.id} $sheet',
-        );
+      for (final sheet in [job.attackSheet, job.heavySheet]) {
+        expect(File('assets/fx/fx_$sheet.png').existsSync(), isTrue);
       }
       expect(File('assets/sfx/${job.attackSound}.wav').existsSync(), isTrue);
     }
+    for (final look in heroLooks) {
+      expect(File('assets/heroes/${look.id}.png').existsSync(), isTrue);
+      for (final anim in [
+        'idle',
+        'attack',
+        'heavy',
+        'guard',
+        'hurt',
+        'heal',
+        'death',
+      ]) {
+        expect(
+          File('assets/fx/hero_${look.id}_$anim.json').existsSync(),
+          isTrue,
+          reason: '${look.id} $anim',
+        );
+      }
+    }
+    for (final name in ['shield-block', 'heal', 'level-up']) {
+      expect(File('assets/fx/fx_$name.png').existsSync(), isTrue);
+    }
   });
 
-  test('예전 색상의 기사도 기사로 읽는다', () {
-    expect(jobOf('ember').label, '기사');
-    expect(jobOf('verdant').id, 'azure');
-    expect(jobOf('mage').label, '마법사');
-    expect(UserProfile.newHero('mage').stats.atk, 12);
-    expect(UserProfile.newHero('archer').job.attackSound, 'arrow');
+  test('직업은 look에서 읽고 예전 캐릭터도 그림을 찾는다', () {
+    expect(jobOf('mage_f').label, '마법사');
+    expect(jobOf('archer_m').attackSound, 'arrow');
+    expect(jobOf('knight_f').melee, isTrue);
+    expect(UserProfile.newHero('mage_f').stats.atk, 12);
+    expect(UserProfile.newHero('archer_m').job.id, 'archer');
+    for (final old in ['azure', 'ember', 'verdant']) {
+      expect(jobOf(old).id, 'knight');
+      expect(spriteOf(old), 'knight_m');
+    }
+    expect(spriteOf('mage'), 'mage_m');
+    expect(spriteOf('archer'), 'archer_m');
   });
 }

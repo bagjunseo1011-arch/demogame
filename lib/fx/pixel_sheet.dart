@@ -3,17 +3,16 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
-/// One hit in a pixelfx act. `frame` is where the blow lands in the sheet.
+/// One hit in a pixelfx act, [seconds] into the effect.
 class SheetHit {
   const SheetHit({
-    required this.frame,
+    required this.seconds,
     required this.freeze,
     required this.shake,
     required this.amp,
     required this.push,
   });
-  final int frame;
-  final double freeze, shake, amp, push;
+  final double seconds, freeze, shake, amp, push;
 }
 
 /// The timing of a pixelfx sheet, read from its JSON.
@@ -35,7 +34,6 @@ class SheetInfo {
     final size = p['frameSize'] as List, pivot = p['pivot'] as List;
     final fps = (p['fps'] as num).toDouble();
     final act = p['act'] as Map?;
-    final windup = (act?['windup'] as num?)?.toDouble() ?? 0;
     return SheetInfo(
       frames: p['frames'] as int,
       columns: p['columns'] as int,
@@ -48,7 +46,7 @@ class SheetInfo {
       hits: [
         for (final h in (act?['hits'] as List?) ?? const [])
           SheetHit(
-            frame: ((windup + (h['t'] as num)) * fps).round(),
+            seconds: (h['t'] as num).toDouble(),
             freeze: (h['freeze'] as num).toDouble(),
             shake: (h['shake'] as num).toDouble(),
             amp: (h['amp'] as num).toDouble(),

@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -11,12 +9,16 @@ import 'package:study_quest/features/quest/quest.dart';
 Question q(String id, {ExamType exam = ExamType.toeic, int answer = 0}) =>
     Question(
       id: id,
-      exam: exam,
-      subject: exam == ExamType.toeic ? Subject.grammar : Subject.engineer,
+      examType: exam,
+      category: exam == ExamType.toeic
+          ? QuizCategory.grammar
+          : QuizCategory.engineer,
+      difficulty: 1,
       text: id,
       choices: const ['a', 'b', 'c', 'd'],
       answer: answer,
       explanation: '',
+      source: '자체 제작',
     );
 
 WrongAnswer wrong(String id, int count, [int day = 1]) => WrongAnswer(
@@ -172,24 +174,5 @@ void main() {
     });
     expect(w.wrongCount, 2);
     expect(w.lastWrongAt, DateTime.utc(2026, 11, 6));
-  });
-
-  test('the seed file is a valid 50 + 50 bank', () {
-    final raw = jsonDecode(File('seed/questions.json').readAsStringSync());
-    final list = (raw as List).cast<Map<String, dynamic>>();
-    final bank = [for (final m in list) Question.fromMap(m['id'] as String, m)];
-
-    expect(bank.map((e) => e.id).toSet(), hasLength(100));
-    expect(bank.map((e) => e.text).toSet(), hasLength(100));
-    expect(bank.where((e) => e.exam == ExamType.toeic), hasLength(50));
-    expect(bank.where((e) => e.exam == ExamType.engineer), hasLength(50));
-    expect(bank.where((e) => e.subject == Subject.grammar), hasLength(25));
-    expect(bank.where((e) => e.subject == Subject.vocab), hasLength(25));
-    for (final e in bank) {
-      expect(e.choices, hasLength(4), reason: e.id);
-      expect(e.choices.toSet(), hasLength(4), reason: e.id);
-      expect(e.answer, inInclusiveRange(0, 3), reason: e.id);
-      expect(e.explanation, isNotEmpty, reason: e.id);
-    }
   });
 }

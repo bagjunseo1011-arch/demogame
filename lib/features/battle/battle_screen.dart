@@ -18,10 +18,17 @@ import 'battle_controller.dart';
 import 'battle_engine.dart';
 import 'world.dart';
 
-const _backdrops = {0: 'ruins', 1: 'meadow', 2: 'cave', 3: 'ruins'};
+const _heroAnims = [
+  'idle',
+  'attack',
+  'heavy',
+  'guard',
+  'hurt',
+  'heal',
+  'death',
+];
 
-/// Sheet centre to hero chest, in art pixels above the floor.
-const _chestY = 22.0;
+const _backdrops = {0: 'ruins', 1: 'meadow', 2: 'cave', 3: 'ruins'};
 
 class BattleScreen extends ConsumerWidget {
   const BattleScreen({super.key, required this.stageId, this.examId});
@@ -46,6 +53,7 @@ class BattleScreen extends ConsumerWidget {
     final s = profile.battleStats;
     return _Battle(
       job: profile.job,
+      sprite: profile.sprite,
       dday: exam,
       setup: (
         stage: stage,
@@ -59,8 +67,14 @@ class BattleScreen extends ConsumerWidget {
 }
 
 class _Battle extends ConsumerStatefulWidget {
-  const _Battle({required this.job, required this.setup, this.dday});
+  const _Battle({
+    required this.job,
+    required this.sprite,
+    required this.setup,
+    this.dday,
+  });
   final HeroJob job;
+  final String sprite;
   final BattleSetup setup;
   final Exam? dday;
 
@@ -98,6 +112,13 @@ class _BattleState extends ConsumerState<_Battle>
   final _frame = ValueNotifier(0);
 
   Map<String, PixelSheet>? _sheets;
+
+  /// The hero's own animation; idle when null.
+  PixelSheet? _bodyClip;
+  double _bodyT = 0;
+
+  /// The hero's step away from home, chasing [_bodyTarget].
+  double _body = 0, _bodyTarget = 0;
   double _idleT = 0, _monsterT = 0, _clipT = 0;
   PixelSheet? _clip;
   SheetHit? _clipHit;
@@ -171,16 +192,14 @@ class _BattleState extends ConsumerState<_Battle>
 
   Future<void> _load() async {
     final job = widget.job;
-    final hero = 'hero_${job.id}';
     final names = [
       _backdrops[_setup.stage.world]!,
       _monster.image,
-      '${hero}_idle',
-      '${hero}_${job.attackSheet}',
-      '${hero}_${job.heavySheet}',
-      '${hero}_shield-block',
-      '${hero}_heal',
-      '${hero}_shatter-death',
+      for (final anim in _heroAnims) 'hero_${widget.sprite}_$anim',
+      'fx_${job.attackSheet}',
+      'fx_${job.heavySheet}',
+      'fx_shield-block',
+      'fx_heal',
       'hit-spark',
       'crit-hit',
       'poof',
@@ -193,17 +212,16 @@ class _BattleState extends ConsumerState<_Battle>
       _sheets = {
         'back': loaded[0],
         'monster': loaded[1],
-        'idle': loaded[2],
-        'slash': loaded[3],
-        'heavy': loaded[4],
-        'block': loaded[5],
-        'heal': loaded[6],
-        'death': loaded[7],
-        'spark': loaded[8],
-        'crit': loaded[9],
-        'poof': loaded[10],
-        'victory': loaded[11],
-        'defeat': loaded[12],
+        for (final (i, anim) in _heroAnims.indexed) 'body_$anim': loaded[2 + i],
+        'slash': loaded[9],
+        'heavy': loaded[10],
+        'block': loaded[11],
+        'heal': loaded[12],
+        'spark': loaded[13],
+        'crit': loaded[14],
+        'poof': loaded[15],
+        'victory': loaded[16],
+        'defeat': loaded[17],
       };
     });
     await _play(_ctrl.start());
@@ -212,6 +230,11 @@ class _BattleState extends ConsumerState<_Battle>
   void _tick(double dt) {
     if (_sheets == null) return;
     _idleT += dt;
+    _body += (_bodyTarget - _body) * min(1, dt * 18);
+    _bodyT += dt;
+    if (_bodyClip case final clip? when _bodyT >= clip.info.seconds) {
+      _bodyClip = null;
+    }
     _shakeT = max(0, _shakeT - dt);
     _pushT = max(0, _pushT - dt);
     if (_freeze > 0) {
@@ -225,7 +248,7 @@ class _BattleState extends ConsumerState<_Battle>
     if (clip != null) {
       _clipT += dt;
       final hit = _clipHit;
-      if (hit != null && clip.info.frameAt(_clipT) >= hit.frame) {
+      if (hit != null && _clipT >= hit.seconds) {
         _clipHit = null;
         // The hero's sheet has the freeze baked in, so only the monster stops.
         _freeze = hit.freeze;
@@ -320,10 +343,35 @@ class _BattleState extends ConsumerState<_Battle>
     setState(() => _playing = false);
   }
 
-  /// Starts the hero's attack; its sound fires as the sheet begins.
-  Future<void> _attack({required bool heavy, required VoidCallback onHit}) {
-    Sound.play(widget.job.attackSound);
-    return _heroAct(heavy ? 'heavy' : 'slash', onHit: onHit);
+  void _pose(String anim) {
+    _bodyClip = _sheets!['body_$anim'];
+    _bodyT = 0;
+  }
+
+  /// Starts the hero's attack. Melee effects wait for the swing; the ranged
+  /// sheets are timed to their effects, which start with them.
+  Future<void> _attack({
+    required bool heavy,
+    required VoidCallback onHit,
+  }) async {
+    final job = widget.job;
+    _pose(heavy ? 'heavy' : 'attack');
+    if (job.melee) {
+      _bodyTarget = -4;
+      await _wait(heavy ? 0.5 : 0.36);
+      if (!mounted) return;
+      _bodyTarget = 13;
+    }
+    final soundAtHit = job.attackSound == 'arrow';
+    if (!soundAtHit) Sound.play(job.attackSound);
+    await _heroAct(
+      heavy ? 'heavy' : 'slash',
+      onHit: () {
+        if (soundAtHit) Sound.play(job.attackSound);
+        onHit();
+      },
+    );
+    _bodyTarget = 0;
   }
 
   Future<void> _heroHit(HitEvent e) => _attack(
@@ -334,7 +382,7 @@ class _BattleState extends ConsumerState<_Battle>
       _burst(
         e.heavy ? 'crit' : 'spark',
         _monsterHome,
-        GameRules.stageFloorY - _chestY,
+        GameRules.stageFloorY - (e.heavy ? 0.0 : 8.0),
       );
       _number('${e.damage}', _monsterHome, e.heavy ? pixelGold : pixelText);
     },
@@ -352,6 +400,7 @@ class _BattleState extends ConsumerState<_Battle>
 
   Future<void> _guard(GuardEvent e) async {
     Sound.play('guard');
+    _pose('guard');
     _ctrl.show(e);
     await _wait(0.4);
   }
@@ -359,6 +408,7 @@ class _BattleState extends ConsumerState<_Battle>
   Future<void> _potion(PotionEvent e) => _heroAct(
     'heal',
     onHit: () {
+      _pose('heal');
       Sound.play('potion');
       _ctrl.show(e);
       _number('+${e.healed}', GameRules.heroX.toDouble(), pixelGreen);
@@ -374,15 +424,17 @@ class _BattleState extends ConsumerState<_Battle>
     _ctrl.show(e);
     _number('${e.damage}', GameRules.heroX.toDouble(), pixelRed);
     if (e.guarded) {
+      _pose('guard');
       unawaited(_lungeTo2(0, 0.3));
       await _heroAct('block');
       return;
     }
+    _pose('hurt');
     _shake(e.heavy ? 0.4 : 0.2, e.heavy ? 4 : 2);
     _burst(
       e.heavy ? 'crit' : 'spark',
       GameRules.heroX + 6,
-      GameRules.stageFloorY - _chestY,
+      GameRules.stageFloorY - (e.heavy ? 0.0 : 8.0),
     );
     await _lungeTo2(0, 0.3);
   }
@@ -404,7 +456,8 @@ class _BattleState extends ConsumerState<_Battle>
       setState(() => _monsterGone = true);
       await _wait(0.9);
     } else {
-      await _heroAct('death');
+      _pose('death');
+      await _wait(_bodyClip!.info.seconds - 0.1);
       if (mounted) setState(() => _heroGone = true);
     }
     if (!mounted) return;
@@ -818,15 +871,21 @@ class _StagePainter extends CustomPainter {
       );
     }
     if (!b._heroGone) {
-      final clip = b._clip;
-      final hero = clip ?? sheets['idle']!;
-      hero.draw(
+      final body = b._bodyClip ?? sheets['body_idle']!;
+      body.draw(
         canvas,
-        hero.info.frameAt(clip == null ? b._idleT : b._clipT),
-        GameRules.heroX + dx,
+        body.info.frameAt(b._bodyClip == null ? b._idleT : b._bodyT),
+        GameRules.heroX + dx + b._body.roundToDouble(),
         floor,
       );
     }
+    final clip = b._clip;
+    clip?.draw(
+      canvas,
+      clip.info.frameAt(b._clipT),
+      GameRules.heroX + dx,
+      floor,
+    );
     for (final burst in b._bursts) {
       burst.sheet.draw(
         canvas,

@@ -1,28 +1,29 @@
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 
-/// A playable class. [id] names its `hero_{id}_*` sheets in assets/fx and is
-/// stored as `look`.
+/// A playable class. Its effects are `fx_{sheet}` in assets/fx.
 class HeroJob {
   const HeroJob({
     required this.id,
     required this.label,
-    required this.blurb,
     required this.stats,
     required this.attackSheet,
     required this.heavySheet,
     required this.attackSound,
+    required this.melee,
   });
 
-  final String id, label, blurb, attackSheet, heavySheet, attackSound;
+  final String id, label, attackSheet, heavySheet, attackSound;
   final Stats stats;
+
+  /// Melee heroes step into the blow; the others stand and shoot.
+  final bool melee;
 }
 
 const heroJobs = [
   HeroJob(
-    id: 'azure',
+    id: 'knight',
     label: '기사',
-    blurb: '튼튼하고 고르다',
     stats: Stats(
       hp: GameRules.startHp,
       atk: GameRules.startAtk,
@@ -32,31 +33,52 @@ const heroJobs = [
     attackSheet: 'sword-slash',
     heavySheet: 'heavy-cleave',
     attackSound: 'slash',
+    melee: true,
   ),
   HeroJob(
     id: 'mage',
     label: '마법사',
-    blurb: '공격이 강하다',
     stats: Stats(hp: 98, atk: 12, def: 4, spd: 5),
     attackSheet: 'fire-bolt',
     heavySheet: 'thunder-bolt',
     attackSound: 'magic',
+    melee: false,
   ),
   HeroJob(
     id: 'archer',
     label: '궁수',
-    blurb: '빠르고 먼저 공격한다',
     stats: Stats(hp: 95, atk: 10, def: 4, spd: 6),
     attackSheet: 'bow-shot',
     heavySheet: 'bow-power',
     attackSound: 'arrow',
+    melee: false,
   ),
 ];
 
-/// The class for a stored look. Heroes from before classes were knights in
-/// three colours, and all of them are knights now.
-HeroJob jobOf(String look) =>
-    heroJobs.firstWhere((j) => j.id == look, orElse: () => heroJobs.first);
+/// What can be picked: every class as a man and a woman, stored as `look`.
+const heroLooks = [
+  (id: 'knight_m', label: '기사 남'),
+  (id: 'knight_f', label: '기사 여'),
+  (id: 'mage_m', label: '마법사 남'),
+  (id: 'mage_f', label: '마법사 여'),
+  (id: 'archer_m', label: '궁수 남'),
+  (id: 'archer_f', label: '궁수 여'),
+];
+
+/// The file in assets/heroes for a stored look. Heroes from before these
+/// sprites are `azure`, `ember`, `verdant`, `mage` or `archer`.
+String spriteOf(String look) => switch (look) {
+  'azure' || 'ember' || 'verdant' => 'knight_m',
+  'mage' => 'mage_m',
+  'archer' => 'archer_m',
+  _ => look,
+};
+
+/// The class for a stored look.
+HeroJob jobOf(String look) {
+  final id = spriteOf(look).split('_').first;
+  return heroJobs.firstWhere((j) => j.id == id, orElse: () => heroJobs.first);
+}
 
 /// In the order of [Stats.values].
 const statLabels = ['체력', '공격력', '방어력', '민첩'];
@@ -135,10 +157,15 @@ class UserProfile {
     this.titles = const [],
     this.isPremium = false,
     this.soundOn = true,
+    this.name = '',
+    this.onboarded = true,
   });
 
-  factory UserProfile.newHero(String look) => UserProfile(
+  /// A new hero still has to register an exam before reaching the tabs.
+  factory UserProfile.newHero(String look, {String name = ''}) => UserProfile(
     look: look,
+    name: name,
+    onboarded: false,
     level: GameRules.startLevel,
     exp: GameRules.startExp,
     gold: GameRules.startGold,
@@ -166,6 +193,9 @@ class UserProfile {
     titles: List<String>.from(m['titles'] as List? ?? const []),
     isPremium: m['isPremium'] as bool? ?? false,
     soundOn: m['soundOn'] as bool? ?? true,
+    // Heroes from before v2 have no name and skipped onboarding.
+    name: m['name'] as String? ?? '',
+    onboarded: m['onboarded'] as bool? ?? true,
   );
 
   final String look;
@@ -182,8 +212,13 @@ class UserProfile {
   /// Set by the subscribe screen: there is no real payment behind it.
   final bool isPremium;
   final bool soundOn;
+  final String name;
+
+  /// False until a new hero has registered an exam.
+  final bool onboarded;
 
   HeroJob get job => jobOf(look);
+  String get sprite => spriteOf(look);
 
   /// Gear won so far, by id.
   Map<String, Equipment> get owned => {
@@ -214,6 +249,8 @@ class UserProfile {
   UserProfile copyWith({
     int? level,
     int? exp,
+    int? gold,
+    bool? onboarded,
     int? energy,
     int? statPoints,
     Stats? stats,
@@ -224,7 +261,7 @@ class UserProfile {
     look: look,
     level: level ?? this.level,
     exp: exp ?? this.exp,
-    gold: gold,
+    gold: gold ?? this.gold,
     energy: energy ?? this.energy,
     stats: stats ?? this.stats,
     statPoints: statPoints ?? this.statPoints,
@@ -235,6 +272,8 @@ class UserProfile {
     titles: titles,
     isPremium: isPremium,
     soundOn: soundOn,
+    name: name,
+    onboarded: onboarded ?? this.onboarded,
   );
 
   Map<String, dynamic> toMap() => {
@@ -252,5 +291,7 @@ class UserProfile {
     'titles': titles,
     'isPremium': isPremium,
     'soundOn': soundOn,
+    'name': name,
+    'onboarded': onboarded,
   };
 }

@@ -161,8 +161,10 @@ void main() {
   group('AI 해설 프롬프트', () {
     const q = Question(
       id: 'q',
-      exam: ExamType.toeic,
-      subject: Subject.grammar,
+      examType: ExamType.toeic,
+      category: QuizCategory.grammar,
+      difficulty: 1,
+      source: '자체 제작',
       text: 'Pick one',
       choices: ['alpha', 'beta', 'gamma', 'delta'],
       answer: 2,

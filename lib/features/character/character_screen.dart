@@ -8,9 +8,9 @@ import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 import '../../core/notifications.dart';
 import '../../core/theme.dart';
-import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
 import '../exam/exam.dart';
+import '../../fx/pixel_fx.dart';
 import 'user_profile.dart';
 
 class CharacterScreen extends ConsumerWidget {
@@ -21,115 +21,114 @@ class CharacterScreen extends ConsumerWidget {
     final p = ref.watch(profileProvider).value;
     if (p == null) return const SizedBox.shrink();
     final need = GameRules.expToLevelUp(p.level);
-    return LayoutBuilder(
-      builder: (context, box) => ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Center(
-            child: PixelFx(
-              name: 'hero_${p.job.id}_idle',
-              artWidth: 64,
-              artHeight: 72,
-              scale: artScale(context, box.maxWidth.clamp(0, 200), 64),
-            ),
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Center(
+          child: PixelFx(
+            name: 'hero_${p.sprite}_idle',
+            artWidth: 130,
+            artHeight: 110,
+            origin: const Offset(60, 100),
+            scale: artScale(context, MediaQuery.sizeOf(context).width, 130),
           ),
-          const SizedBox(height: 12),
-          Text(
-            'Lv.${p.level} ${p.job.label}',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineMedium
-                ?.copyWith(color: pixelGold),
-          ),
-          if (p.titles.isNotEmpty)
-            Text(p.titles.last, textAlign: TextAlign.center),
-          const SizedBox(height: 12),
-          Text('EXP ${p.exp} / $need'),
-          const SizedBox(height: 4),
-          LinearProgressIndicator(
-            value: p.exp / need,
-            minHeight: 8,
-            color: pixelGold,
-            backgroundColor: pixelLine,
-            semanticsLabel: '경험치',
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('골드 ${p.gold}'),
-              Text('에너지 ${p.energy}/${GameRules.maxEnergy}'),
-              Text('연속 출석 ${p.streakOn(seoulToday())}일'),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  ExcludeSemantics(
-                    child: SizedBox(
-                      height: 220,
-                      child: _StatRadar(p.battleStats),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Lv.${p.level} ${p.job.label}',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: pixelGold),
+        ),
+        if (p.titles.isNotEmpty)
+          Text(p.titles.last, textAlign: TextAlign.center),
+        const SizedBox(height: 12),
+        Text('EXP ${p.exp} / $need'),
+        const SizedBox(height: 4),
+        LinearProgressIndicator(
+          value: p.exp / need,
+          minHeight: 8,
+          color: pixelGold,
+          backgroundColor: pixelLine,
+          semanticsLabel: '경험치',
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('골드 ${p.gold}'),
+            Text('에너지 ${p.energy}/${GameRules.maxEnergy}'),
+            Text('연속 출석 ${p.streakOn(seoulToday())}일'),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                ExcludeSemantics(
+                  child: SizedBox(
+                    height: 220,
+                    child: _StatRadar(p.battleStats),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                for (final (i, label) in statLabels.indexed)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(label),
+                        Text(
+                          p.gearBonus.values[i] > 0
+                              ? '${p.battleStats.values[i]} '
+                                    '(장비 +${p.gearBonus.values[i]})'
+                              : '${p.stats.values[i]}',
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  for (final (i, label) in statLabels.indexed)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(label),
-                          Text(
-                            p.gearBonus.values[i] > 0
-                                ? '${p.battleStats.values[i]} '
-                                      '(장비 +${p.gearBonus.values[i]})'
-                                : '${p.stats.values[i]}',
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
           ),
-          if (p.statPoints > 0) ...[
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () => context.push('/character/stats'),
-              child: Text('스탯 포인트 ${p.statPoints} 분배'),
-            ),
-          ],
+        ),
+        if (p.statPoints > 0) ...[
           const SizedBox(height: 12),
-          for (final slot in equipmentSlots.keys) _SlotTile(p, slot),
-          const SizedBox(height: 12),
-          const _NotificationSwitch(),
-          Card(
-            child: SwitchListTile(
-              title: const Text('소리'),
-              value: p.soundOn,
-              onChanged: (on) =>
-                  userDoc(FirebaseAuth.instance.currentUser!.uid)
-                      .update({'soundOn': on})
-                      .ignore(),
-            ),
+          FilledButton(
+            onPressed: () => context.push('/character/stats'),
+            child: Text('스탯 포인트 ${p.statPoints} 분배'),
           ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            onPressed: () => context.push('/subscribe'),
-            child: Text(p.isPremium ? '구독 중' : '구독 안내'),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: () =>
-                showLicensePage(context: context, applicationName: '스터디 퀘스트'),
-            child: const Text('오픈소스 라이선스'),
-          ),
-          const SizedBox(height: 8),
-          const OutlinedButton(onPressed: _signOut, child: Text('로그아웃')),
         ],
-      ),
+        const SizedBox(height: 12),
+        for (final slot in equipmentSlots.keys) _SlotTile(p, slot),
+        const SizedBox(height: 12),
+        const _NotificationSwitch(),
+        Card(
+          child: SwitchListTile(
+            title: const Text('소리'),
+            value: p.soundOn,
+            onChanged: (on) =>
+                userDoc(FirebaseAuth.instance.currentUser!.uid)
+                    .update({'soundOn': on})
+                    .ignore(),
+          ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => context.push('/subscribe'),
+          child: Text(p.isPremium ? '구독 중' : '구독 안내'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: () =>
+              showLicensePage(context: context, applicationName: '스터디 퀘스트'),
+          child: const Text('오픈소스 라이선스'),
+        ),
+        const SizedBox(height: 8),
+        const OutlinedButton(onPressed: _signOut, child: Text('로그아웃')),
+      ],
     );
   }
 }

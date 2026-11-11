@@ -8,14 +8,6 @@ git -C tools/pixelfx checkout -q "$PIXELFX_COMMIT" -- src tools
 cp -r fx_src/. tools/pixelfx/src/fx/
 cd tools/pixelfx
 
-# id look [out-name]: writes assets/fx/hero_<look>_<name>.{png,json}
-hero() {
-  local id=$1 look=$2 pal=$3 name=${4:-${1#*/}}
-  HERO_PAL="$pal" node --import "file:///$ROOT/scripts/hero_pal.mjs" tools/act.mjs "$id" --sheet --no-target
-  local base="records/act/${id/\//-}.sheet"
-  cp "$base.png" "$ROOT/assets/fx/hero_${look}_$name.png"
-  cp "$base.json" "$ROOT/assets/fx/hero_${look}_$name.json"
-}
 # id [opts-json] [out-name]: writes assets/fx/<out-name>.{png,json}
 fx() {
   local id=$1 opts=${2:-} name=${3:-${1#*/}} src=${1#*/}
@@ -24,20 +16,14 @@ fx() {
   cp "records/$id/$src.json" "$ROOT/assets/fx/$name.json"
 }
 
-AZURE='{"A":"#7fd8e8","B":"#3fa7c9","C":"#2a7aa3","D":"#1f5580","E":"#2a6a90","F":"#1b4468","G":"#16304d","J":"#10233a","m":"#ffd25a"}'
-MAGE='{"A":"#d8b8ff","B":"#a87ae8","C":"#7a4fc4","D":"#553091","E":"#6a3fa8","F":"#432478","G":"#301a58","J":"#1f103c","m":"#ffd25a"}'
-ARCHER='{"A":"#c4eb8a","B":"#7fc25a","C":"#4f9445","D":"#2f6a3f","E":"#3f7f42","F":"#245236","G":"#1a3a2c","J":"#112620","m":"#ffd25a"}'
 
-for id in hero/idle melee/sword-slash melee/heavy-cleave; do hero "$id" azure "$AZURE"; done
-hero hero/idle-staff mage "$MAGE" idle
-hero hero/fire-bolt mage "$MAGE"
-hero hero/thunder-bolt mage "$MAGE"
-hero hero/idle-bow archer "$ARCHER" idle
-hero hero/bow-shot archer "$ARCHER"
-hero hero/bow-power archer "$ARCHER"
-for entry in "azure:$AZURE" "mage:$MAGE" "archer:$ARCHER"; do
-  look=${entry%%:*} pal=${entry#*:}
-  for id in ui/level-up impacts/shield-block holy/heal spawn/shatter-death; do hero "$id" "$look" "$pal"; done
+# The attack and support effects, without a body: the heroes are sprites in assets/heroes.
+for id in melee/sword-slash melee/heavy-cleave hero/fire-bolt hero/thunder-bolt hero/bow-shot hero/bow-power \
+  impacts/shield-block holy/heal ui/level-up; do
+  name=${id#*/}
+  node tools/render.mjs "$id" --sheet --no-actor
+  cp "records/$id/$name.png" "$ROOT/assets/fx/fx_$name.png"
+  cp "records/$id/$name.json" "$ROOT/assets/fx/fx_$name.json"
 done
 fx critters/slime
 fx ui/quest-complete

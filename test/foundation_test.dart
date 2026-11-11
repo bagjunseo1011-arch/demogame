@@ -15,7 +15,7 @@ SheetInfo sheet(String name) => SheetInfo.fromJson(
 void main() {
   group('SheetInfo', () {
     test('one-shots hold the last frame, loops wrap', () {
-      final once = sheet('hero_azure_sword-slash');
+      final once = sheet('fx_sword-slash');
       expect(once.loop, isFalse);
       expect(once.frameAt(0), 0);
       expect(once.frameAt(999), once.frames - 1);
@@ -26,8 +26,8 @@ void main() {
     });
 
     test('reads the hit of a real act sheet', () {
-      final hit = sheet('hero_azure_sword-slash').hits.single;
-      expect(hit.frame, 18); // (0.55 windup + 0.06) * 30 fps
+      final hit = sheet('fx_sword-slash').hits.single;
+      expect(hit.seconds, 0.06);
       expect(hit.freeze, 0.14);
       expect(hit.push, 2.8);
     });

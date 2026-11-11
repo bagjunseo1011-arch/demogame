@@ -1,0 +1,1534 @@
+{
+ "frames": [
+  {
+   "filename": "bow-power 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 1",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 2",
+   "frame": {
+    "x": 264,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 3",
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 4",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 5",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 6",
+   "frame": {
+    "x": 792,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 7",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 8",
+   "frame": {
+    "x": 132,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 9",
+   "frame": {
+    "x": 264,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 10",
+   "frame": {
+    "x": 396,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 11",
+   "frame": {
+    "x": 528,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 12",
+   "frame": {
+    "x": 660,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 13",
+   "frame": {
+    "x": 792,
+    "y": 96,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 14",
+   "frame": {
+    "x": 0,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 15",
+   "frame": {
+    "x": 132,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 16",
+   "frame": {
+    "x": 264,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 17",
+   "frame": {
+    "x": 396,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 18",
+   "frame": {
+    "x": 528,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 19",
+   "frame": {
+    "x": 660,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 20",
+   "frame": {
+    "x": 792,
+    "y": 192,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 21",
+   "frame": {
+    "x": 0,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 22",
+   "frame": {
+    "x": 132,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 23",
+   "frame": {
+    "x": 264,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 24",
+   "frame": {
+    "x": 396,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 25",
+   "frame": {
+    "x": 528,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 26",
+   "frame": {
+    "x": 660,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 27",
+   "frame": {
+    "x": 792,
+    "y": 288,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 28",
+   "frame": {
+    "x": 0,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 29",
+   "frame": {
+    "x": 132,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 30",
+   "frame": {
+    "x": 264,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 31",
+   "frame": {
+    "x": 396,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 32",
+   "frame": {
+    "x": 528,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 33",
+   "frame": {
+    "x": 660,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 34",
+   "frame": {
+    "x": 792,
+    "y": 384,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 35",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 36",
+   "frame": {
+    "x": 132,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 37",
+   "frame": {
+    "x": 264,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 38",
+   "frame": {
+    "x": 396,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 39",
+   "frame": {
+    "x": 528,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 40",
+   "frame": {
+    "x": 660,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 41",
+   "frame": {
+    "x": 792,
+    "y": 480,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 42",
+   "frame": {
+    "x": 0,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 43",
+   "frame": {
+    "x": 132,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 44",
+   "frame": {
+    "x": 264,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 45",
+   "frame": {
+    "x": 396,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 46",
+   "frame": {
+    "x": 528,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 47",
+   "frame": {
+    "x": 660,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 48",
+   "frame": {
+    "x": 792,
+    "y": 576,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 49",
+   "frame": {
+    "x": 0,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 50",
+   "frame": {
+    "x": 132,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 51",
+   "frame": {
+    "x": 264,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 52",
+   "frame": {
+    "x": 396,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 53",
+   "frame": {
+    "x": 528,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 54",
+   "frame": {
+    "x": 660,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 55",
+   "frame": {
+    "x": 792,
+    "y": 672,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 56",
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 57",
+   "frame": {
+    "x": 132,
+    "y": 768,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 58",
+   "frame": {
+    "x": 264,
+    "y": 768,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 59",
+   "frame": {
+    "x": 396,
+    "y": 768,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bow-power 60",
+   "frame": {
+    "x": 528,
+    "y": 768,
+    "w": 132,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 96
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "bow-power.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 924,
+   "h": 864
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "bow-power",
+    "from": 0,
+    "to": 60,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "hero/bow-power",
+   "name": "Power shot",
+   "fps": 30,
+   "loop": false,
+   "frames": 61,
+   "frameSize": [
+    132,
+    96
+   ],
+   "pivot": [
+    36,
+    80
+   ],
+   "columns": 7,
+   "act": {
+    "windup": 0.3,
+    "recovery": 0,
+    "onBody": false,
+    "targets": [],
+    "hits": [
+     {
+      "t": 1.12,
+      "freeze": 0.12,
+      "shake": 0.26,
+      "amp": 3,
+      "push": 2.8
+     }
+    ],
+    "poses": [
+     {
+      "t": -0.3,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 6,
+       "by": -17,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "bow",
+       "sa": -0.4
+      }
+     },
+     {
+      "t": -0.08,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 18,
+       "fy": -28,
+       "bx": 10,
+       "by": -27,
+       "ffx": 11,
+       "fbx": -9,
+       "weapon": "bow",
+       "sa": 0,
+       "lean": 1,
+       "nocked": true
+      }
+     },
+     {
+      "t": 0.4,
+      "how": "smooth",
+      "pose": {
+       "crouch": 5,
+       "fx": 18,
+       "fy": -28,
+       "bx": -4,
+       "by": -29,
+       "ffx": 11,
+       "fbx": -9,
+       "weapon": "bow",
+       "sa": 0,
+       "lean": -3,
+       "nocked": true,
+       "pull": true
+      }
+     },
+     {
+      "t": 1.05,
+      "how": "smooth",
+      "pose": {
+       "crouch": 6,
+       "fx": 18,
+       "fy": -28,
+       "bx": -4,
+       "by": -29,
+       "ffx": 11,
+       "fbx": -9,
+       "weapon": "bow",
+       "sa": 0,
+       "lean": -4,
+       "nocked": true,
+       "pull": true
+      }
+     },
+     {
+      "t": 1.052,
+      "how": "snap",
+      "pose": {
+       "crouch": 3,
+       "fx": 19,
+       "fy": -28,
+       "bx": -10,
+       "by": -33,
+       "ffx": 11,
+       "fbx": -9,
+       "weapon": "bow",
+       "sa": 0,
+       "lean": 3,
+       "nocked": false,
+       "x": -3,
+       "pull": false
+      }
+     },
+     {
+      "t": 1.5,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 19,
+       "fy": -28,
+       "bx": -6,
+       "by": -25,
+       "ffx": 11,
+       "fbx": -9,
+       "weapon": "bow",
+       "sa": 0,
+       "lean": 3,
+       "nocked": false,
+       "x": -3,
+       "pull": false
+      }
+     },
+     {
+      "t": 1.8,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 6,
+       "by": -17,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "bow",
+       "sa": -0.4
+      }
+     },
+     {
+      "t": 2,
+      "how": "smooth",
+      "pose": {
+       "crouch": 3,
+       "fx": 12,
+       "fy": -20,
+       "bx": 6,
+       "by": -17,
+       "ffx": 7,
+       "fbx": -7,
+       "weapon": "bow",
+       "sa": -0.4
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -3,8 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
-import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
+import 'hero_sprite.dart';
 import 'user_profile.dart';
 
 class CreateCharacterScreen extends StatefulWidget {
@@ -15,7 +15,7 @@ class CreateCharacterScreen extends StatefulWidget {
 }
 
 class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
-  String _look = heroJobs.first.id;
+  String _look = heroLooks.first.id;
   bool _busy = false;
   String? _error;
 
@@ -59,13 +59,14 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('함께 공부할 직업을 골라 주세요.'),
+                      const Text('함께 공부할 캐릭터를 골라 주세요.'),
                       const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          for (final look in heroJobs)
-                            Expanded(child: _lookTile(look, width)),
-                        ],
+                      GridView.count(
+                        crossAxisCount: 2,
+                        shrinkWrap: true,
+                        childAspectRatio: 1.15,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [for (final l in heroLooks) _lookTile(l)],
                       ),
                       if (_error != null) ...[
                         const SizedBox(height: 12),
@@ -87,7 +88,7 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
     );
   }
 
-  Widget _lookTile(HeroJob look, double width) {
+  Widget _lookTile(({String id, String label}) look) {
     final selected = look.id == _look;
     return Semantics(
       button: true,
@@ -96,8 +97,8 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
       child: InkWell(
         onTap: () => setState(() => _look = look.id),
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          margin: const EdgeInsets.all(4),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
             color: pixelPanel,
             border: Border.all(
@@ -107,12 +108,7 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
           ),
           child: Column(
             children: [
-              PixelFx(
-                name: 'hero_${look.id}_idle',
-                artWidth: 64,
-                artHeight: 72,
-                scale: artScale(context, (width - 56) / 3, 64),
-              ),
+              HeroSprite(look.id, height: 96),
               const SizedBox(height: 8),
               ExcludeSemantics(child: Text(look.label)),
             ],

@@ -2,9 +2,10 @@
 
 참조 문서 우선순위: 이 계획의 결정 사항 > `docs/FEATURE_SPEC.md` > `docs/PRD.md`. 에셋은 `docs/ASSET_MAP.md`를 따른다.
 
-## 현재 상태 (2026-11-06)
+## 현재 상태 (2026-11-11)
 
-- Phase 0~6 완료. 수용 기준 대조는 `docs/ACCEPTANCE.md`에 있다.
+- Phase 0~6 완료 (v1). 2026-11-09 기획 변경으로 v2 전환을 시작했다. 차이표는 `docs/CHANGE_v2.md`, 단계는 아래 "v2" 절이다. `ACCEPTANCE.md`는 v1 기준이며 v2 5단계에서 갱신한다.
+- v2 1·2단계 완료. 캐릭터 교체와 프레임 애니메이션 작업은 아직 커밋 전이다.
 - 패키지명은 `com.studyquest.app`.
 - 원격은 `bagjunseo1011-arch/demogame`이고 `main`에는 Phase 1까지 올라가 있다. Phase 2, 3과 Firebase 연결은 로컬 커밋만 있다.
 - `seed/questions.json`의 100문제는 초안이다. 정답과 해설은 사용자 검수 전이다.
@@ -66,17 +67,17 @@ iOS 빌드는 Windows에서 검증할 수 없다. iOS는 코드만 호환되게 
 | 항목 | 값 |
 |---|---|
 | 초기값 | level 1, exp 0, gold 0, energy 0, hp 100, atk 10, def 5, spd 5, statPoints 0 |
-| 퀘스트 | 정답 6개 이상 클리어, 정답당 10 EXP, 하루 1회 |
+| 퀴즈 | 공격 시 난이도 1~2, 강공격 시 난이도 3 출제. 정답 10 EXP, 강공격 정답 20 EXP. 오답은 피해 0, 해설 2초 이상 |
 | 날짜 | `DateTime.now().toUtc() + 9시간`, 문서 키 `yyyy-MM-dd` |
-| 레벨업 | 필요 EXP = 레벨 × 100, 레벨당 statPoints 3 |
-| 에너지 | 클리어 +10, 입장 -5, 상한 100, 자연 회복 없음 |
-| 전투 | 공격 1.0배, 강공격 1.8배(쿨타임 3턴), 포션 전투당 2회·최대 HP 30% |
+| 레벨업 | 필요 EXP = 레벨 × 100, 레벨당 statPoints 3. 포인트 1 = 체력 +10 / 공격 +2 / 방어 +2 / 민첩 +1 |
+| 에너지 | 없음 (v2에서 제거) |
+| 전투 | 공격 1.0배, 강공격 2.0배(쿨타임 3턴, 오답이어도 시작), 포션 전투당 1회·최대 HP 30% |
 | 공식 | 데미지 `max(1, ATK×배율 − DEF×0.5) × 0.9~1.1` 반올림 |
 | 회피 | `clamp((내 SPD − 적 SPD) × 2%, 0, 30%)` |
 | 턴 | 속도 동률이면 플레이어 선공, 방어 시 받는 피해 50% |
 | 몬스터 | 3턴마다 강공격 1.5배 |
-| 보너스 | 과목 누적 정답 5개당 해당 스탯 +1, 연속 출석 3일마다 SPD +1 |
-| 복습 | 세트당 최대 3문제, wrongCount 큰 순, 복습에서 맞히면 오답 노트에서 삭제 |
+| 보너스 | 과목 누적 정답 20개당 해당 스탯 +1(상한 +10), 출석(하루 첫 승리) 7일마다 SPD +1 |
+| 복습 | 전투 출제에서 미해결 오답(resolved=false)을 먼저, 맞히면 resolved=true |
 | 시험 | 여러 개면 가장 임박한 시험 기준, 토익 일정은 직접 입력 |
 | 스테이지 | 이전 스테이지 클리어 시 해금, 월드 보스는 6번째 |
 | 로그인 | 이메일/비밀번호 |
@@ -204,6 +205,51 @@ iOS 빌드는 Windows에서 검증할 수 없다. iOS는 코드만 호환되게 
 
 ---
 
+## v2: 공격 = 문제 풀이 전환 (2026-11-11)
+
+**근거:** 2026-11-09 기획안과 제안서. 차이표와 결정은 `docs/CHANGE_v2.md`.
+**원칙:** 단계마다 보고하고 멈춘다. 커밋·푸시·실제 시드는 사용자 요청 시에만. 각 단계는 `flutter analyze` 0, 전체 테스트 통과, 에뮬레이터 확인으로 끝난다.
+
+### v2-1 계획 ✅
+`CHANGE_v2.md`와 이 절. 코드 변경 없음.
+
+### v2-2 데이터와 성장 (순수 Dart, 테스트 먼저) ✅
+**결과:** `lib/core/quiz_result.dart`(`QuizCategory`, `QuizResult`), `lib/features/quiz/question.dart`(`Question`, `WrongAnswer.resolved`, `pickQuestion`), `lib/features/growth/growth.dart`(`grantBattleReward`, `BattleReward`, 가중 `allocateStats`, `statGain`). 시드 난이도: 토익 1/2/3 = 18/15/17, 정보처리기사 15/18/17. 스테이지 `rewards.exp` 추가. 테스트 127개 통과.
+**계획과 다른 점:** 출제 함수는 별도 `pick.dart` 대신 `question.dart`에 두었다. 에너지·퀘스트 상수, `energyCost`, `UserProfile.energy`·`isPremium`은 아직 그 화면이 살아 있어 v2-3·v2-4에서 화면과 함께 지운다. `world_test`의 승률 테스트는 v1 성장 상수를 테스트 안에 고정해 두었고 v2-3에서 퀴즈 정답률 시뮬레이션으로 바꾼다.
+**의존:** 없음. **롤백:** 새 파일 삭제, 시드 되돌리기.
+1. `lib/core/quiz_result.dart`: `QuizResult(qid, correct, category, difficulty)`, 전투 기록용 `heavy` 포함 레코드.
+2. `lib/features/quiz/question.dart`: `Question`을 `examType`, `category`, `difficulty`, `source`로. 실제 프로젝트의 v1 문서를 위해 `exam`/`subject` 키와 `difficulty` 기본값 2를 한 줄씩 허용.
+3. `seed/questions.json`: 100문제에 `difficulty`, `source` 배정(기준은 CHANGE_v2 4절). 시험별 난이도 3 ≥ 15 테스트.
+4. `lib/features/quiz/pick.dart`: `pickQuestion({pool, wrong, used, difficulties, random})` 미해결 오답 우선 → 미사용 섞기 → 난이도 소진 시 전체.
+5. `lib/core/game_rules.dart`: 에너지·퀘스트 상수 삭제. `heavyMultiplier 2.0`, `expPerHeavy 20`, `potionsPerBattle 1`, `correctPerBonus 20`, `bonusCap 10`, `streakPerSpd 7`, `statPointWeights`.
+6. `lib/features/growth/growth.dart`: `grantBattleReward(profile, {answers, won, stageExp, stageGold, date})` → EXP(정답 10/강공격 20, 승리 시 스테이지 EXP), 골드(승리), 과목 보너스(20개당, 상한 10), 출석(하루 첫 승리, 7일마다 SPD). `allocateStats`에 가중치.
+7. `UserProfile`: `name`, `onboarded` 추가, `energy`·`isPremium` 제거. 기존 문서 기본값.
+8. `seed/stages.json`: `energyCost` 삭제, `rewards.exp` 추가(일반 20+5i, 보스 2배).
+**테스트:** growth_test 재작성, quiz 출제 테스트, 시드 유효성. 기존 quest_test는 삭제.
+
+### v2-3 전투 엔진과 밸런스
+**의존:** v2-2. **롤백:** 엔진 되돌리기.
+1. `BattleEngine.act(action, {QuizResult? quiz})`: 공격·강공격은 `quiz` 필수. 오답 → `MissEvent(heavy)` 피해 0, 강공격 쿨타임 시작, 몬스터 턴. 포션 1회.
+2. 기록: 엔진이 `answers` 목록(qid, correct, heavy, category, difficulty)을 쌓는다.
+3. `lib/features/stage/world.dart`: `enterStage`·`NotEnoughEnergy` 삭제. `settleBattle(battleId, stage, engine결과)` 트랜잭션: `battles/{battleId}` 있으면 종료, 없으면 battle 문서 + `grantBattleReward` + `stageProgress`(승리 시) + `wrongAnswers` 갱신(오답 increment·lastPicked, 정답은 resolved=true)을 한 번에.
+4. 밸런스: 정답률 60·70·80%에서 꾸준한 플레이어 기준 승률 시뮬레이션, 몬스터 수치 재조정. 초반 몬스터는 더 약하게. 표를 이 절 아래에 기록.
+**테스트:** 엔진(오답 0피해·쿨타임·포션 1회·답안 기록), 정산 순수 부분(같은 id 두 번 → 한 번), 승률 구간.
+
+### v2-4 화면
+**의존:** v2-2, v2-3. **롤백:** 라우터 되돌리기.
+1. 폴더 이동: `quest/` → `quiz/`(문제·출제·퀴즈 위젯·해설·AI 해설), `wrong_note/`(오답 노트); `battle/world*.dart` → `stage/`; `character/growth.dart`, `stats_screen.dart` → `growth/`. `subscribe/`, 퀘스트·결과 화면 삭제.
+2. 하단 탭 학습/전투/캐릭터. 학습 탭: D-day 카드, 시험 등록, 오답 노트.
+3. 온보딩: 캐릭터 생성에 이름 입력. 생성 후 `onboarded=false`면 시험 등록(첫 등록 시 `onboarded=true`, "나중에" 가능).
+4. 전투: 공격·강공격 → 무대 아래 퀴즈 패널(문제, 4지선다) → 결과를 엔진에 전달. 오답은 해설 패널 2초 이상 + 다음 버튼 후 몬스터 턴. 에너지 표시·문구 삭제, 패배 문구는 "다시 도전".
+5. 알림 문구: 매일 20시 "오늘의 전투".
+6. AI 해설: 구독 확인 삭제.
+**확인:** 에뮬레이터에서 신규 가입 → 이름·외형 → 시험 등록 → 전투 퀴즈 정답·오답 → 승리 → 레벨업 → 스탯 분배 → 오답 노트 → 재전투에서 복습 출제.
+
+### v2-5 정리
+1. 시드 재생성과 로컬 적재, `ACCEPTANCE.md`를 v2 기준(기획안 기능 목록 P0·P1·P2)으로 재작성, `ASSET_MAP` 영향 없음 확인.
+2. `/ecc:flutter-review`, 보안 규칙에 `battles` 포함 확인(기존 `users/{uid}/**` 규칙으로 충족).
+3. 전체 흐름 재확인. 실제 프로젝트 시드와 커밋은 사용자 요청 시.
+
 ## Phase 완료 절차
 
 1. `/ecc:flutter-test`, `flutter analyze` 경고 0.
@@ -271,3 +317,6 @@ Phase를 나누거나 바꾸면 이 파일을 먼저 수정하고 사유를 아�
 | 2026-11-07 | 색상 3종을 기사(`azure`), 마법사(`mage`), 궁수(`archer`) 3직업으로 교체. 기존 `ember`, `verdant`는 기사로 읽음 | 사용자 요청. 시트 수가 유지됨 |
 | 2026-11-07 | 시작 스탯: 기사 100/10/5/5, 마법사 98/12/4/5, 궁수 95/10/4/6 (HP/공/방/민). 기사는 기존 그대로 | 세 직업 모두 시뮬레이션 승률 구간 안에 들도록 조정 |
 | 2026-11-07 | 효과음 13종, 전투 배경음 3곡을 `scripts/gen_sfx.mjs`로 합성, 재생은 `audioplayers`, 설정은 `users.soundOn` | 사용자 요청. 합성음이라 라이선스 부담이 없음 |
+| 2026-11-07 | 주인공을 사용자가 제공한 그림의 남녀 6종 스프라이트로 교체(`assets/heroes`). `look`은 `knight_m` 형식 | 사용자 요청 디자인 |
+| 2026-11-07 | 주인공 동작 7종을 `scripts/animate_heroes.cjs`로 스프라이트에서 프레임별 생성, 효과는 `fx_*` 시트로 겹침 | 사용자 요청. 그림이 포즈 1장이라 몸, 무기, 망토를 나눠 움직임 |
+| 2026-11-11 | 기획 변경(v2): 일일 퀘스트·에너지 제거, 공격 시 퀴즈 출제, 구독 제거, A/B 폴더 구조 | 2026-11-09 기획안. 상세는 `CHANGE_v2.md` |

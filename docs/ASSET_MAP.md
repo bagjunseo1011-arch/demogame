@@ -26,6 +26,8 @@
 
 ## 주인공 (act 시트)
 
+> 2026-11-07부터 주인공 몸은 `assets/heroes` 스프라이트를 쓴다. 아래 표의 효과만 몸 없이 `fx_*`로 내보낸다. 스프라이트 원본은 `fx_src/heroes_source.webp`, 추출은 `scripts/extract_heroes.cjs`, 프레임 생성은 `scripts/animate_heroes.cjs`다.
+
 | 상황 | 소스 | 프레임 | 크기 | 비고 | 확인 |
 |---|---|---|---|---|---|
 | 대기 | **신규** `hero/idle` | 루프 | 미정 | 검을 든 호흡 루프. 공격 첫 포즈와 맞춤 | - |

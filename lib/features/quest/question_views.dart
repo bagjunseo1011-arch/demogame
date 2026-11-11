@@ -66,7 +66,7 @@ class QuestionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    review ? '${question.subject.label} · 복습' : question.subject.label,
+    review ? '${question.category.label} · 복습' : question.category.label,
     style: TextStyle(color: review ? pixelGold : pixelDim),
   );
 }

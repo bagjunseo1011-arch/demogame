@@ -21,11 +21,16 @@ abstract final class GameRules {
   static const reviewPerQuest = 3;
 
   static const expPerCorrect = 10;
+  static const expPerHeavy = 20;
   static const energyPerClear = 10;
   static const maxEnergy = 100;
   static const statPointsPerLevel = 3;
-  static const correctPerBonus = 5;
-  static const streakPerSpd = 3;
+  static const correctPerBonus = 20;
+  static const bonusCap = 10;
+  static const streakPerSpd = 7;
+
+  /// What one stat point adds, in [Stats.values] order: hp, atk, def, spd.
+  static const statPointGain = [10, 2, 2, 1];
   static int expToLevelUp(int level) => level * 100;
 
   /// The D-day boss's stage in `stages`, outside the worlds.

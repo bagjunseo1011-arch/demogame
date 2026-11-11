@@ -21,7 +21,7 @@ String explanationPrompt(Question q, int? picked) {
       ? '기록 없음'
       : '${choiceLetter(picked)}. ${q.choices[picked]}';
   return '''
-당신은 ${q.subject.label} 시험을 준비하는 학습자의 튜터입니다.
+당신은 ${q.category.label} 시험을 준비하는 학습자의 튜터입니다.
 학습자가 틀린 문제를 한국어로 설명해 주세요.
 학습자가 왜 그 답을 골랐을지 짚고, 정답인 이유와 비슷한 문제에서 쓸 요령을 다섯 문장 이내로 쓰세요.
 마크다운 없이 평문으로 쓰세요.

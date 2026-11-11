@@ -80,7 +80,7 @@ class _Notes extends StatelessWidget {
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                '${question.subject.label} · 오답 ${wrong.wrongCount}회 · '
+                '${question.category.label} · 오답 ${wrong.wrongCount}회 · '
                 '${koreanDateTime(wrong.lastWrongAt)}',
                 style: const TextStyle(color: pixelDim),
               ),

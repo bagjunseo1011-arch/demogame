@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
 import '../character/growth.dart';
+import '../character/hero_sprite.dart';
 import '../character/user_profile.dart';
 import 'ai_explanation.dart';
 import 'quest.dart';
@@ -71,9 +72,9 @@ class _CelebrationState extends ConsumerState<_Celebration> {
   Widget build(BuildContext context) {
     final quest = widget.quest;
     final reward = quest.reward;
-    final look = ref.watch(profileProvider).value?.job.id;
+    final sprite = ref.watch(profileProvider).value?.sprite;
     if (reward == null ||
-        look == null ||
+        sprite == null ||
         MediaQuery.disableAnimationsOf(context)) {
       return const SizedBox.shrink();
     }
@@ -81,12 +82,7 @@ class _CelebrationState extends ConsumerState<_Celebration> {
       if (quest.cleared)
         (name: 'quest-complete', w: 204, h: 92, origin: const Offset(102, 46)),
       if (reward.leveledUp)
-        (
-          name: 'hero_${look}_level-up',
-          w: 188,
-          h: 150,
-          origin: const Offset(94, 120),
-        ),
+        (name: 'fx_level-up', w: 176, h: 138, origin: const Offset(88, 114)),
     ];
     if (_step >= steps.length) return const SizedBox.shrink();
     final step = steps[_step];
@@ -98,17 +94,30 @@ class _CelebrationState extends ConsumerState<_Celebration> {
       child: ColoredBox(
         color: const Color(0xB3000000),
         child: LayoutBuilder(
-          builder: (context, box) => Center(
-            child: PixelFx(
-              key: ValueKey(step.name),
-              name: step.name,
-              artWidth: step.w,
-              artHeight: step.h,
-              origin: step.origin,
-              scale: artScale(context, box.maxWidth, step.w),
-              onDone: () => setState(() => _step++),
-            ),
-          ),
+          builder: (context, box) {
+            final scale = artScale(context, box.maxWidth, step.w);
+            return Center(
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  if (step.h == 138)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 24 * scale),
+                      child: HeroSprite(sprite, height: 54 * scale),
+                    ),
+                  PixelFx(
+                    key: ValueKey(step.name),
+                    name: step.name,
+                    artWidth: step.w,
+                    artHeight: step.h,
+                    origin: step.origin,
+                    scale: scale,
+                    onDone: () => setState(() => _step++),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

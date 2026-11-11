@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/game_rules.dart';
 import '../../core/theme.dart';
 import '../auth/auth_providers.dart';
-import 'growth.dart';
+import '../growth/growth.dart';
 import 'user_profile.dart';
 
 /// Rechecks the balance on the server's copy, so two devices can't overspend.
@@ -67,7 +68,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             _StatRow(
               label: label,
               value: p.stats.values[i],
-              added: _spend[i],
+              added: _spend[i] * GameRules.statPointGain[i],
               onAdd: left > 0 ? () => setState(() => _spend[i]++) : null,
               onRemove: _spend[i] > 0
                   ? () => setState(() => _spend[i]--)

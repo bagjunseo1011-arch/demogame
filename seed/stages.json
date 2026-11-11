@@ -8,6 +8,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 20,
       "gold": 10
     }
   },
@@ -20,6 +21,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 25,
       "gold": 15
     }
   },
@@ -32,6 +34,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 30,
       "gold": 20,
       "equipment": {
         "id": "wood-sword",
@@ -50,6 +53,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 35,
       "gold": 25
     }
   },
@@ -62,6 +66,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 40,
       "gold": 30
     }
   },
@@ -74,6 +79,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 90,
       "gold": 65,
       "equipment": {
         "id": "leather-armor",
@@ -92,6 +98,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 50,
       "gold": 40
     }
   },
@@ -104,6 +111,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 55,
       "gold": 45
     }
   },
@@ -116,6 +124,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 60,
       "gold": 50,
       "equipment": {
         "id": "iron-sword",
@@ -134,6 +143,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 65,
       "gold": 55
     }
   },
@@ -146,6 +156,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 70,
       "gold": 60
     }
   },
@@ -158,6 +169,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 150,
       "gold": 95,
       "equipment": {
         "id": "chain-armor",
@@ -176,6 +188,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 80,
       "gold": 70
     }
   },
@@ -188,6 +201,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 85,
       "gold": 75
     }
   },
@@ -200,6 +214,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 90,
       "gold": 80,
       "equipment": {
         "id": "crystal-sword",
@@ -218,6 +233,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 95,
       "gold": 85
     }
   },
@@ -230,6 +246,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 100,
       "gold": 90
     }
   },
@@ -242,6 +259,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 210,
       "gold": 125,
       "equipment": {
         "id": "mithril-armor",
@@ -260,6 +278,7 @@
     ],
     "energyCost": 5,
     "rewards": {
+      "exp": 300,
       "gold": 200,
       "equipment": {
         "id": "pass-sword",

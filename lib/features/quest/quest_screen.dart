@@ -88,7 +88,7 @@ class _TodayQuestCardState extends ConsumerState<_TodayQuestCard> {
     try {
       final bank = await ref.read(questionBankProvider.future);
       // Reading offline before the first sync gives an empty bank, not an error.
-      if (!bank.values.any((q) => q.exam == exam)) {
+      if (!bank.values.any((q) => q.examType == exam)) {
         ref.invalidate(questionBankProvider);
         throw StateError('no questions');
       }

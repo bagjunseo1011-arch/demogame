@@ -1,16 +1,7 @@
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
+import '../../core/quiz_result.dart';
 import 'user_profile.dart';
-
-/// A question's subject, and the stat its correct answers feed.
-enum Subject {
-  grammar('토익 문법'),
-  vocab('토익 어휘'),
-  engineer('정보처리기사');
-
-  const Subject(this.label);
-  final String label;
-}
 
 /// What one quest paid out, kept on the quest so the result can be reopened.
 class QuestReward {
@@ -55,7 +46,7 @@ class QuestReward {
   UserProfile p, {
   required int score,
   required bool cleared,
-  required Map<Subject, int> correctBySubject,
+  required Map<QuizCategory, int> correctBySubject,
   required String date,
 }) {
   final gained = score * GameRules.expPerCorrect;
@@ -72,7 +63,7 @@ class QuestReward {
       : p.energy;
 
   final counts = Map.of(p.subjectCorrect);
-  int subjectBonus(Subject s) {
+  int subjectBonus(QuizCategory s) {
     final before = counts[s.name] ?? 0;
     final after = before + (correctBySubject[s] ?? 0);
     counts[s.name] = after;
@@ -92,9 +83,9 @@ class QuestReward {
       ? p.streak + 1
       : 1;
   final bonus = Stats(
-    hp: subjectBonus(Subject.vocab),
-    atk: subjectBonus(Subject.grammar),
-    def: subjectBonus(Subject.engineer),
+    hp: subjectBonus(QuizCategory.vocab),
+    atk: subjectBonus(QuizCategory.grammar),
+    def: subjectBonus(QuizCategory.engineer),
     spd: newDay && streak % GameRules.streakPerSpd == 0 ? 1 : 0,
   );
 
@@ -119,14 +110,4 @@ class QuestReward {
       streak: streak,
     ),
   );
-}
-
-/// Spends stat points; [spend] holds how many go to each stat.
-UserProfile allocateStats(UserProfile p, Stats spend) {
-  final amounts = [spend.hp, spend.atk, spend.def, spend.spd];
-  final total = amounts.fold(0, (a, b) => a + b);
-  if (amounts.any((n) => n < 0) || total > p.statPoints) {
-    throw ArgumentError('스탯 포인트가 부족합니다.');
-  }
-  return p.copyWith(stats: p.stats + spend, statPoints: p.statPoints - total);
 }

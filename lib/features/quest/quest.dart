@@ -11,62 +11,11 @@ import '../character/growth.dart';
 import '../character/user_profile.dart';
 import '../exam/exam.dart';
 
-export '../character/growth.dart' show Subject;
+import '../../core/quiz_result.dart';
+import '../quiz/question.dart';
 
-/// A questions/{qid} document.
-class Question {
-  const Question({
-    required this.id,
-    required this.exam,
-    required this.subject,
-    required this.text,
-    required this.choices,
-    required this.answer,
-    required this.explanation,
-  });
-
-  factory Question.fromMap(String id, Map<String, dynamic> m) => Question(
-    id: id,
-    exam: ExamType.values.byName(m['exam'] as String),
-    subject: Subject.values.byName(m['subject'] as String),
-    text: m['question'] as String,
-    choices: (m['choices'] as List).cast<String>(),
-    answer: m['answer'] as int,
-    explanation: m['explanation'] as String,
-  );
-
-  final String id;
-  final ExamType exam;
-  final Subject subject;
-  final String text;
-  final List<String> choices;
-  final int answer;
-  final String explanation;
-}
-
-/// A users/{uid}/wrongAnswers/{qid} document.
-class WrongAnswer {
-  const WrongAnswer({
-    required this.id,
-    required this.wrongCount,
-    required this.lastWrongAt,
-    this.lastPicked,
-  });
-
-  factory WrongAnswer.fromMap(String id, Map<String, dynamic> m) => WrongAnswer(
-    id: id,
-    wrongCount: m['wrongCount'] as int,
-    lastWrongAt: (m['lastWrongAt'] as Timestamp).toDate().toUtc(),
-    lastPicked: m['lastPicked'] as int?,
-  );
-
-  final String id;
-  final int wrongCount;
-  final DateTime lastWrongAt;
-
-  /// The choice made on the last miss, for the AI explanation.
-  final int? lastPicked;
-}
+export '../../core/quiz_result.dart' show QuizCategory;
+export '../quiz/question.dart' show Question, WrongAnswer;
 
 typedef QuestSet = ({List<String> questionIds, List<String> reviewIds});
 
@@ -220,7 +169,7 @@ Future<void> startQuest({
   final quests = await _questsOf(_uid).get();
   final wrong = await _wrongOf(_uid).get();
   final set = buildQuestSet(
-    pool: bank.values.where((q) => q.exam == exam),
+    pool: bank.values.where((q) => q.examType == exam),
     wrong: [for (final d in wrong.docs) WrongAnswer.fromMap(d.id, d.data())],
     seen: {
       for (final d in quests.docs)
@@ -249,9 +198,9 @@ Future<void> submitQuest(
   final result = gradeQuest(questions, answers);
   final picked = {for (final (i, q) in questions.indexed) q.id: answers[i]};
   final correct = result.correct.toSet();
-  final bySubject = <Subject, int>{};
+  final bySubject = <QuizCategory, int>{};
   for (final q in questions.where((q) => correct.contains(q.id))) {
-    bySubject.update(q.subject, (n) => n + 1, ifAbsent: () => 1);
+    bySubject.update(q.category, (n) => n + 1, ifAbsent: () => 1);
   }
   final doc = _questsOf(_uid).doc(quest.date);
   final user = userDoc(_uid);
