@@ -14,6 +14,8 @@ import 'package:study_quest/main.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'balance.dart';
+
 const sword = {'id': 'iron-sword', 'name': '철 검', 'slot': 'weapon', 'atk': 4};
 const armor = {'id': 'chain-armor', 'name': '사슬 갑옷', 'slot': 'armor', 'def': 3};
 
@@ -110,40 +112,29 @@ void main() {
     });
   });
 
-  test('목표 레벨에 막 도달한 꾸준한 플레이어에게 맞는 승부다', () {
+  test('목표 레벨에 막 도달한 70% 정답 플레이어에게 맞는 승부다', () {
+    // Points spread over hp, atk, def; about one category bonus per 24·L(L−1)
+    // answers, as ddayStats assumes.
     Combatant hero(int level) {
-      final points = (level - 1) * GameRules.statPointsPerLevel;
-      final studied = level * (level - 1);
+      final l = level - 1;
+      final studied = min(GameRules.bonusCap, level * l ~/ 24);
       return Combatant(
-        maxHp: GameRules.startHp + points ~/ 4 + studied ~/ 2,
-        atk: GameRules.startAtk + points ~/ 2 + studied ~/ 2,
-        def: GameRules.startDef + points ~/ 4,
-        spd: GameRules.startSpd + studied ~/ 5,
+        maxHp: GameRules.startHp + 10 * l + studied,
+        atk: GameRules.startAtk + 2 * l + studied,
+        def: GameRules.startDef + 2 * l + studied,
+        spd: GameRules.startSpd + l ~/ 14,
       );
     }
 
+    final boss = monsters()['boss-dday']!;
     double rate(int level) {
       var wins = 0;
-      const runs = 3000;
-      for (var seed = 0; seed < runs; seed++) {
-        final h = hero(level);
-        final b = BattleEngine(
-          hero: h,
-          enemy: ddayStats(level),
-          enemyHeavyEvery: 2,
-          random: Random(seed),
-        )..start();
-        while (!b.over) {
-          final low = b.heroHp < h.maxHp * 0.35;
-          b.act(
-            low && b.canUse(BattleAction.potion)
-                ? BattleAction.potion
-                : b.canUse(BattleAction.heavy)
-                ? BattleAction.heavy
-                : BattleAction.attack,
-          );
+      const runs = 2000;
+      for (var s = 0; s < runs; s++) {
+        final m = boss.withStats(ddayStats(level));
+        if (fight(hero(level), m, 0.7, Random(s)).phase == BattlePhase.win) {
+          wins++;
         }
-        if (b.phase == BattlePhase.win) wins++;
       }
       return wins / runs;
     }

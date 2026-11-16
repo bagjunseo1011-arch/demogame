@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import '../../core/game_rules.dart';
+import '../../core/quiz_result.dart';
+import '../growth/growth.dart';
 
 enum BattlePhase { ready, playerTurn, enemyTurn, win, lose }
 
@@ -39,6 +41,12 @@ class DodgeEvent extends BattleEvent {
 
   /// Whether the hero was the attacker, so the monster is the one who dodged.
   final bool byHero;
+  final bool heavy;
+}
+
+/// A wrong answer: the hero's attack does nothing.
+class MissEvent extends BattleEvent {
+  const MissEvent({required this.heavy});
   final bool heavy;
 }
 
@@ -93,6 +101,12 @@ class BattleEngine {
   int heavyCooldown = 0;
   int potions = GameRules.potionsPerBattle;
 
+  /// Every quiz answered so far, in order.
+  final answers = <BattleAnswer>[];
+
+  /// Question ids already asked, so none comes twice in one battle.
+  Set<String> get asked => {for (final a in answers) a.quiz.qid};
+
   int _enemyTurns = 0;
   bool _guarding = false;
 
@@ -114,15 +128,26 @@ class BattleEngine {
     return _enemyTurn();
   }
 
-  List<BattleEvent> act(BattleAction action) {
+  /// Attacks need the [quiz] answered for them; a wrong one does no damage.
+  List<BattleEvent> act(BattleAction action, {QuizResult? quiz}) {
     if (phase != BattlePhase.playerTurn || !canUse(action)) {
       throw StateError('$action is not available in $phase');
     }
+    final attacking =
+        action == BattleAction.attack || action == BattleAction.heavy;
+    if (attacking && quiz == null) {
+      throw ArgumentError.notNull('quiz');
+    }
     turn++;
     if (action != BattleAction.heavy && heavyCooldown > 0) heavyCooldown--;
+    if (attacking) {
+      answers.add((quiz: quiz!, heavy: action == BattleAction.heavy));
+    }
     final events = switch (action) {
-      BattleAction.attack => [_heroAttack(heavy: false)],
-      BattleAction.heavy => [_heroAttack(heavy: true)],
+      BattleAction.attack => [
+        _heroAttack(heavy: false, correct: quiz!.correct),
+      ],
+      BattleAction.heavy => [_heroAttack(heavy: true, correct: quiz!.correct)],
       BattleAction.guard => [_guard()],
       BattleAction.potion => [_potion()],
     };
@@ -133,8 +158,9 @@ class BattleEngine {
     return [...events, ..._enemyTurn()];
   }
 
-  BattleEvent _heroAttack({required bool heavy}) {
+  BattleEvent _heroAttack({required bool heavy, required bool correct}) {
     if (heavy) heavyCooldown = GameRules.heavyCooldown;
+    if (!correct) return MissEvent(heavy: heavy);
     if (random.nextDouble() < dodgeChance(enemy.spd, hero.spd)) {
       return DodgeEvent(byHero: true, heavy: heavy);
     }

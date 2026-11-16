@@ -14,6 +14,8 @@ import '../../fx/pixel_sheet.dart';
 import '../auth/auth_providers.dart';
 import '../character/user_profile.dart';
 import '../exam/exam.dart';
+import '../growth/growth.dart';
+import '../quiz/quiz_panel.dart';
 import 'battle_controller.dart';
 import 'battle_engine.dart';
 import 'world.dart';
@@ -144,8 +146,19 @@ class _BattleState extends ConsumerState<_Battle>
   PixelSheet? _banner;
   double _bannerT = 0;
 
-  bool? _settled; // null until the win is saved; false if saving failed
+  bool? _settled; // null until the result is saved; false if saving failed
   bool _settling = false;
+  BattleReward? _reward;
+
+  /// Names this fight's record, so retrying the save cannot pay twice.
+  final _battleId =
+      '${DateTime.now().millisecondsSinceEpoch}-${Random().nextInt(1 << 30)}';
+
+  /// The attack waiting on its question, if one is being asked.
+  BattleAction? _asking;
+
+  /// The choice made on each wrong answer, for the wrong-answer note.
+  final _picked = <String, int>{};
 
   /// Taken before any reward, so the result can tell what is new.
   UserProfile? _startedWith;
@@ -324,13 +337,14 @@ class _BattleState extends ConsumerState<_Battle>
   /// Plays events back in order, then ends the battle if it is over.
   Future<void> _play(List<BattleEvent> events) async {
     setState(() => _playing = true);
-    // Saved before the animations, so leaving early cannot lose a won fight.
-    if (_engine.phase == BattlePhase.win) unawaited(_settle());
+    // Saved before the animations, so leaving early cannot lose the result.
+    if (_engine.over) unawaited(_settle());
     for (final event in events) {
       if (!mounted) return;
       await switch (event) {
         HitEvent(byHero: true) => _heroHit(event),
         DodgeEvent(byHero: true) => _heroMiss(event),
+        MissEvent() => _heroWrong(event),
         GuardEvent() => _guard(event),
         PotionEvent() => _potion(event),
         HitEvent() => _monsterHit(event),
@@ -397,6 +411,13 @@ class _BattleState extends ConsumerState<_Battle>
       _number('회피', _monsterHome, pixelDim);
     },
   );
+
+  Future<void> _heroWrong(MissEvent e) async {
+    Sound.play('dodge');
+    _ctrl.show(e);
+    _number('빗나감', _monsterHome, pixelDim);
+    await _wait(0.5);
+  }
 
   Future<void> _guard(GuardEvent e) async {
     Sound.play('guard');
@@ -476,14 +497,19 @@ class _BattleState extends ConsumerState<_Battle>
     });
     try {
       final exam = widget.dday;
-      await settleWin(
-        _setup.stage,
-        _engine.turn,
+      final reward = await settleBattle(
+        _battleId,
+        stage: _setup.stage,
+        won: _engine.phase == BattlePhase.win,
+        turns: _engine.turn,
+        answers: _engine.answers,
+        picked: _picked,
         progressId: exam == null ? null : 'dday-${exam.id}',
         title: _title,
       );
       if (mounted) {
         setState(() {
+          _reward = reward;
           _settled = true;
           _settling = false;
         });
@@ -499,20 +525,22 @@ class _BattleState extends ConsumerState<_Battle>
   }
 
   Future<bool> _confirmLeave() async {
-    final won = _engine.phase == BattlePhase.win;
+    final over = _engine.over;
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(won ? '보상이 아직 저장되지 않았습니다' : '전투를 포기할까요?'),
-        content: Text(won ? '지금 나가면 보상을 받지 못할 수 있습니다.' : '소모한 에너지는 돌아오지 않습니다.'),
+        title: Text(over ? '결과가 아직 저장되지 않았습니다' : '전투를 포기할까요?'),
+        content: Text(
+          over ? '지금 나가면 보상을 받지 못할 수 있습니다.' : '포기하면 이번 전투의 보상은 받지 못합니다.',
+        ),
         actions: [
           TextButton(
             onPressed: () => context.pop(false),
-            child: Text(won ? '기다리기' : '계속 싸우기'),
+            child: Text(over ? '기다리기' : '계속 싸우기'),
           ),
           TextButton(
             onPressed: () => context.pop(true),
-            child: Text(won ? '나가기' : '포기'),
+            child: Text(over ? '나가기' : '포기'),
           ),
         ],
       ),
@@ -529,10 +557,7 @@ class _BattleState extends ConsumerState<_Battle>
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final router = GoRouter.of(context);
-        final phase = _engine.phase;
-        final safe =
-            phase == BattlePhase.lose ||
-            (phase == BattlePhase.win && _settled == true);
+        final safe = _engine.over && _settled == true;
         if (safe || await _confirmLeave()) router.pop();
       },
       child: Scaffold(
@@ -568,14 +593,22 @@ class _BattleState extends ConsumerState<_Battle>
                     ),
                   ),
                 ),
-                Expanded(child: _Log(state: state)),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  child: SafeArea(
-                    top: false,
-                    child: over ? _result() : _actions(),
-                  ),
+                Expanded(
+                  child: _asking == null
+                      ? _Log(state: state)
+                      : SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                          child: SafeArea(top: false, child: _quiz()),
+                        ),
                 ),
+                if (_asking == null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    child: SafeArea(
+                      top: false,
+                      child: over ? _result() : _actions(),
+                    ),
+                  ),
               ],
             );
           },
@@ -593,7 +626,10 @@ class _BattleState extends ConsumerState<_Battle>
   Widget _actions() {
     final e = _engine;
     final live = !_playing && _sheets != null;
-    void act(BattleAction a) => _play(_ctrl.act(a));
+    void act(BattleAction a) =>
+        a == BattleAction.attack || a == BattleAction.heavy
+        ? setState(() => _asking = a)
+        : _play(_ctrl.act(a));
     Widget button(BattleAction a, String label) => Expanded(
       child: Padding(
         padding: const EdgeInsets.all(4),
@@ -625,6 +661,20 @@ class _BattleState extends ConsumerState<_Battle>
     );
   }
 
+  Widget _quiz() {
+    final action = _asking!;
+    return QuizPanel(
+      key: ValueKey(_engine.turn),
+      heavy: action == BattleAction.heavy,
+      used: _engine.asked,
+      onAnswered: (result, picked) {
+        if (!result.correct) _picked[result.qid] = picked;
+        setState(() => _asking = null);
+        _play(_ctrl.act(action, quiz: result));
+      },
+    );
+  }
+
   Widget _result() {
     final won = _engine.phase == BattlePhase.win;
     final stage = _setup.stage;
@@ -642,37 +692,37 @@ class _BattleState extends ConsumerState<_Battle>
                   ?.copyWith(color: won ? pixelGold : pixelRed),
             ),
             const SizedBox(height: 8),
+            if (_reward case final r?) ...[
+              Text('정답 ${r.correct} / ${r.asked} · EXP +${r.exp}'),
+              if (r.leveledUp)
+                Text(
+                  '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}',
+                  style: const TextStyle(color: pixelGold),
+                ),
+              if (r.gold > 0) Text('골드 +${r.gold}'),
+            ] else if (_settled == null)
+              const Text('결과를 저장하는 중...'),
             if (won) ...[
-              Text('골드 +${stage.gold}'),
               if (item != null &&
                   !(_startedWith?.owned.containsKey(item.id) ?? false))
                 Text('장비 획득: ${item.name}'),
               if (_title case final title?
                   when !(_startedWith?.titles.contains(title) ?? false))
                 Text('칭호 획득: $title'),
-              if (_settled == false) ...[
-                const SizedBox(height: 4),
-                const Text(
-                  '보상을 저장하지 못했습니다.',
-                  style: TextStyle(color: pixelRed),
-                ),
-                const SizedBox(height: 4),
-                OutlinedButton(
-                  onPressed: _settling ? null : _settle,
-                  child: const Text('다시 시도'),
-                ),
-              ],
-            ] else ...[
-              const Text('에너지만 소모되었습니다. 퀘스트를 풀고 다시 도전하세요.'),
-              const SizedBox(height: 8),
+            ] else
+              const Text('맞힌 문제의 EXP는 받았습니다. 다시 도전하세요.'),
+            if (_settled == false) ...[
+              const SizedBox(height: 4),
+              const Text('보상을 저장하지 못했습니다.', style: TextStyle(color: pixelRed)),
+              const SizedBox(height: 4),
               OutlinedButton(
-                onPressed: () => context.go('/quest'),
-                child: const Text('퀘스트로'),
+                onPressed: _settling ? null : _settle,
+                child: const Text('다시 시도'),
               ),
             ],
             const SizedBox(height: 8),
             FilledButton(
-              onPressed: won && _settled != true ? null : () => context.pop(),
+              onPressed: _settled != true ? null : () => context.pop(),
               child: const Text('월드맵으로'),
             ),
           ],

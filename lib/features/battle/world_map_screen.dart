@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/dates.dart';
-import '../../core/game_rules.dart';
 import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
@@ -19,7 +18,6 @@ class WorldMapScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final world = ref.watch(worldProvider);
     final progress = ref.watch(stageProgressProvider).value ?? const {};
-    final energy = ref.watch(profileProvider).value?.energy ?? 0;
     return world.when(
       loading: () => const Center(child: Text('불러오는 중...')),
       error: (_, _) => _Retry(onRetry: () => ref.invalidate(worldProvider)),
@@ -30,14 +28,9 @@ class WorldMapScreen extends ConsumerWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(
-              '에너지 $energy / ${GameRules.maxEnergy}',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '입장할 때마다 에너지 ${GameRules.entryEnergy}이 듭니다.',
-              style: const TextStyle(color: pixelDim),
+            const Text(
+              '공격할 때마다 문제가 나옵니다. 맞히면 피해를 주고, 틀리면 빗나갑니다.',
+              style: TextStyle(color: pixelDim),
             ),
             if (w.dday case final stage?)
               if (ref.watch(examsProvider).value case final exams?)
@@ -196,7 +189,7 @@ class _StageTile extends StatelessWidget {
   }
 }
 
-class _EnterDialog extends StatefulWidget {
+class _EnterDialog extends StatelessWidget {
   const _EnterDialog({
     required this.stage,
     required this.monster,
@@ -211,83 +204,43 @@ class _EnterDialog extends StatefulWidget {
   final String? rewards;
 
   @override
-  State<_EnterDialog> createState() => _EnterDialogState();
-}
-
-class _EnterDialogState extends State<_EnterDialog> {
-  bool _entering = false;
-
-  Future<void> _enter() async {
-    final router = GoRouter.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    setState(() => _entering = true);
-    try {
-      messenger.clearSnackBars();
-      await enterStage(widget.stage);
-      if (!mounted) return;
-      context.pop();
-      unawaited(router.push('/battle/fight/${widget.stage.id}${widget.query}'));
-    } on NotEnoughEnergy {
-      if (!mounted) return;
-      context.pop();
-      messenger.showSnackBar(
-        SnackBar(
-          content: const Text('에너지가 부족합니다. 퀘스트를 클리어하면 얻을 수 있습니다.'),
-          action: SnackBarAction(
-            label: '퀘스트',
-            onPressed: () => router.go('/quest'),
-          ),
-        ),
-      );
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _entering = false);
-      messenger.showSnackBar(
-        const SnackBar(content: Text('입장하지 못했습니다. 다시 시도해 주세요.')),
-      );
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final m = widget.monster;
+    final m = monster;
     final s = m.stats;
-    final item = widget.stage.equipment;
-    return PopScope(
-      canPop: !_entering,
-      child: AlertDialog(
-        title: Text(m.name),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: PixelFx(
-                name: m.image,
-                artWidth: 124,
-                artHeight: 128,
-                scale: 1,
-              ),
+    final item = stage.equipment;
+    return AlertDialog(
+      title: Text(m.name),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: PixelFx(
+              name: m.image,
+              artWidth: 124,
+              artHeight: 128,
+              scale: 1,
             ),
-            const SizedBox(height: 8),
-            Text('HP ${s.maxHp} · 공격 ${s.atk} · 방어 ${s.def} · 민첩 ${s.spd}'),
-            const SizedBox(height: 4),
-            Text(
-              '보상: ${widget.rewards ?? '골드 ${widget.stage.gold}${item == null ? '' : ', ${item.name}'}'}',
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: _entering ? null : () => context.pop(),
-            child: const Text('닫기'),
           ),
-          FilledButton(
-            onPressed: _entering ? null : _enter,
-            child: Text('입장 (에너지 ${widget.stage.energyCost})'),
+          const SizedBox(height: 8),
+          Text('HP ${s.maxHp} · 공격 ${s.atk} · 방어 ${s.def} · 민첩 ${s.spd}'),
+          const SizedBox(height: 4),
+          Text(
+            '보상: ${rewards ?? 'EXP ${stage.exp} · 골드 ${stage.gold}${item == null ? '' : ' · ${item.name}'}'}',
           ),
         ],
       ),
+      actions: [
+        TextButton(onPressed: () => context.pop(), child: const Text('닫기')),
+        FilledButton(
+          onPressed: () {
+            final router = GoRouter.of(context);
+            context.pop();
+            unawaited(router.push('/battle/fight/${stage.id}$query'));
+          },
+          child: const Text('입장'),
+        ),
+      ],
     );
   }
 }

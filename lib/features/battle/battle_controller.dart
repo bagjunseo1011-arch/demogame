@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/quiz_result.dart';
 import 'battle_engine.dart';
 import 'world.dart';
 
@@ -52,7 +53,8 @@ class BattleController extends Notifier<BattleState> {
 
   List<BattleEvent> start() => engine.start();
 
-  List<BattleEvent> act(BattleAction action) => engine.act(action);
+  List<BattleEvent> act(BattleAction action, {QuizResult? quiz}) =>
+      engine.act(action, quiz: quiz);
 
   /// Moves one played-back event onto the screen.
   void show(BattleEvent event) {
@@ -77,6 +79,10 @@ class BattleController extends Notifier<BattleState> {
       DodgeEvent() => state.copyWith(
         turn: engine.turn,
         line: '$name의 공격을 피했다!',
+      ),
+      MissEvent() => state.copyWith(
+        turn: engine.turn,
+        line: '오답! ${event.heavy ? '강공격' : '공격'}이 빗나갔다.',
       ),
       GuardEvent() => state.copyWith(turn: engine.turn, line: '방어 자세를 취했다.'),
       PotionEvent() => state.copyWith(

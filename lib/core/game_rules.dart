@@ -36,12 +36,11 @@ abstract final class GameRules {
   /// The D-day boss's stage in `stages`, outside the worlds.
   static const ddayStageId = 'dday';
 
-  static const entryEnergy = 5;
   static const stagesPerWorld = 5;
-  static const heavyMultiplier = 1.8;
+  static const heavyMultiplier = 2.0;
   static const heavyCooldown = 3;
   static const enemyHeavyMultiplier = 1.5;
-  static const potionsPerBattle = 2;
+  static const potionsPerBattle = 1;
   static const potionHeal = 0.3;
   static const guardFactor = 0.5;
   static const defenseFactor = 0.5;

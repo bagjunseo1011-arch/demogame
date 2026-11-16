@@ -1,87 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
-import 'package:study_quest/features/battle/battle_engine.dart';
 import 'package:study_quest/features/battle/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 
-List<Map<String, dynamic>> seed(String name) =>
-    (jsonDecode(File('seed/$name.json').readAsStringSync()) as List)
-        .cast<Map<String, dynamic>>();
-
-Map<String, Monster> monsters() => {
-  for (final m in seed('monsters'))
-    m['id'] as String: Monster.fromMap(m['id'] as String, m),
-};
-
-List<Stage> stages() => [
-  for (final s in seed('stages'))
-    if (s['id'] != GameRules.ddayStageId) Stage.fromMap(s['id'] as String, s),
-];
-
-/// A steady player: two battles and eight right answers a day, points spread,
-/// wearing the best gear the stages before have dropped.
-// The v1 economy the current monster table was tuned for. v2-3 replaces this
-// with the quiz-accuracy simulation and retunes the monsters.
-const _v1CorrectPerBonus = 5, _v1StreakPerSpd = 3;
-
-Combatant heroAtStage(int index, HeroJob job) {
-  final day = index ~/ 2 + 1;
-  var level = 1, exp = (day - 1) * 8 * GameRules.expPerCorrect;
-  while (exp >= GameRules.expToLevelUp(level)) {
-    exp -= GameRules.expToLevelUp(level);
-    level++;
-  }
-  final points = (level - 1) * GameRules.statPointsPerLevel;
-  final studied = (day - 1) * 8 ~/ _v1CorrectPerBonus;
-  final atkGear = index > 14
-      ? 6
-      : index > 8
-      ? 4
-      : index > 2
-      ? 2
-      : 0;
-  final defGear = index > 11
-      ? 4
-      : index > 5
-      ? 2
-      : 0;
-  return Combatant(
-    maxHp: job.stats.hp + (points ~/ 4) + studied ~/ 2,
-    atk: job.stats.atk + (points * 2 ~/ 4) + (studied + 1) ~/ 2 + atkGear,
-    def: job.stats.def + (points ~/ 4) + defGear,
-    spd: job.stats.spd + (day - 1) ~/ _v1StreakPerSpd,
-  );
-}
-
-BattleAction play(BattleEngine b) {
-  if (b.heroHp < b.hero.maxHp * 0.35 && b.canUse(BattleAction.potion)) {
-    return BattleAction.potion;
-  }
-  return b.canUse(BattleAction.heavy)
-      ? BattleAction.heavy
-      : BattleAction.attack;
-}
-
-double winRate(Combatant hero, Monster m, {int runs = 3000}) {
-  var wins = 0;
-  for (var seed = 0; seed < runs; seed++) {
-    final b = BattleEngine(
-      hero: hero,
-      enemy: m.stats,
-      enemyHeavyEvery: m.heavyEvery,
-      random: Random(seed),
-    )..start();
-    while (!b.over) {
-      b.act(play(b));
-    }
-    if (b.phase == BattlePhase.win) wins++;
-  }
-  return wins / runs;
-}
+import 'balance.dart';
 
 void main() {
   group('해금', () {
@@ -126,7 +50,7 @@ void main() {
         expect(monster, isNotNull, reason: stage.id);
         expect(File('assets/fx/${monster!.image}.png').existsSync(), isTrue);
         expect(monster.boss, stage.isBoss, reason: stage.id);
-        expect(stage.energyCost, GameRules.entryEnergy);
+        expect(stage.exp, greaterThan(0), reason: stage.id);
       }
     });
 
@@ -156,29 +80,69 @@ void main() {
     );
   });
 
-  for (final job in heroJobs) {
-    test('꾸준히 공부한 ${job.label} 기준 승률이 목표 구간에 든다', () {
-      final m = monsters();
-      final s = stages();
-      final rates = [
-        for (final (i, stage) in s.indexed)
-          winRate(heroAtStage(i, job), m[stage.monsterId]!),
-      ];
-      // ignore: avoid_print
-      print(
-        '${job.label}: '
-        '${[for (final r in rates) (r * 100).round()].join(' ')}',
-      );
-      expect(rates.first, greaterThan(0.9));
-      for (final (i, stage) in s.indexed) {
-        if (stage.isBoss) {
-          expect(rates[i], inInclusiveRange(0.4, 0.9), reason: stage.id);
-        } else {
-          expect(rates[i], greaterThanOrEqualTo(0.65), reason: stage.id);
+  group('정답률별 승률 (test/balance.dart의 플레이어)', () {
+    final s = stages();
+    final rates = {
+      for (final acc in [0.6, 0.7, 0.8])
+        acc: {for (final job in heroJobs) job.label: stageRates(job, acc)},
+    };
+
+    test('표를 남긴다', () {
+      for (final MapEntry(key: acc, value: byJob) in rates.entries) {
+        for (final MapEntry(key: job, value: r) in byJob.entries) {
+          // ignore: avoid_print
+          print(
+            '${(acc * 100).round()}% $job: '
+            '${[for (final x in r) (x * 100).round()].join(' ')}',
+          );
         }
       }
     });
-  }
+
+    void check(double acc, {required double normal, required double boss}) {
+      for (final MapEntry(key: job, value: r) in rates[acc]!.entries) {
+        expect(r.first, greaterThanOrEqualTo(0.9), reason: '$job 첫 스테이지');
+        for (final (i, stage) in s.indexed) {
+          final why = '${(acc * 100).round()}% $job ${stage.id}';
+          if (stage.isBoss) {
+            expect(r[i], inInclusiveRange(boss, 0.9), reason: why);
+          } else {
+            expect(r[i], greaterThanOrEqualTo(normal), reason: why);
+          }
+        }
+      }
+    }
+
+    test('70%면 일반 스테이지 65% 이상, 보스 40~90%', () {
+      check(0.7, normal: 0.65, boss: 0.4);
+    });
+
+    test('60%여도 어느 스테이지든 35% 이상이라 다시 도전할 만하다', () {
+      check(0.6, normal: 0.35, boss: 0.35);
+    });
+
+    test('80%면 일반 스테이지 75% 이상, 보스 50% 이상', () {
+      for (final r in rates[0.8]!.values) {
+        for (final (i, stage) in s.indexed) {
+          expect(
+            r[i],
+            greaterThanOrEqualTo(stage.isBoss ? 0.5 : 0.75),
+            reason: stage.id,
+          );
+        }
+      }
+    });
+
+    test('많이 맞힐수록 평균 승률이 높다', () {
+      double mean(double acc) {
+        final all = [for (final r in rates[acc]!.values) ...r];
+        return all.reduce((a, b) => a + b) / all.length;
+      }
+
+      expect(mean(0.6), lessThan(mean(0.7)));
+      expect(mean(0.7), lessThan(mean(0.8)));
+    });
+  });
 
   test('직업마다 효과 시트, 사운드, 남녀 스프라이트가 모두 있다', () {
     for (final job in heroJobs) {

@@ -14,6 +14,7 @@ import 'core/sound.dart';
 import 'core/theme.dart';
 import 'features/auth/auth_providers.dart';
 import 'features/exam/exam.dart';
+import 'features/quest/quest.dart' show wrongAnswersProvider;
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -70,6 +71,9 @@ class StudyQuestApp extends ConsumerWidget {
     ref.listen(examsProvider, (_, exams) {
       if (exams.value case final list?) syncExamNotifications(list).ignore();
     });
+    // Riverpod pauses an unwatched stream, and a battle picks its first
+    // question the moment it asks: without this it could miss a new review.
+    ref.listen(wrongAnswersProvider, (_, _) {});
     return MaterialApp.router(
       title: '스터디 퀘스트',
       theme: pixelTheme,
