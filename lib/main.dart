@@ -14,7 +14,7 @@ import 'core/sound.dart';
 import 'core/theme.dart';
 import 'features/auth/auth_providers.dart';
 import 'features/exam/exam.dart';
-import 'features/quest/quest.dart' show wrongAnswersProvider;
+import 'features/wrong_note/wrong_notes.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {

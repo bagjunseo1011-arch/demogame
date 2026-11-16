@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/quiz_result.dart';
 import 'battle_engine.dart';
-import 'world.dart';
+import '../stage/world.dart';
 
 typedef BattleSetup = ({Stage stage, Monster monster, Combatant hero});
 

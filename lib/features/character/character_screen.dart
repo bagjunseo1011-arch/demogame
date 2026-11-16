@@ -34,6 +34,12 @@ class CharacterScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (p.name.isNotEmpty)
+          Text(
+            p.name,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
         Text(
           'Lv.${p.level} ${p.job.label}',
           textAlign: TextAlign.center,
@@ -57,7 +63,6 @@ class CharacterScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('골드 ${p.gold}'),
-            Text('에너지 ${p.energy}/${GameRules.maxEnergy}'),
             Text('연속 출석 ${p.streakOn(seoulToday())}일'),
           ],
         ),
@@ -116,11 +121,6 @@ class CharacterScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        OutlinedButton(
-          onPressed: () => context.push('/subscribe'),
-          child: Text(p.isPremium ? '구독 중' : '구독 안내'),
-        ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: () =>
               showLicensePage(context: context, applicationName: '스터디 퀘스트'),

@@ -7,9 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/quiz_result.dart';
 import '../../core/theme.dart';
 import '../exam/exam.dart';
-import '../quest/quest.dart' show questionBankProvider, wrongAnswersProvider;
+import '../wrong_note/wrong_notes.dart';
 import 'question.dart';
-import '../quest/question_views.dart' show choiceLetter;
+import 'question_bank.dart';
+import 'question_views.dart';
 
 /// How long a wrong answer's explanation stays before the battle goes on.
 const explanationHold = Duration(seconds: 2);

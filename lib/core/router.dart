@@ -5,16 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/auth_providers.dart';
 import '../features/auth/login_screen.dart';
 import '../features/battle/battle_screen.dart';
-import '../features/battle/world_map_screen.dart';
 import '../features/character/character_screen.dart';
 import '../features/character/create_character_screen.dart';
-import '../features/character/stats_screen.dart';
 import '../features/exam/exam_form_screen.dart';
-import '../features/quest/quest_screen.dart';
-import '../features/quest/quiz_screen.dart';
-import '../features/quest/result_screen.dart';
-import '../features/quest/wrong_notes_screen.dart';
-import '../features/subscribe/subscribe_screen.dart';
+import '../features/exam/study_screen.dart';
+import '../features/growth/stats_screen.dart';
+import '../features/stage/world_map_screen.dart';
+import '../features/wrong_note/wrong_notes_screen.dart';
 
 /// Where a user in this state may be; null keeps them on [location].
 String? redirectFor({
@@ -22,12 +19,15 @@ String? redirectFor({
   required bool signedIn,
   required bool hasProfile,
   required String location,
+  bool onboarded = true,
 }) {
   if (loading) return location == '/splash' ? null : '/splash';
   if (!signedIn) return location == '/login' ? null : '/login';
   if (!hasProfile) return location == '/create' ? null : '/create';
-  const entry = {'/splash', '/login', '/create'};
-  return entry.contains(location) ? '/quest' : null;
+  // A new hero registers an exam (or skips it) before reaching the tabs.
+  if (!onboarded) return location == '/welcome' ? null : '/welcome';
+  const entry = {'/splash', '/login', '/create', '/welcome'};
+  return entry.contains(location) ? '/battle' : null;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -36,7 +36,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(authProvider, (_, _) => refresh.value++);
   // Only what redirect reads: a refresh on every stat change would undo a pop.
   ref.listen(
-    profileProvider.select((p) => (p.isLoading, p.hasError, p.value == null)),
+    profileProvider.select(
+      (p) => (p.isLoading, p.hasError, p.value == null, p.value?.onboarded),
+    ),
     (_, _) => refresh.value++,
   );
 
@@ -56,6 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (profile.isLoading || profile.hasError)),
         signedIn: signedIn,
         hasProfile: profile.value != null,
+        onboarded: profile.value?.onboarded ?? true,
         location: state.matchedLocation,
       );
     },
@@ -64,22 +67,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/exam/new', builder: (_, _) => const ExamFormScreen()),
       GoRoute(
-        path: '/quest/play/:date',
-        builder: (_, state) => QuizScreen(date: state.pathParameters['date']!),
+        path: '/welcome',
+        builder: (_, _) => const ExamFormScreen(first: true),
       ),
       GoRoute(
-        path: '/quest/result/:date',
-        builder: (_, state) => ResultScreen(
-          date: state.pathParameters['date']!,
-          fresh: state.uri.queryParameters.containsKey('fresh'),
-        ),
-      ),
-      GoRoute(
-        path: '/quest/wrong',
+        path: '/study/wrong',
         builder: (_, _) => const WrongNotesScreen(),
       ),
       GoRoute(path: '/character/stats', builder: (_, _) => const StatsScreen()),
-      GoRoute(path: '/subscribe', builder: (_, _) => const SubscribeScreen()),
       GoRoute(
         path: '/create',
         builder: (_, _) => const CreateCharacterScreen(),
@@ -94,7 +89,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
-          _tab('/quest', const QuestScreen()),
+          _tab('/study', const StudyScreen()),
           _tab('/battle', const WorldMapScreen()),
           _tab('/character', const CharacterScreen()),
         ],
@@ -122,7 +117,7 @@ class _TabShell extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.menu_book), label: '퀘스트'),
+          NavigationDestination(icon: Icon(Icons.menu_book), label: '학습'),
           NavigationDestination(icon: Icon(Icons.shield), label: '전투'),
           NavigationDestination(icon: Icon(Icons.person), label: '캐릭터'),
         ],

@@ -1,11 +1,8 @@
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme.dart';
-import '../auth/auth_providers.dart';
-import 'quest.dart';
+import 'question.dart';
 import 'question_views.dart';
 
 const _model = 'gemini-3.8-flash';
@@ -45,26 +42,22 @@ Future<String> _fetchExplanation(Question q, int? picked) async {
   return text;
 }
 
-/// A subscriber's button for a tailored explanation. A failure only shows a
+/// A button for a tailored explanation. A failure only shows a
 /// note here: the basic explanation stays on screen above it.
-class AiExplanation extends ConsumerStatefulWidget {
+class AiExplanation extends StatefulWidget {
   const AiExplanation({super.key, required this.question, this.picked});
   final Question question;
   final int? picked;
 
   @override
-  ConsumerState<AiExplanation> createState() => _AiExplanationState();
+  State<AiExplanation> createState() => _AiExplanationState();
 }
 
-class _AiExplanationState extends ConsumerState<AiExplanation> {
+class _AiExplanationState extends State<AiExplanation> {
   bool _loading = false, _failed = false;
   String? _text;
 
   Future<void> _ask() async {
-    if (!(ref.read(profileProvider).value?.isPremium ?? false)) {
-      await context.push('/subscribe');
-      return;
-    }
     setState(() {
       _loading = true;
       _failed = false;

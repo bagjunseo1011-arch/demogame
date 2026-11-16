@@ -42,16 +42,18 @@ void main() {
       bool loading = false,
       bool signedIn = true,
       bool hasProfile = true,
+      bool onboarded = true,
       required String at,
     }) => redirectFor(
       loading: loading,
       signedIn: signedIn,
       hasProfile: hasProfile,
+      onboarded: onboarded,
       location: at,
     );
 
     test('signed-out users only reach login', () {
-      expect(go(signedIn: false, hasProfile: false, at: '/quest'), '/login');
+      expect(go(signedIn: false, hasProfile: false, at: '/study'), '/login');
       expect(go(signedIn: false, hasProfile: false, at: '/login'), isNull);
     });
 
@@ -60,15 +62,26 @@ void main() {
       expect(go(hasProfile: false, at: '/create'), isNull);
     });
 
-    test('returning users land on the quest tab and stay where they are', () {
-      expect(go(at: '/login'), '/quest');
-      expect(go(at: '/create'), '/quest');
-      expect(go(at: '/splash'), '/quest');
+    test('a new hero registers an exam before the tabs', () {
+      expect(go(onboarded: false, at: '/create'), '/welcome');
+      expect(go(onboarded: false, at: '/battle'), '/welcome');
+      expect(go(onboarded: false, at: '/welcome'), isNull);
+    });
+
+    test('once onboarded, the welcome screen gives way to the battle tab', () {
+      expect(go(at: '/welcome'), '/battle');
+    });
+
+    test('returning users land on the battle tab and stay where they are', () {
+      expect(go(at: '/login'), '/battle');
+      expect(go(at: '/create'), '/battle');
+      expect(go(at: '/splash'), '/battle');
       expect(go(at: '/character'), isNull);
+      expect(go(at: '/study'), isNull);
     });
 
     test('nothing moves while loading except to splash', () {
-      expect(go(loading: true, at: '/quest'), '/splash');
+      expect(go(loading: true, at: '/study'), '/splash');
       expect(go(loading: true, at: '/splash'), isNull);
     });
   });
@@ -78,7 +91,8 @@ void main() {
     final back = UserProfile.fromMap(map);
     expect(back.toMap(), map);
     expect(back.level, 1);
-    expect(back.energy, 0);
+    expect(map.containsKey('energy'), isFalse);
+    expect(map.containsKey('isPremium'), isFalse);
     expect(back.stats.hp, 100);
     expect(back.equipment, isEmpty);
   });

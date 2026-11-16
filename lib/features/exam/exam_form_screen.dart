@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -5,11 +6,19 @@ import 'package:go_router/go_router.dart';
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 import '../../core/theme.dart';
+import '../auth/auth_providers.dart';
 import 'exam.dart';
 import 'qnet_api.dart';
 
+/// Ends onboarding; the router then moves a new hero on to the tabs.
+Future<void> finishOnboarding() =>
+    userDoc(FirebaseAuth.instance.currentUser!.uid).update({'onboarded': true});
+
 class ExamFormScreen extends StatefulWidget {
-  const ExamFormScreen({super.key});
+  const ExamFormScreen({super.key, this.first = false});
+
+  /// Shown right after making a character: saving or skipping ends onboarding.
+  final bool first;
 
   @override
   State<ExamFormScreen> createState() => _ExamFormScreenState();
@@ -69,7 +78,28 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
     });
     try {
       await addExam(Exam(id: '', type: _type, date: date, targetLevel: level));
-      if (mounted) context.pop();
+      if (widget.first) {
+        await finishOnboarding();
+      } else if (mounted) {
+        context.pop();
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = '저장하지 못했습니다. 다시 시도해 주세요.';
+        });
+      }
+    }
+  }
+
+  Future<void> _skip() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await finishOnboarding();
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -84,7 +114,10 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
   Widget build(BuildContext context) {
     final date = _date;
     return Scaffold(
-      appBar: AppBar(title: const Text('시험 등록')),
+      appBar: AppBar(
+        title: const Text('시험 등록'),
+        automaticallyImplyLeading: !widget.first,
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -92,6 +125,10 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (widget.first) ...[
+                  const Text('준비 중인 시험을 등록하면 그 시험 문제로 전투합니다.'),
+                  const SizedBox(height: 16),
+                ],
                 const Text('시험 종류'),
                 const SizedBox(height: 8),
                 SegmentedButton<ExamType>(
@@ -144,6 +181,13 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
                   onPressed: _busy ? null : _save,
                   child: const Text('등록'),
                 ),
+                if (widget.first) ...[
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: _busy ? null : _skip,
+                    child: const Text('나중에 등록하기'),
+                  ),
+                ],
               ],
             ),
           ),

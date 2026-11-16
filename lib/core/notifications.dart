@@ -19,7 +19,7 @@ const _details = NotificationDetails(
   android: AndroidNotificationDetails(
     'study',
     '학습 알림',
-    channelDescription: '오늘의 퀘스트와 시험 일정을 알려 줍니다.',
+    channelDescription: '오늘의 전투와 시험 일정을 알려 줍니다.',
   ),
   iOS: DarwinNotificationDetails(),
 );
@@ -81,8 +81,8 @@ Future<bool> enableNotifications(List<Exam> exams) async {
   if (kIsWeb || !await _askPermission()) return false;
   await _plugin.zonedSchedule(
     id: _dailyId,
-    title: '오늘의 퀘스트',
-    body: '10문제를 풀고 전투 에너지를 받으세요.',
+    title: '오늘의 전투',
+    body: '문제를 풀어 몬스터를 쓰러뜨리세요.',
     scheduledDate: nextDailyAt(_dailyHour, tz.TZDateTime.now(tz.local)),
     notificationDetails: _details,
     androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

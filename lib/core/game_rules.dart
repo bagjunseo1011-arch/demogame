@@ -9,21 +9,14 @@ abstract final class GameRules {
   static const startLevel = 1;
   static const startExp = 0;
   static const startGold = 0;
-  static const startEnergy = 0;
   static const startStatPoints = 0;
   static const startHp = 100;
   static const startAtk = 10;
   static const startDef = 5;
   static const startSpd = 5;
 
-  static const questSize = 10;
-  static const questClearScore = 6;
-  static const reviewPerQuest = 3;
-
   static const expPerCorrect = 10;
   static const expPerHeavy = 20;
-  static const energyPerClear = 10;
-  static const maxEnergy = 100;
   static const statPointsPerLevel = 3;
   static const correctPerBonus = 20;
   static const bonusCap = 10;

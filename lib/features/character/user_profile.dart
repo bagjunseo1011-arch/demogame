@@ -138,6 +138,9 @@ class Equipment {
   );
 }
 
+/// The longest name a hero may have.
+const heroNameMax = 10;
+
 const equipmentSlots = {'weapon': '무기', 'armor': '방어구'};
 
 /// The users/{uid} document.
@@ -147,7 +150,6 @@ class UserProfile {
     required this.level,
     required this.exp,
     required this.gold,
-    required this.energy,
     required this.stats,
     required this.statPoints,
     required this.equipment,
@@ -155,7 +157,6 @@ class UserProfile {
     this.streak = 0,
     this.lastClearDate,
     this.titles = const [],
-    this.isPremium = false,
     this.soundOn = true,
     this.name = '',
     this.onboarded = true,
@@ -169,7 +170,6 @@ class UserProfile {
     level: GameRules.startLevel,
     exp: GameRules.startExp,
     gold: GameRules.startGold,
-    energy: GameRules.startEnergy,
     stats: jobOf(look).stats,
     statPoints: GameRules.startStatPoints,
     equipment: const {},
@@ -180,18 +180,16 @@ class UserProfile {
     level: m['level'] as int,
     exp: m['exp'] as int,
     gold: m['gold'] as int,
-    energy: m['energy'] as int,
     stats: Stats.fromMap(Map<String, dynamic>.from(m['stats'] as Map)),
     statPoints: m['statPoints'] as int,
     equipment: Map<String, dynamic>.from(m['equipment'] as Map),
-    // Heroes made before Phase 4 lack these, and before Phase 6 the last two.
+    // Heroes made before Phase 4 lack these, and before Phase 6 the titles.
     subjectCorrect: Map<String, int>.from(
       m['subjectCorrect'] as Map? ?? const {},
     ),
     streak: m['streak'] as int? ?? 0,
     lastClearDate: m['lastClearDate'] as String?,
     titles: List<String>.from(m['titles'] as List? ?? const []),
-    isPremium: m['isPremium'] as bool? ?? false,
     soundOn: m['soundOn'] as bool? ?? true,
     // Heroes from before v2 have no name and skipped onboarding.
     name: m['name'] as String? ?? '',
@@ -199,18 +197,16 @@ class UserProfile {
   );
 
   final String look;
-  final int level, exp, gold, energy, statPoints;
+  final int level, exp, gold, statPoints;
   final Stats stats;
   final Map<String, dynamic> equipment;
 
-  /// Correct answers so far, by `Subject.name`.
+  /// Correct answers so far, by `QuizCategory.name`.
   final Map<String, int> subjectCorrect;
   final int streak;
   final String? lastClearDate;
   final List<String> titles;
 
-  /// Set by the subscribe screen: there is no real payment behind it.
-  final bool isPremium;
   final bool soundOn;
   final String name;
 
@@ -251,7 +247,6 @@ class UserProfile {
     int? exp,
     int? gold,
     bool? onboarded,
-    int? energy,
     int? statPoints,
     Stats? stats,
     Map<String, int>? subjectCorrect,
@@ -262,7 +257,6 @@ class UserProfile {
     level: level ?? this.level,
     exp: exp ?? this.exp,
     gold: gold ?? this.gold,
-    energy: energy ?? this.energy,
     stats: stats ?? this.stats,
     statPoints: statPoints ?? this.statPoints,
     equipment: equipment,
@@ -270,7 +264,6 @@ class UserProfile {
     streak: streak ?? this.streak,
     lastClearDate: lastClearDate ?? this.lastClearDate,
     titles: titles,
-    isPremium: isPremium,
     soundOn: soundOn,
     name: name,
     onboarded: onboarded ?? this.onboarded,
@@ -281,7 +274,6 @@ class UserProfile {
     'level': level,
     'exp': exp,
     'gold': gold,
-    'energy': energy,
     'stats': stats.toMap(),
     'statPoints': statPoints,
     'equipment': equipment,
@@ -289,7 +281,6 @@ class UserProfile {
     'streak': streak,
     'lastClearDate': lastClearDate,
     'titles': titles,
-    'isPremium': isPremium,
     'soundOn': soundOn,
     'name': name,
     'onboarded': onboarded,

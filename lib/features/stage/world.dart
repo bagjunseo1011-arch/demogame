@@ -9,7 +9,7 @@ import '../../core/game_rules.dart';
 import '../auth/auth_providers.dart';
 import '../character/user_profile.dart';
 import '../growth/growth.dart';
-import 'battle_engine.dart';
+import '../battle/battle_engine.dart';
 
 const worldNames = {1: '초원', 2: '동굴', 3: '폐허'};
 

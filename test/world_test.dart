@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
-import 'package:study_quest/features/battle/world.dart';
+import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 
 import 'balance.dart';

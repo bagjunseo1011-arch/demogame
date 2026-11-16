@@ -12,13 +12,14 @@ import '../../core/theme.dart';
 import '../../fx/pixel_fx.dart';
 import '../../fx/pixel_sheet.dart';
 import '../auth/auth_providers.dart';
+import '../character/hero_sprite.dart';
 import '../character/user_profile.dart';
 import '../exam/exam.dart';
 import '../growth/growth.dart';
 import '../quiz/quiz_panel.dart';
 import 'battle_controller.dart';
 import 'battle_engine.dart';
-import 'world.dart';
+import '../stage/world.dart';
 
 const _heroAnims = [
   'idle',
@@ -149,6 +150,9 @@ class _BattleState extends ConsumerState<_Battle>
   bool? _settled; // null until the result is saved; false if saving failed
   bool _settling = false;
   BattleReward? _reward;
+
+  /// Set once the level-up effect has played, so it runs a single time.
+  bool _celebrated = false;
 
   /// Names this fight's record, so retrying the save cannot pay twice.
   final _battleId =
@@ -571,7 +575,12 @@ class _BattleState extends ConsumerState<_Battle>
         body: LayoutBuilder(
           builder: (context, box) {
             final scale = artScale(context, box.maxWidth, GameRules.stageWidth);
-            return Column(
+            final levelUp =
+                _banner != null &&
+                !_celebrated &&
+                (_reward?.leveledUp ?? false) &&
+                !MediaQuery.disableAnimationsOf(context);
+            final column = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
@@ -607,6 +616,18 @@ class _BattleState extends ConsumerState<_Battle>
                     child: SafeArea(
                       top: false,
                       child: over ? _result() : _actions(),
+                    ),
+                  ),
+              ],
+            );
+            return Stack(
+              children: [
+                column,
+                if (levelUp)
+                  Positioned.fill(
+                    child: _LevelUp(
+                      sprite: widget.sprite,
+                      onDone: () => setState(() => _celebrated = true),
                     ),
                   ),
               ],
@@ -699,7 +720,10 @@ class _BattleState extends ConsumerState<_Battle>
                   '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}',
                   style: const TextStyle(color: pixelGold),
                 ),
+              for (final (i, label) in statLabels.indexed)
+                if (r.bonus.values[i] > 0) Text('$label +${r.bonus.values[i]}'),
               if (r.gold > 0) Text('골드 +${r.gold}'),
+              if (won) Text('연속 출석 ${r.streak}일'),
             ] else if (_settled == null)
               const Text('결과를 저장하는 중...'),
             if (won) ...[
@@ -720,6 +744,13 @@ class _BattleState extends ConsumerState<_Battle>
                 child: const Text('다시 시도'),
               ),
             ],
+            if (_reward?.leveledUp ?? false) ...[
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => context.pushReplacement('/character/stats'),
+                child: const Text('스탯 분배하기'),
+              ),
+            ],
             const SizedBox(height: 8),
             FilledButton(
               onPressed: _settled != true ? null : () => context.pop(),
@@ -730,6 +761,55 @@ class _BattleState extends ConsumerState<_Battle>
       ),
     );
   }
+}
+
+/// The level-up effect over the finished battle. Taps pass through it.
+class _LevelUp extends StatefulWidget {
+  const _LevelUp({required this.sprite, required this.onDone});
+  final String sprite;
+  final VoidCallback onDone;
+
+  @override
+  State<_LevelUp> createState() => _LevelUpState();
+}
+
+class _LevelUpState extends State<_LevelUp> {
+  @override
+  void initState() {
+    super.initState();
+    Sound.play('levelup');
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: ColoredBox(
+      color: const Color(0xB3000000),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final scale = artScale(context, box.maxWidth, 176);
+          return Center(
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: 24 * scale),
+                  child: HeroSprite(widget.sprite, height: 54 * scale),
+                ),
+                PixelFx(
+                  name: 'fx_level-up',
+                  artWidth: 176,
+                  artHeight: 138,
+                  origin: const Offset(88, 114),
+                  scale: scale,
+                  onDone: widget.onDone,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
 }
 
 class _HpBars extends StatelessWidget {

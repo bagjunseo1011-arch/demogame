@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/quiz_result.dart';
-import 'package:study_quest/features/battle/world.dart';
+import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 import 'package:study_quest/features/growth/growth.dart';
 

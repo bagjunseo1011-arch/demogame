@@ -5,11 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
 import 'package:study_quest/core/notifications.dart';
 import 'package:study_quest/features/battle/battle_engine.dart';
-import 'package:study_quest/features/battle/world.dart';
+import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 import 'package:study_quest/features/exam/exam.dart';
-import 'package:study_quest/features/quest/ai_explanation.dart';
-import 'package:study_quest/features/quest/quest.dart';
+import 'package:study_quest/core/quiz_result.dart';
+import 'package:study_quest/features/quiz/ai_explanation.dart';
+import 'package:study_quest/features/quiz/question.dart';
 import 'package:study_quest/main.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -69,25 +70,23 @@ void main() {
       expect(geared({'weapon': 'iron-sword'}).gearBonus.atk, 0);
     });
 
-    test('저장했다 읽어도 칭호와 구독과 장비가 유지된다', () {
+    test('저장했다 읽어도 칭호와 장비가 유지된다', () {
       final map = geared({'owned': owned, 'weapon': 'iron-sword'}).toMap()
-        ..['titles'] = ['토익 정복자']
-        ..['isPremium'] = true;
+        ..['titles'] = ['토익 정복자'];
       final back = UserProfile.fromMap(map);
       expect(back.titles, ['토익 정복자']);
-      expect(back.isPremium, isTrue);
       expect(back.copyWith(level: 3).titles, ['토익 정복자']);
-      expect(back.copyWith(level: 3).isPremium, isTrue);
       expect(back.copyWith(level: 3).owned, hasLength(2));
     });
 
-    test('Phase 6 이전 사용자 문서도 읽을 수 있다', () {
+    test('v1 문서에 남은 에너지·구독 필드는 무시하고 읽는다', () {
       final old = UserProfile.newHero('azure').toMap()
         ..remove('titles')
-        ..remove('isPremium');
+        ..['energy'] = 35
+        ..['isPremium'] = true;
       final p = UserProfile.fromMap(old);
       expect(p.titles, isEmpty);
-      expect(p.isPremium, isFalse);
+      expect(p.toMap().containsKey('energy'), isFalse);
     });
   });
 

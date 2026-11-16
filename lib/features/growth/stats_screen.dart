@@ -7,8 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/game_rules.dart';
 import '../../core/theme.dart';
 import '../auth/auth_providers.dart';
-import '../growth/growth.dart';
-import 'user_profile.dart';
+import '../character/user_profile.dart';
+import 'growth.dart';
 
 /// Rechecks the balance on the server's copy, so two devices can't overspend.
 Future<void> spendStatPoints(Stats spend) {

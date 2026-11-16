@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/dates.dart';
 import '../../core/theme.dart';
-import 'ai_explanation.dart';
-import 'quest.dart';
-import 'question_views.dart';
+import '../quiz/ai_explanation.dart';
+import '../quiz/question.dart';
+import '../quiz/question_bank.dart';
+import '../quiz/question_views.dart';
+import 'wrong_notes.dart';
 
 class WrongNotesScreen extends ConsumerWidget {
   const WrongNotesScreen({super.key});
@@ -18,9 +20,12 @@ class WrongNotesScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('오답 노트')),
       body: switch ((wrong, bank)) {
         (AsyncData(value: final list), AsyncData(value: final questions)) =>
+          // Still to review first; solved ones stay below as a record.
           _Notes([
-            for (final w in list)
-              if (questions[w.id] case final q?) (w, q),
+            for (final solved in [false, true])
+              for (final w in list)
+                if (w.resolved == solved)
+                  if (questions[w.id] case final q?) (w, q),
           ]),
         (AsyncError(), _) || (_, AsyncError()) => Center(
           child: Column(
@@ -55,7 +60,7 @@ class _Notes extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            '오답이 없습니다. 퀘스트에서 틀린 문제가 여기에 모입니다.',
+            '오답이 없습니다. 전투에서 틀린 문제가 여기에 모입니다.',
             style: TextStyle(color: pixelDim),
           ),
         ),
@@ -80,9 +85,10 @@ class _Notes extends StatelessWidget {
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
+                '${wrong.resolved ? '해결됨' : '복습 대기'} · '
                 '${question.category.label} · 오답 ${wrong.wrongCount}회 · '
                 '${koreanDateTime(wrong.lastWrongAt)}',
-                style: const TextStyle(color: pixelDim),
+                style: TextStyle(color: wrong.resolved ? pixelDim : pixelGold),
               ),
             ),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,

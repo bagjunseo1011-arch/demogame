@@ -15,11 +15,23 @@ class CreateCharacterScreen extends StatefulWidget {
 }
 
 class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
+  final _name = TextEditingController();
   String _look = heroLooks.first.id;
   bool _busy = false;
   String? _error;
 
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
   Future<void> _create() async {
+    final name = _name.text.trim();
+    if (name.isEmpty) {
+      setState(() => _error = '이름을 입력해 주세요.');
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -29,7 +41,7 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
       final doc = userDoc(uid);
       await FirebaseFirestore.instance.runTransaction((tx) async {
         if (!(await tx.get(doc)).exists) {
-          tx.set(doc, UserProfile.newHero(_look).toMap());
+          tx.set(doc, UserProfile.newHero(_look, name: name).toMap());
         }
       });
       // The router moves on when the profile stream sees the new document.
@@ -56,9 +68,15 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                 width: width,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: ListView(
                     children: [
+                      TextField(
+                        controller: _name,
+                        maxLength: heroNameMax,
+                        textInputAction: TextInputAction.done,
+                        decoration: const InputDecoration(labelText: '이름'),
+                      ),
+                      const SizedBox(height: 8),
                       const Text('함께 공부할 캐릭터를 골라 주세요.'),
                       const SizedBox(height: 16),
                       GridView.count(
@@ -72,7 +90,7 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                         const SizedBox(height: 12),
                         Text(_error!, style: const TextStyle(color: pixelRed)),
                       ],
-                      const Spacer(),
+                      const SizedBox(height: 16),
                       FilledButton(
                         onPressed: _busy ? null : _create,
                         child: const Text('모험 시작'),
