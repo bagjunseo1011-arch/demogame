@@ -30,6 +30,7 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
   DateTime? _date;
   String? _error;
   bool _busy = false;
+  bool _added = false;
 
   @override
   void dispose() {
@@ -77,7 +78,13 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
       _error = null;
     });
     try {
-      await addExam(Exam(id: '', type: _type, date: date, targetLevel: level));
+      // A retry after onboarding failed must not add the exam twice.
+      if (!_added) {
+        await addExam(
+          Exam(id: '', type: _type, date: date, targetLevel: level),
+        );
+        _added = true;
+      }
       if (widget.first) {
         await finishOnboarding();
       } else if (mounted) {

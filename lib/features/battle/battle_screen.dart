@@ -42,17 +42,41 @@ class BattleScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final world = ref.watch(worldProvider).value;
+    final worldAsync = ref.watch(worldProvider);
+    final examsAsync = ref.watch(examsProvider);
+    final world = worldAsync.value;
     final profile = ref.watch(profileProvider).value;
-    final exams = ref.watch(examsProvider).value;
+    final exams = examsAsync.value;
+    final failed = worldAsync.hasError || examsAsync.hasError;
     if (world == null || profile == null || exams == null) {
-      return const Scaffold(body: Center(child: Text('불러오는 중...')));
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: failed
+              ? OutlinedButton(
+                  onPressed: () {
+                    ref.invalidate(worldProvider);
+                    ref.invalidate(examsProvider);
+                  },
+                  child: const Text('불러오지 못했습니다. 다시 시도'),
+                )
+              : const Text('불러오는 중...'),
+        ),
+      );
     }
+    final isDday = stageId == GameRules.ddayStageId;
     final exam = exams.where((e) => e.id == examId).firstOrNull;
-    final stage = stageId == GameRules.ddayStageId
-        ? world.dday!
-        : world.stages.firstWhere((s) => s.id == stageId);
-    final monster = world.monsters[stage.monsterId]!;
+    final stage = isDday
+        ? world.dday
+        : world.stages.where((s) => s.id == stageId).firstOrNull;
+    final monster = world.monsters[stage?.monsterId];
+    // A stage that is gone, or a D-day boss whose exam was deleted.
+    if (stage == null || monster == null || (isDday && exam == null)) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: Text('이 전투는 지금 열 수 없습니다.')),
+      );
+    }
     final s = profile.battleStats;
     return _Battle(
       job: profile.job,

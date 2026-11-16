@@ -36,6 +36,7 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
   Question? _question;
   int? _picked;
   bool _canGoOn = false;
+  bool _sent = false;
   Timer? _hold;
 
   @override
@@ -50,11 +51,13 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
     final exams = ref.watch(examsProvider).value;
     if (bank == null || wrong == null || exams == null) return null;
     final types = {for (final e in exams) e.type};
+    final mine = [
+      for (final q in bank.values)
+        if (types.contains(q.examType)) q,
+    ];
     return pickQuestion(
-      pool: [
-        for (final q in bank.values)
-          if (types.isEmpty || types.contains(q.examType)) q,
-      ],
+      // No exam yet, or none of its questions: ask from the whole bank.
+      pool: mine.isEmpty ? bank.values : mine,
       wrong: wrong,
       used: widget.used,
       difficulties: widget.heavy ? const {3} : const {1, 2},
@@ -76,15 +79,23 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
     );
   }
 
-  void _done() => widget.onAnswered(_question!.grade(_picked!), _picked!);
+  void _done() {
+    if (_sent) return;
+    _sent = true;
+    widget.onAnswered(_question!.grade(_picked!), _picked!);
+  }
 
   @override
   Widget build(BuildContext context) {
     final q = _question ??= _pick();
     if (q == null) {
+      // An empty bank has nothing to ask: offer the same retry as an error.
+      final bank = ref.watch(questionBankProvider);
       final failed =
-          ref.watch(questionBankProvider).hasError ||
-          ref.watch(wrongAnswersProvider).hasError;
+          bank.hasError ||
+          bank.value?.isEmpty == true ||
+          ref.watch(wrongAnswersProvider).hasError ||
+          ref.watch(examsProvider).hasError;
       return Padding(
         padding: const EdgeInsets.all(16),
         child: failed
@@ -92,6 +103,7 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
                 onPressed: () {
                   ref.invalidate(questionBankProvider);
                   ref.invalidate(wrongAnswersProvider);
+                  ref.invalidate(examsProvider);
                 },
                 child: const Text('문제를 불러오지 못했습니다. 다시 시도'),
               )
