@@ -1,0 +1,9 @@
+{
+  "name": "study-quest-deck",
+  "private": true,
+  "description": "Builds the proposal deck drafts: node build.cjs",
+  "dependencies": {
+    "pptxgenjs": "3.12.0",
+    "sharp": "0.34.5"
+  }
+}

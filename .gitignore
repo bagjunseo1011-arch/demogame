@@ -16,3 +16,6 @@ ui-debug.log
 # API keys
 dart_defines.json
 *firebase-adminsdk*.json
+
+# Deck build
+deck/node_modules/
