@@ -5,8 +5,9 @@ import '../../core/theme.dart';
 import 'question.dart';
 import 'question_views.dart';
 
-const _model = 'gemini-3.8-flash';
-const _timeout = Duration(seconds: 20);
+/// Tried in order: the newest model can stall under heavy demand.
+const _models = ['gemini-3.8-flash', 'gemini-3.5-flash'];
+const _timeout = Duration(seconds: 12);
 
 /// What Gemini is told about one missed question.
 String explanationPrompt(Question q, int? picked) {
@@ -33,13 +34,23 @@ $choices
 }
 
 Future<String> _fetchExplanation(Question q, int? picked) async {
-  final model = FirebaseAI.googleAI().generativeModel(model: _model);
-  final response = await model
-      .generateContent([Content.text(explanationPrompt(q, picked))])
-      .timeout(_timeout);
-  final text = response.text?.trim();
-  if (text == null || text.isEmpty) throw StateError('empty answer');
-  return text;
+  final prompt = [Content.text(explanationPrompt(q, picked))];
+  Object? failure;
+  for (final name in _models) {
+    try {
+      final response = await FirebaseAI.googleAI()
+          .generativeModel(model: name)
+          .generateContent(prompt)
+          .timeout(_timeout);
+      final text = response.text?.trim();
+      if (text != null && text.isNotEmpty) return text;
+      failure = StateError('empty answer');
+    } catch (e) {
+      failure = e;
+      debugPrint('ai explanation ($name) failed: $e');
+    }
+  }
+  throw failure!;
 }
 
 /// A button for a tailored explanation. A failure only shows a

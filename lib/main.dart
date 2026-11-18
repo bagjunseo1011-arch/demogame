@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -31,6 +32,12 @@ Future<void> main() async {
     FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
   }
   try {
+    await activateAppCheck();
+  } catch (e) {
+    // Only the AI explanation needs it, and that fails soft.
+    debugPrint('app check unavailable: $e');
+  }
+  try {
     await initNotifications();
   } catch (e) {
     // Alerts are optional; the app must start without them.
@@ -43,6 +50,28 @@ Future<void> main() async {
   }
   registerLicenses();
   runApp(const ProviderScope(child: StudyQuestApp()));
+}
+
+/// A debug token registered in the Firebase console (App Check > Manage debug
+/// tokens), passed with --dart-define-from-file=dart_defines.json. Never commit it.
+const _appCheckDebugToken = String.fromEnvironment('APP_CHECK_DEBUG_TOKEN');
+
+/// Firebase AI Logic enforces App Check. With a debug token the app proves
+/// itself with that; without one, phones use Play Integrity or DeviceCheck.
+Future<void> activateAppCheck() async {
+  if (useEmulator) return;
+  if (_appCheckDebugToken.isNotEmpty) {
+    return FirebaseAppCheck.instance.activate(
+      providerWeb: WebDebugProvider(debugToken: _appCheckDebugToken),
+      providerAndroid: const AndroidDebugProvider(
+        debugToken: _appCheckDebugToken,
+      ),
+      providerApple: const AppleDebugProvider(debugToken: _appCheckDebugToken),
+    );
+  }
+  // ponytail: the web has no reCAPTCHA site key yet, so AI explanations fail
+  // there without a debug token. Add ReCaptchaV3Provider when the web ships.
+  if (!kIsWeb) await FirebaseAppCheck.instance.activate();
 }
 
 /// The fonts and pixel art bundled outside pub packages.
