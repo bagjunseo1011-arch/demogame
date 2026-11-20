@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
+import 'title_scene.dart';
 
 String authErrorMessage(String code) => switch (code) {
   'invalid-email' => '이메일 형식이 올바르지 않습니다.',
@@ -60,67 +61,95 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 360),
-              child: AutofillGroup(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      '스터디 퀘스트',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      '공부로 성장하고, 전투로 확인하자',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: pixelDim),
-                    ),
-                    const SizedBox(height: 32),
-                    TextField(
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.email],
-                      decoration: const InputDecoration(labelText: '이메일'),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _password,
-                      obscureText: true,
-                      autofillHints: const [AutofillHints.password],
-                      onSubmitted: (_) => _busy ? null : _submit(),
-                      decoration: const InputDecoration(labelText: '비밀번호'),
-                    ),
-                    if (_error != null) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        _error!,
-                        style: const TextStyle(color: pixelRed),
-                        // Screen readers announce the failure.
-                        semanticsLabel: '오류: $_error',
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF241C3A), pixelBg],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: AutofillGroup(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const TitleScene(),
+                      const SizedBox(height: 28),
+                      const Center(child: ExtrudedTitle('스터디 퀘스트')),
+                      const SizedBox(height: 16),
+                      const Text(
+                        '공부로 성장하고, 전투로 확인하자',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: pixelDim),
+                      ),
+                      const SizedBox(height: 24),
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: const BoxDecoration(
+                          color: pixelPanel,
+                          border: Border.fromBorderSide(
+                            BorderSide(color: pixelLine, width: 2),
+                          ),
+                          boxShadow: pixelShadow,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            TextField(
+                              controller: _email,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              autofillHints: const [AutofillHints.email],
+                              decoration: const InputDecoration(
+                                labelText: '이메일',
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            TextField(
+                              controller: _password,
+                              obscureText: true,
+                              autofillHints: const [AutofillHints.password],
+                              onSubmitted: (_) => _busy ? null : _submit(),
+                              decoration: const InputDecoration(
+                                labelText: '비밀번호',
+                              ),
+                            ),
+                            if (_error != null) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                _error!,
+                                style: const TextStyle(color: pixelRed),
+                                // Screen readers announce the failure.
+                                semanticsLabel: '오류: $_error',
+                              ),
+                            ],
+                            const SizedBox(height: 20),
+                            FilledButton(
+                              onPressed: _busy ? null : _submit,
+                              child: Text(_signUp ? '가입하기' : '로그인'),
+                            ),
+                            TextButton(
+                              onPressed: _busy
+                                  ? null
+                                  : () => setState(() {
+                                      _signUp = !_signUp;
+                                      _error = null;
+                                    }),
+                              child: Text(
+                                _signUp ? '이미 계정이 있어요' : '처음이에요, 가입할게요',
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _busy ? null : _submit,
-                      child: Text(_signUp ? '가입하기' : '로그인'),
-                    ),
-                    TextButton(
-                      onPressed: _busy
-                          ? null
-                          : () => setState(() {
-                              _signUp = !_signUp;
-                              _error = null;
-                            }),
-                      child: Text(_signUp ? '이미 계정이 있어요' : '처음이에요, 가입할게요'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

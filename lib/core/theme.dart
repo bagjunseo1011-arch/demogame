@@ -9,6 +9,35 @@ const pixelDim = Color(0xFFA8A2BC);
 const pixelRed = Color(0xFFEC7A5A);
 const pixelGreen = Color(0xFF6FD26A);
 
+/// A hard, unblurred drop shadow: panels sit above the page like pixel cards.
+const pixelShadow = [BoxShadow(color: Color(0xFF07060B), offset: Offset(6, 6))];
+
+/// Draws a button as a raised pixel block: light top edge, thick dark bottom
+/// edge that flattens when pressed, so the button sinks under the finger.
+Widget Function(BuildContext, Set<WidgetState>, Widget?) _bevel(
+  Color face,
+  Color light,
+  Color dark, {
+  Color disabledFace = pixelLine,
+}) => (context, states, child) {
+  final down = states.contains(WidgetState.pressed);
+  final off = states.contains(WidgetState.disabled);
+  return AnimatedContainer(
+    duration: const Duration(milliseconds: 60),
+    margin: EdgeInsets.only(top: down ? 3 : 0),
+    decoration: BoxDecoration(
+      color: off ? disabledFace : face,
+      border: Border(
+        top: BorderSide(color: off ? pixelLine : light, width: 2),
+        left: BorderSide(color: off ? pixelLine : light, width: 2),
+        right: BorderSide(color: off ? pixelBg : dark, width: 2),
+        bottom: BorderSide(color: off ? pixelBg : dark, width: down ? 2 : 5),
+      ),
+    ),
+    child: child,
+  );
+};
+
 /// Questions and explanations: sentences need more room than UI labels.
 const readingText = TextStyle(fontSize: 16, height: 1.5);
 
@@ -57,18 +86,33 @@ final pixelTheme = ThemeData(
   ),
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
-      backgroundColor: pixelGold,
+      backgroundColor: Colors.transparent,
+      disabledBackgroundColor: Colors.transparent,
       foregroundColor: pixelBg,
       shape: const RoundedRectangleBorder(),
-      minimumSize: const Size(48, 48),
+      minimumSize: const Size(48, 52),
+      padding: EdgeInsets.zero,
+      overlayColor: Colors.transparent,
+      backgroundBuilder: _bevel(
+        pixelGold,
+        const Color(0xFFFFF0B0),
+        const Color(0xFF9A6A12),
+      ),
     ),
   ),
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: pixelText,
-      side: const BorderSide(color: pixelLine, width: 2),
+      side: BorderSide.none,
       shape: const RoundedRectangleBorder(),
-      minimumSize: const Size(48, 48),
+      minimumSize: const Size(48, 52),
+      overlayColor: Colors.transparent,
+      backgroundBuilder: _bevel(
+        pixelPanel,
+        const Color(0xFF4E4870),
+        const Color(0xFF0B0A12),
+        disabledFace: pixelPanel,
+      ),
     ),
   ),
   textButtonTheme: TextButtonThemeData(
