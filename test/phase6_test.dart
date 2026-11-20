@@ -173,6 +173,26 @@ void main() {
     test('답 기록이 없어도 만들 수 있다', () {
       expect(explanationPrompt(q, null), contains('학습자의 답: 기록 없음'));
     });
+
+    test('스트리밍 줄에서 답 글자만 꺼내고 생각·빈 줄은 건너뛴다', () {
+      expect(
+        geminiChunkText(
+          'data: {"candidates":[{"content":{"parts":[{"text":"until은 "},{"text":"지속"}]}}]}',
+        ),
+        'until은 지속',
+      );
+      expect(
+        geminiChunkText(
+          'data: {"candidates":[{"content":{"parts":[{"text":"고민","thought":true}]}}]}',
+        ),
+        isNull,
+      );
+      expect(
+        geminiChunkText('data: {"usageMetadata":{"totalTokenCount":9}}'),
+        isNull,
+      );
+      expect(geminiChunkText(''), isNull);
+    });
   });
 
   group('알림 시각', () {
