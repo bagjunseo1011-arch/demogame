@@ -9,28 +9,26 @@ UserProfile hero({
   int gold = 0,
   int streak = 0,
   String? lastWin,
-  Map<String, int> correct = const {},
 }) => UserProfile.newHero('knight_m').copyWith(
   level: level,
   exp: exp,
   gold: gold,
   streak: streak,
   lastClearDate: lastWin,
-  subjectCorrect: correct,
 );
 
 BattleAnswer answer({
   bool correct = true,
-  bool heavy = false,
+  String? skill,
   QuizCategory category = QuizCategory.grammar,
 }) => (
   quiz: QuizResult(
     qid: 'q',
     correct: correct,
     category: category,
-    difficulty: heavy ? 3 : 1,
+    difficulty: skill == null ? 1 : 3,
   ),
-  heavy: heavy,
+  skillId: skill,
 );
 
 ({UserProfile profile, BattleReward reward}) grant(
@@ -51,14 +49,14 @@ BattleAnswer answer({
 
 void main() {
   group('EXP와 골드', () {
-    test('정답은 10 EXP, 강공격 정답은 20 EXP, 오답은 0이다', () {
+    test('정답은 10 EXP, 기술 정답은 20 EXP, 오답은 0이다', () {
       final r = grant(
         hero(),
         answers: [
           answer(),
-          answer(heavy: true),
+          answer(skill: 'knight-1'),
           answer(correct: false),
-          answer(correct: false, heavy: true),
+          answer(correct: false, skill: 'knight-1'),
         ],
       );
       expect(r.reward.quizExp, 30);
@@ -82,7 +80,10 @@ void main() {
     test('지면 정답 EXP만 받고 스테이지 EXP와 골드는 없다', () {
       final r = grant(
         hero(gold: 5),
-        answers: [answer(), answer(heavy: true)],
+        answers: [
+          answer(),
+          answer(skill: 'knight-1'),
+        ],
         won: false,
         stageExp: 25,
         stageGold: 40,
@@ -99,6 +100,8 @@ void main() {
       expect(r.profile.level, 2);
       expect(r.profile.exp, 0);
       expect(r.profile.statPoints, 3);
+      expect(r.profile.skillPoints, 1);
+      expect(r.reward.skillPoints, 1);
       expect(r.reward.leveledUp, isTrue);
     });
 
@@ -116,62 +119,58 @@ void main() {
       expect(r.reward.fromLevel, 1);
       expect(r.reward.toLevel, 3);
       expect(r.reward.statPoints, 6);
+      expect(r.reward.skillPoints, 2);
+    });
+
+    test('배울 기술이 남지 않으면 기술 포인트를 더 주지 않는다', () {
+      final allKnown = hero(exp: 90)
+          .copyWith(skills: [for (var i = 1; i <= 6; i++) 'knight-$i']);
+      expect(grant(allKnown, answers: [answer()]).reward.skillPoints, 0);
+      final oneLeft = hero(exp: 90).copyWith(
+        skills: [for (var i = 1; i <= 5; i++) 'knight-$i'],
+        skillPoints: 1,
+      );
+      expect(grant(oneLeft, answers: [answer()]).profile.skillPoints, 1);
+    });
+
+    test('레벨이 오르지 않으면 기술 포인트도 없다', () {
+      final r = grant(hero(exp: 10), answers: [answer()]);
+      expect(r.profile.skillPoints, 0);
+      expect(r.reward.skillPoints, 0);
+    });
+
+    test('예전 전투 기록의 보상에는 기술 포인트가 없어 0으로 읽는다', () {
+      final map = grant(hero(exp: 90), answers: [answer()]).reward.toMap()
+        ..remove('skillPoints');
+      expect(BattleReward.fromMap(map).skillPoints, 0);
     });
   });
 
-  group('과목 보너스', () {
-    test('같은 과목 정답 20개마다 해당 스탯이 1 오른다', () {
-      final r = grant(hero(correct: {'grammar': 19}), answers: [answer()]);
-      expect(r.reward.bonus.atk, 1);
-      expect(r.profile.stats.atk, 11);
-      expect(r.profile.subjectCorrect['grammar'], 20);
-    });
-
-    test('20개에 못 미치면 누적만 된다', () {
-      final r = grant(hero(correct: {'grammar': 10}), answers: [answer()]);
-      expect(r.reward.bonus.atk, 0);
-      expect(r.profile.subjectCorrect['grammar'], 11);
-    });
-
-    test('오답은 누적하지 않는다', () {
-      final r = grant(hero(), answers: [answer(correct: false)]);
-      expect(r.profile.subjectCorrect['grammar'] ?? 0, 0);
-    });
-
-    test('어휘는 체력, 정보처리기사는 방어력으로 간다', () {
+  group('과목 스탯 없음 (v4)', () {
+    test('어느 과목을 많이 맞혀도 스탯은 오르지 않는다', () {
       final r = grant(
-        hero(correct: {'vocab': 39, 'engineer': 19}),
+        hero(),
         answers: [
-          answer(category: QuizCategory.vocab),
-          answer(category: QuizCategory.engineer),
+          for (var i = 0; i < 25; i++) answer(),
+          for (var i = 0; i < 25; i++) answer(category: QuizCategory.vocab),
+          for (var i = 0; i < 25; i++) answer(category: QuizCategory.engineer),
         ],
       );
-      expect(r.reward.bonus.hp, 1);
-      expect(r.reward.bonus.def, 1);
+      expect(r.reward.bonus.hp, 0);
       expect(r.reward.bonus.atk, 0);
+      expect(r.reward.bonus.def, 0);
+      expect(
+        r.profile.stats.toMap(),
+        UserProfile.newHero('knight_m').stats.toMap(),
+      );
     });
 
-    test('과목별 보너스는 +10에서 멈춘다', () {
-      final r = grant(
-        hero(correct: {'grammar': 199}),
-        answers: [answer(), answer()],
-      );
-      expect(r.reward.bonus.atk, 1);
-      final capped = grant(
-        hero(correct: {'grammar': 219}),
-        answers: [answer()],
-      );
-      expect(capped.reward.bonus.atk, 0);
-      expect(capped.profile.subjectCorrect['grammar'], 220);
-    });
-
-    test('지더라도 맞힌 문제는 과목 정답으로 쌓인다', () {
-      final r = grant(
-        hero(correct: {'grammar': 19}),
-        answers: [answer()],
-        won: false,
-      );
-      expect(r.reward.bonus.atk, 1);
+    test('예전 문서의 과목 정답 기록은 읽을 때 무시하고 다시 저장하지 않는다', () {
+      final old = UserProfile.newHero('knight_m').toMap()
+        ..['subjectCorrect'] = {'grammar': 19};
+      final p = UserProfile.fromMap(old);
+      expect(p.toMap().containsKey('subjectCorrect'), isFalse);
+      expect(grant(p, answers: [answer()]).reward.bonus.atk, 0);
     });
   });
 
@@ -271,8 +270,11 @@ void main() {
 
   test('보상은 전투 기록에 저장했다가 그대로 읽는다', () {
     final r = grant(
-      hero(exp: 90, correct: {'grammar': 19}),
-      answers: [answer(), answer(heavy: true, correct: false)],
+      hero(exp: 90),
+      answers: [
+        answer(),
+        answer(skill: 'knight-1', correct: false),
+      ],
       stageExp: 10,
       stageGold: 30,
     ).reward;
@@ -281,7 +283,7 @@ void main() {
     expect(back.quizExp, 10);
     expect(back.gold, 30);
     expect(back.toLevel, 2);
-    expect(back.bonus.atk, 1);
+    expect(back.bonus.atk, 0);
     expect(back.streak, 1);
     expect(back.correct, 1);
     expect(back.asked, 2);
@@ -302,14 +304,12 @@ void main() {
       final old = UserProfile.newHero('azure').toMap()
         ..remove('name')
         ..remove('onboarded')
-        ..remove('subjectCorrect')
         ..remove('streak')
         ..remove('lastClearDate');
       final p = UserProfile.fromMap(old);
       expect(p.name, '');
       expect(p.onboarded, isTrue);
       expect(p.streak, 0);
-      expect(p.subjectCorrect, isEmpty);
     });
   });
 }

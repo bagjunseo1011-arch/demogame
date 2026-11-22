@@ -10,6 +10,7 @@ import '../features/character/create_character_screen.dart';
 import '../features/exam/exam_form_screen.dart';
 import '../features/exam/study_screen.dart';
 import '../features/growth/stats_screen.dart';
+import '../features/growth/skills_screen.dart';
 import '../features/stage/world_map_screen.dart';
 import '../features/wrong_note/wrong_notes_screen.dart';
 
@@ -75,6 +76,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WrongNotesScreen(),
       ),
       GoRoute(path: '/character/stats', builder: (_, _) => const StatsScreen()),
+      GoRoute(
+        path: '/character/skills',
+        builder: (_, _) => const SkillsScreen(),
+      ),
       GoRoute(
         path: '/create',
         builder: (_, _) => const CreateCharacterScreen(),

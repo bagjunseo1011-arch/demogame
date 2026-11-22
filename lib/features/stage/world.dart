@@ -58,12 +58,12 @@ class Monster {
 /// over health, attack and defence. test/phase6_test.dart holds the win rates.
 Combatant ddayStats(int level) {
   final l = level - 1;
-  final studied = min(GameRules.bonusCap, level * l ~/ 24);
-  final heroAtk = 10 + 2 * l + studied;
-  final heroHp = 100 + 10 * l + studied;
-  final heroDef = 5 + 2 * l + studied;
+  final heroAtk = 10 + 2 * l;
+  final heroHp = 100 + 10 * l;
+  final heroDef = 5 + 2 * l;
   return Combatant(
-    maxHp: heroAtk * 6,
+    // Heroes learn a skill most levels up to Lv.11, so the boss grows with them.
+    maxHp: (heroAtk * (6 + 0.15 * min(l, 10))).round(),
     atk: (heroHp * 0.11 + heroDef / 2).round(),
     def: (heroAtk * 0.25).round(),
     spd: 5 + l ~/ 14,
@@ -214,8 +214,9 @@ SettlePlan planSettlement(
       'exp': profile.exp,
       'gold': profile.gold,
       'statPoints': profile.statPoints,
+      'skillPoints': profile.skillPoints,
+      'skills': profile.skills,
       'stats': profile.stats.toMap(),
-      'subjectCorrect': profile.subjectCorrect,
       'streak': profile.streak,
       'lastClearDate': profile.lastClearDate,
       if (won && title != null && !p.titles.contains(title))
@@ -252,7 +253,7 @@ SettlePlan planSettlement(
       'result': won ? 'win' : 'lose',
       'turns': turns,
       'answers': [
-        for (final a in answers) {...a.quiz.toMap(), 'heavy': a.heavy},
+        for (final a in answers) {...a.quiz.toMap(), 'skillId': ?a.skillId},
       ],
       'reward': reward.toMap(),
     },

@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:study_quest/core/game_rules.dart';
 import 'package:study_quest/core/quiz_result.dart';
 import 'package:study_quest/features/battle/battle_engine.dart';
+import 'package:study_quest/features/battle/skills.dart';
 import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 import 'package:study_quest/features/growth/growth.dart';
@@ -25,30 +26,54 @@ List<Stage> stages() => [
 
 const _categories = QuizCategory.values;
 
-/// Plays a battle the way a sensible player would: a potion when low, the
-/// heavy attack whenever it is ready. Right answers come at [accuracy], and
-/// 10 points less on the hard heavy-attack questions.
-BattleEngine fight(Combatant hero, Monster m, double accuracy, Random random) {
+/// How much a sensible player wants [s] right now: its power, more for a
+/// guard or a heal when hurt, a little more for a bleed.
+double _want(Skill s, BattleEngine b) {
+  final hurt = b.heroHp / b.hero.maxHp;
+  return s.power +
+      switch (s.effect) {
+        SkillEffect.guard => hurt < 0.6 ? 1.0 : 0.0,
+        SkillEffect.heal => hurt < 0.5 ? 1.0 : 0.0,
+        SkillEffect.bleed => 0.5,
+        SkillEffect.none => 0.0,
+      };
+}
+
+/// Plays a battle the way a sensible player would: a potion when low, then
+/// the ready skill worth most, or a plain attack when none beats it. Right
+/// answers come at [accuracy], and 10 points less on hard skills.
+BattleEngine fight(
+  Combatant hero,
+  Monster m,
+  double accuracy,
+  Random random, {
+  List<Skill> skills = const [],
+}) {
   final b = BattleEngine(
     hero: hero,
     enemy: m.stats,
     enemyHeavyEvery: m.heavyEvery,
     random: random,
+    skills: skills,
   )..start();
   while (!b.over) {
     if (b.heroHp < hero.maxHp * 0.35 && b.canUse(BattleAction.potion)) {
       b.act(BattleAction.potion);
       continue;
     }
-    final heavy = b.canUse(BattleAction.heavy);
-    final odds = heavy ? accuracy - 0.1 : accuracy;
+    Skill? pick;
+    for (final s in skills.where(b.canUseSkill)) {
+      if (_want(s, b) > (pick == null ? 1.0 : _want(pick, b))) pick = s;
+    }
+    final hard = pick?.hard ?? false;
     b.act(
-      heavy ? BattleAction.heavy : BattleAction.attack,
+      pick == null ? BattleAction.attack : BattleAction.skill,
+      skill: pick,
       quiz: QuizResult(
         qid: '${b.turn}',
-        correct: random.nextDouble() < odds,
+        correct: random.nextDouble() < (hard ? accuracy - 0.1 : accuracy),
         category: _categories[b.turn % _categories.length],
-        difficulty: heavy ? 3 : 1,
+        difficulty: hard ? 3 : 1,
       ),
     );
   }
@@ -60,11 +85,15 @@ Combatant combatant(UserProfile p) {
   return Combatant(maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd);
 }
 
+/// The hero as they meet a stage, with the skills they know.
+typedef Met = ({Combatant hero, List<Skill> skills});
+
 /// The hero meeting each stage for the first time: a player who answers at
 /// [accuracy], retries a stage until it falls, fights two battles a day,
-/// spends points on attack, health and defence in turn and wears the newest
-/// gear. Rewards go through the real settlement.
-List<Combatant> progression(
+/// spends points on attack, health and defence in turn, learns the newest
+/// skill as soon as it can and wears the newest gear. Rewards go through the
+/// real settlement.
+List<Met> progression(
   HeroJob job,
   double accuracy, {
   List<Stage>? stageList,
@@ -76,11 +105,17 @@ List<Combatant> progression(
   final random = Random(seed);
   var p = UserProfile.newHero('${job.id}_m');
   var battles = 0, spent = 0;
-  final met = <Combatant>[];
+  final met = <Met>[];
   for (final stage in all) {
-    met.add(combatant(p));
+    met.add((hero: combatant(p), skills: learnedSkills(p)));
     for (var tries = 0; tries < 30; tries++) {
-      final b = fight(combatant(p), m[stage.monsterId]!, accuracy, random);
+      final b = fight(
+        combatant(p),
+        m[stage.monsterId]!,
+        accuracy,
+        random,
+        skills: learnedSkills(p),
+      );
       final won = b.phase == BattlePhase.win;
       final day = DateTime.utc(2026, 11, 1).add(Duration(days: battles ~/ 2));
       battles++;
@@ -113,16 +148,20 @@ List<Combatant> progression(
           ),
         );
       }
+      while (learnable(p).isNotEmpty) {
+        p = learnSkill(p, learnable(p).last.id);
+      }
       if (won) break;
     }
   }
   return met;
 }
 
-double winRate(Combatant hero, Monster m, double accuracy, {int runs = 2000}) {
+double winRate(Met met, Monster m, double accuracy, {int runs = 2000}) {
   var wins = 0;
   for (var s = 0; s < runs; s++) {
-    if (fight(hero, m, accuracy, Random(s)).phase == BattlePhase.win) wins++;
+    final b = fight(met.hero, m, accuracy, Random(s), skills: met.skills);
+    if (b.phase == BattlePhase.win) wins++;
   }
   return wins / runs;
 }

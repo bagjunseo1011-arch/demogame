@@ -1,4 +1,4 @@
-/// A question's category, and the stat its correct answers feed.
+/// A question's category: which exam and part of it a question tests.
 enum QuizCategory {
   grammar('토익 문법'),
   vocab('토익 어휘'),
@@ -21,7 +21,7 @@ class QuizResult {
   final bool correct;
   final QuizCategory category;
 
-  /// 1 to 3; 3 is what a heavy attack asks.
+  /// 1 to 3; hard skills ask 3.
   final int difficulty;
 
   Map<String, dynamic> toMap() => {

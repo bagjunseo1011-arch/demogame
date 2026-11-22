@@ -16,10 +16,12 @@ abstract final class GameRules {
   static const startSpd = 5;
 
   static const expPerCorrect = 10;
-  static const expPerHeavy = 20;
+  static const expPerSkill = 20;
   static const statPointsPerLevel = 3;
-  static const correctPerBonus = 20;
-  static const bonusCap = 10;
+  static const skillPointsPerLevel = 1;
+
+  /// Skills each job can learn, the first known from the start.
+  static const skillsPerJob = 6;
   static const streakPerSpd = 7;
 
   /// What one stat point adds, in [Stats.values] order: hp, atk, def, spd.
@@ -30,8 +32,6 @@ abstract final class GameRules {
   static const ddayStageId = 'dday';
 
   static const stagesPerWorld = 5;
-  static const heavyMultiplier = 2.0;
-  static const heavyCooldown = 3;
   static const enemyHeavyMultiplier = 1.5;
   static const potionsPerBattle = 1;
   static const potionHeal = 0.3;

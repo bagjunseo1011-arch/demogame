@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
 import 'package:study_quest/core/notifications.dart';
 import 'package:study_quest/features/battle/battle_engine.dart';
+import 'package:study_quest/features/battle/skills.dart';
 import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 import 'package:study_quest/features/exam/exam.dart';
@@ -112,15 +113,13 @@ void main() {
   });
 
   test('목표 레벨에 막 도달한 70% 정답 플레이어에게 맞는 승부다', () {
-    // Points spread over hp, atk, def; about one category bonus per 24·L(L−1)
-    // answers, as ddayStats assumes.
+    // Points spread evenly over hp, atk and def, as ddayStats assumes.
     Combatant hero(int level) {
       final l = level - 1;
-      final studied = min(GameRules.bonusCap, level * l ~/ 24);
       return Combatant(
-        maxHp: GameRules.startHp + 10 * l + studied,
-        atk: GameRules.startAtk + 2 * l + studied,
-        def: GameRules.startDef + 2 * l + studied,
+        maxHp: GameRules.startHp + 10 * l,
+        atk: GameRules.startAtk + 2 * l,
+        def: GameRules.startDef + 2 * l,
         spd: GameRules.startSpd + l ~/ 14,
       );
     }
@@ -131,7 +130,12 @@ void main() {
       const runs = 2000;
       for (var s = 0; s < runs; s++) {
         final m = boss.withStats(ddayStats(level));
-        if (fight(hero(level), m, 0.7, Random(s)).phase == BattlePhase.win) {
+        final known = [
+          for (final k in skillsOf('knight'))
+            if (k.level <= level) k,
+        ];
+        final b = fight(hero(level), m, 0.7, Random(s), skills: known);
+        if (b.phase == BattlePhase.win) {
           wins++;
         }
       }

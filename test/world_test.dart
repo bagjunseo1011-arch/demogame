@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
+import 'package:study_quest/features/battle/skills.dart';
 import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
 
@@ -146,7 +147,8 @@ void main() {
 
   test('직업마다 효과 시트, 사운드, 남녀 스프라이트가 모두 있다', () {
     for (final job in heroJobs) {
-      for (final sheet in [job.attackSheet, job.heavySheet]) {
+      final sheets = [job.attackSheet, for (final s in skillsOf(job.id)) s.fx];
+      for (final sheet in sheets) {
         expect(File('assets/fx/fx_$sheet.png').existsSync(), isTrue);
       }
       expect(File('assets/sfx/${job.attackSound}.wav').existsSync(), isTrue);

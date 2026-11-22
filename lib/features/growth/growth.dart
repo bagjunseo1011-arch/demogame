@@ -1,10 +1,13 @@
+import 'dart:math';
+
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 import '../../core/quiz_result.dart';
 import '../character/user_profile.dart';
 
-/// One quiz answered in battle; [heavy] when it was asked for a heavy attack.
-typedef BattleAnswer = ({QuizResult quiz, bool heavy});
+/// One quiz answered in battle; [skillId] names the skill it was asked for,
+/// null for a plain attack.
+typedef BattleAnswer = ({QuizResult quiz, String? skillId});
 
 /// What one battle paid out, kept on users/{uid}/battles/{battleId}.
 class BattleReward {
@@ -15,6 +18,7 @@ class BattleReward {
     required this.fromLevel,
     required this.toLevel,
     required this.statPoints,
+    required this.skillPoints,
     required this.bonus,
     required this.streak,
     required this.correct,
@@ -28,6 +32,8 @@ class BattleReward {
     fromLevel: m['fromLevel'] as int,
     toLevel: m['toLevel'] as int,
     statPoints: m['statPoints'] as int,
+    // Battles saved before v4 paid no skill points.
+    skillPoints: m['skillPoints'] as int? ?? 0,
     bonus: Stats.fromMap(Map<String, dynamic>.from(m['bonus'] as Map)),
     streak: m['streak'] as int,
     correct: m['correct'] as int,
@@ -36,6 +42,7 @@ class BattleReward {
 
   /// All EXP paid, [quizExp] of it for right answers.
   final int exp, quizExp, gold, fromLevel, toLevel, statPoints, streak;
+  final int skillPoints;
   final int correct, asked;
   final Stats bonus;
 
@@ -48,6 +55,7 @@ class BattleReward {
     'fromLevel': fromLevel,
     'toLevel': toLevel,
     'statPoints': statPoints,
+    'skillPoints': skillPoints,
     'bonus': bonus.toMap(),
     'streak': streak,
     'correct': correct,
@@ -70,7 +78,8 @@ class BattleReward {
   final quizExp = right.fold(
     0,
     (sum, a) =>
-        sum + (a.heavy ? GameRules.expPerHeavy : GameRules.expPerCorrect),
+        sum +
+        (a.skillId == null ? GameRules.expPerCorrect : GameRules.expPerSkill),
   );
   final gained = quizExp + (won ? stageExp : 0);
   var level = p.level;
@@ -80,16 +89,11 @@ class BattleReward {
     level++;
   }
   final points = (level - p.level) * GameRules.statPointsPerLevel;
-
-  final counts = Map.of(p.subjectCorrect);
-  int capped(int n) =>
-      (n ~/ GameRules.correctPerBonus).clamp(0, GameRules.bonusCap);
-  int subjectBonus(QuizCategory c) {
-    final before = counts[c.name] ?? 0;
-    final after = before + right.where((a) => a.quiz.category == c).length;
-    counts[c.name] = after;
-    return capped(after) - capped(before);
-  }
+  // No more points than there are skills left to learn.
+  final skillPoints = min(
+    (level - p.level) * GameRules.skillPointsPerLevel,
+    max(0, GameRules.skillsPerJob - p.skills.length - p.skillPoints),
+  );
 
   final last = p.lastClearDate;
   final gap = last == null
@@ -102,10 +106,11 @@ class BattleReward {
       : gap == 1
       ? p.streak + 1
       : 1;
+  // Stats grow only from level-up points and attendance, whatever the subject.
   final bonus = Stats(
-    hp: subjectBonus(QuizCategory.vocab),
-    atk: subjectBonus(QuizCategory.grammar),
-    def: subjectBonus(QuizCategory.engineer),
+    hp: 0,
+    atk: 0,
+    def: 0,
     spd: newDay && streak % GameRules.streakPerSpd == 0 ? 1 : 0,
   );
   final gold = won ? stageGold : 0;
@@ -116,8 +121,8 @@ class BattleReward {
       exp: exp,
       gold: p.gold + gold,
       statPoints: p.statPoints + points,
+      skillPoints: p.skillPoints + skillPoints,
       stats: p.stats + bonus,
-      subjectCorrect: counts,
       streak: streak,
       lastClearDate: newDay ? date : null,
     ),
@@ -128,6 +133,7 @@ class BattleReward {
       fromLevel: p.level,
       toLevel: level,
       statPoints: points,
+      skillPoints: skillPoints,
       bonus: bonus,
       streak: streak,
       correct: right.length,

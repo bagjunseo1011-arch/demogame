@@ -20,11 +20,17 @@ const explanationHold = Duration(seconds: 2);
 class QuizPanel extends ConsumerStatefulWidget {
   const QuizPanel({
     super.key,
-    required this.heavy,
+    required this.difficulties,
+    required this.label,
     required this.used,
     required this.onAnswered,
   });
-  final bool heavy;
+
+  /// Which difficulties may be asked: {3} for a hard skill.
+  final Set<int> difficulties;
+
+  /// What the question is for, shown above it: an attack or a skill's name.
+  final String label;
   final Set<String> used;
   final void Function(QuizResult result, int picked) onAnswered;
 
@@ -60,7 +66,7 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
       pool: mine.isEmpty ? bank.values : mine,
       wrong: wrong,
       used: widget.used,
-      difficulties: widget.heavy ? const {3} : const {1, 2},
+      difficulties: widget.difficulties,
       random: Random(),
     );
   }
@@ -117,7 +123,7 @@ class _QuizPanelState extends ConsumerState<QuizPanel> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '${widget.heavy ? '강공격' : '공격'} · ${q.category.label} · 난이도 ${q.difficulty}',
+          '${widget.label} · ${q.category.label} · 난이도 ${q.difficulty}',
           style: const TextStyle(color: pixelDim, fontSize: 12),
         ),
         const SizedBox(height: 4),

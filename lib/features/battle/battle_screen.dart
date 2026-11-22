@@ -19,6 +19,7 @@ import '../growth/growth.dart';
 import '../quiz/quiz_panel.dart';
 import 'battle_controller.dart';
 import 'battle_engine.dart';
+import 'skills.dart';
 import '../stage/world.dart';
 
 const _heroAnims = [
@@ -88,6 +89,7 @@ class BattleScreen extends ConsumerWidget {
             ? monster
             : monster.withStats(ddayStats(exam.targetLevel)),
         hero: Combatant(maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd),
+        skills: learnedSkills(profile),
       ),
     );
   }
@@ -185,6 +187,9 @@ class _BattleState extends ConsumerState<_Battle>
   /// The attack waiting on its question, if one is being asked.
   BattleAction? _asking;
 
+  /// The skill that question is for.
+  Skill? _askingSkill;
+
   /// The choice made on each wrong answer, for the wrong-answer note.
   final _picked = <String, int>{};
 
@@ -233,38 +238,28 @@ class _BattleState extends ConsumerState<_Battle>
 
   Future<void> _load() async {
     final job = widget.job;
-    final names = [
-      _backdrops[_setup.stage.world]!,
-      _monster.image,
-      for (final anim in _heroAnims) 'hero_${widget.sprite}_$anim',
+    // Effect sheets are kept under their file names, fx_{name}.
+    final effects = {
       'fx_${job.attackSheet}',
-      'fx_${job.heavySheet}',
+      for (final s in _setup.skills) 'fx_${s.fx}',
       'fx_shield-block',
       'fx_heal',
-      'hit-spark',
-      'crit-hit',
-      'poof',
-      'victory',
-      'defeat',
-    ];
-    final loaded = await Future.wait(names.map(PixelSheet.load));
+    };
+    final names = {
+      'back': _backdrops[_setup.stage.world]!,
+      'monster': _monster.image,
+      for (final anim in _heroAnims)
+        'body_$anim': 'hero_${widget.sprite}_$anim',
+      for (final fx in effects) fx: fx,
+      'spark': 'hit-spark',
+      'crit': 'crit-hit',
+      'poof': 'poof',
+      'victory': 'victory',
+      'defeat': 'defeat',
+    };
+    final loaded = await Future.wait(names.values.map(PixelSheet.load));
     if (!mounted) return;
-    setState(() {
-      _sheets = {
-        'back': loaded[0],
-        'monster': loaded[1],
-        for (final (i, anim) in _heroAnims.indexed) 'body_$anim': loaded[2 + i],
-        'slash': loaded[9],
-        'heavy': loaded[10],
-        'block': loaded[11],
-        'heal': loaded[12],
-        'spark': loaded[13],
-        'crit': loaded[14],
-        'poof': loaded[15],
-        'victory': loaded[16],
-        'defeat': loaded[17],
-      };
-    });
+    setState(() => _sheets = Map.fromIterables(names.keys, loaded));
     await _play(_ctrl.start());
   }
 
@@ -373,6 +368,9 @@ class _BattleState extends ConsumerState<_Battle>
         HitEvent(byHero: true) => _heroHit(event),
         DodgeEvent(byHero: true) => _heroMiss(event),
         MissEvent() => _heroWrong(event),
+        BuffEvent() => _buff(event),
+        HealEvent() => _heal(event),
+        BleedEvent() => _bleed(event),
         GuardEvent() => _guard(event),
         PotionEvent() => _potion(event),
         HitEvent() => _monsterHit(event),
@@ -393,21 +391,22 @@ class _BattleState extends ConsumerState<_Battle>
   /// Starts the hero's attack. Melee effects wait for the swing; the ranged
   /// sheets are timed to their effects, which start with them.
   Future<void> _attack({
-    required bool heavy,
+    required Skill? skill,
     required VoidCallback onHit,
   }) async {
     final job = widget.job;
-    _pose(heavy ? 'heavy' : 'attack');
+    final strong = skill != null;
+    _pose(strong ? 'heavy' : 'attack');
     if (job.melee) {
       _bodyTarget = -4;
-      await _wait(heavy ? 0.5 : 0.36);
+      await _wait(strong ? 0.5 : 0.36);
       if (!mounted) return;
       _bodyTarget = 13;
     }
     final soundAtHit = job.attackSound == 'arrow';
     if (!soundAtHit) Sound.play(job.attackSound);
     await _heroAct(
-      heavy ? 'heavy' : 'slash',
+      'fx_${skill?.fx ?? job.attackSheet}',
       onHit: () {
         if (soundAtHit) Sound.play(job.attackSound);
         onHit();
@@ -416,22 +415,62 @@ class _BattleState extends ConsumerState<_Battle>
     _bodyTarget = 0;
   }
 
-  Future<void> _heroHit(HitEvent e) => _attack(
-    heavy: e.heavy,
+  Future<void> _heroHit(HitEvent e) {
+    final strong = (e.skill?.power ?? 1) >= 2;
+    return _attack(
+      skill: e.skill,
+      onHit: () {
+        Sound.play(strong ? 'heavy' : 'hit');
+        _ctrl.show(e);
+        _burst(
+          strong ? 'crit' : 'spark',
+          _monsterHome,
+          GameRules.stageFloorY - (strong ? 0.0 : 8.0),
+        );
+        _number(
+          '${e.damage}',
+          _monsterHome,
+          e.skill == null ? pixelText : pixelGold,
+        );
+      },
+    );
+  }
+
+  Future<void> _buff(BuffEvent e) async {
+    final guard = e.skill.effect == SkillEffect.guard;
+    Sound.play(guard ? 'guard' : 'hit');
+    _ctrl.show(e);
+    if (guard) {
+      _pose('guard');
+      _number('방어↑', GameRules.heroX.toDouble(), pixelGreen);
+    } else {
+      _number('출혈', _monsterHome, pixelRed);
+    }
+    await _wait(0.5);
+  }
+
+  Future<void> _heal(HealEvent e) => _heroAct(
+    'fx_heal',
     onHit: () {
-      Sound.play(e.heavy ? 'heavy' : 'hit');
+      _pose('heal');
+      Sound.play('potion');
       _ctrl.show(e);
-      _burst(
-        e.heavy ? 'crit' : 'spark',
-        _monsterHome,
-        GameRules.stageFloorY - (e.heavy ? 0.0 : 8.0),
-      );
-      _number('${e.damage}', _monsterHome, e.heavy ? pixelGold : pixelText);
+      _number('+${e.healed}', GameRules.heroX.toDouble(), pixelGreen);
     },
   );
 
+  Future<void> _bleed(BleedEvent e) async {
+    await _wait(0.2);
+    if (!mounted) return;
+    Sound.play('hit');
+    _ctrl.show(e);
+    _burst('spark', _monsterHome, GameRules.stageFloorY - 8.0);
+    _number('${e.damage}', _monsterHome, pixelRed);
+    await _wait(0.4);
+  }
+
   Future<void> _heroMiss(DodgeEvent e) => _attack(
-    heavy: e.heavy,
+    skill: e.skill,
     onHit: () {
       Sound.play('dodge');
       _freeze = 0;
@@ -455,7 +494,7 @@ class _BattleState extends ConsumerState<_Battle>
   }
 
   Future<void> _potion(PotionEvent e) => _heroAct(
-    'heal',
+    'fx_heal',
     onHit: () {
       _pose('heal');
       Sound.play('potion');
@@ -475,7 +514,7 @@ class _BattleState extends ConsumerState<_Battle>
     if (e.guarded) {
       _pose('guard');
       unawaited(_lungeTo2(0, 0.3));
-      await _heroAct('block');
+      await _heroAct('fx_shield-block');
       return;
     }
     _pose('hurt');
@@ -671,10 +710,14 @@ class _BattleState extends ConsumerState<_Battle>
   Widget _actions() {
     final e = _engine;
     final live = !_playing && _sheets != null;
-    void act(BattleAction a) =>
-        a == BattleAction.attack || a == BattleAction.heavy
-        ? setState(() => _asking = a)
-        : _play(_ctrl.act(a));
+    void act(BattleAction a) => switch (a) {
+      BattleAction.attack => setState(() {
+        _asking = a;
+        _askingSkill = null;
+      }),
+      BattleAction.skill => _pickSkill(),
+      _ => _play(_ctrl.act(a)),
+    };
     Widget button(BattleAction a, String label) => Expanded(
       child: Padding(
         padding: const EdgeInsets.all(4),
@@ -690,10 +733,7 @@ class _BattleState extends ConsumerState<_Battle>
         Row(
           children: [
             button(BattleAction.attack, '공격'),
-            button(
-              BattleAction.heavy,
-              e.heavyCooldown > 0 ? '강공격 (${e.heavyCooldown}턴)' : '강공격',
-            ),
+            button(BattleAction.skill, '기술'),
           ],
         ),
         Row(
@@ -706,16 +746,61 @@ class _BattleState extends ConsumerState<_Battle>
     );
   }
 
+  /// Lists the learned skills; picking a ready one asks its question.
+  Future<void> _pickSkill() async {
+    final skill = await showModalBottomSheet<Skill>(
+      context: context,
+      backgroundColor: pixelPanel,
+      shape: const RoundedRectangleBorder(),
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: Text('기술', style: TextStyle(color: pixelGold)),
+            ),
+            for (final s in _setup.skills)
+              ListTile(
+                enabled: _engine.canUseSkill(s),
+                title: Text(
+                  _engine.cooldownOf(s) > 0
+                      ? '${s.name} (${_engine.cooldownOf(s)}턴)'
+                      : s.name,
+                ),
+                subtitle: Text(
+                  s.summary,
+                  style: const TextStyle(color: pixelDim),
+                ),
+                onTap: () => Navigator.of(context).pop(s),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (skill == null || !mounted) return;
+    setState(() {
+      _asking = BattleAction.skill;
+      _askingSkill = skill;
+    });
+  }
+
   Widget _quiz() {
     final action = _asking!;
+    final skill = _askingSkill;
     return QuizPanel(
       key: ValueKey(_engine.turn),
-      heavy: action == BattleAction.heavy,
+      difficulties: skill?.difficulties ?? const {1, 2},
+      label: skill?.name ?? '공격',
       used: _engine.asked,
       onAnswered: (result, picked) {
         if (!result.correct) _picked[result.qid] = picked;
-        setState(() => _asking = null);
-        _play(_ctrl.act(action, quiz: result));
+        setState(() {
+          _asking = null;
+          _askingSkill = null;
+        });
+        _play(_ctrl.act(action, quiz: result, skill: skill));
       },
     );
   }
@@ -741,7 +826,8 @@ class _BattleState extends ConsumerState<_Battle>
               Text('정답 ${r.correct} / ${r.asked} · EXP +${r.exp}'),
               if (r.leveledUp)
                 Text(
-                  '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}',
+                  '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}'
+                  '${r.skillPoints > 0 ? ' · 기술 포인트 +${r.skillPoints}' : ''}',
                   style: const TextStyle(color: pixelGold),
                 ),
               for (final (i, label) in statLabels.indexed)
@@ -770,9 +856,24 @@ class _BattleState extends ConsumerState<_Battle>
             ],
             if (_reward?.leveledUp ?? false) ...[
               const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () => context.pushReplacement('/character/stats'),
-                child: const Text('스탯 분배하기'),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          context.pushReplacement('/character/stats'),
+                      child: const Text('스탯 분배하기'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          context.pushReplacement('/character/skills'),
+                      child: const Text('기술 배우기'),
+                    ),
+                  ),
+                ],
               ),
             ],
             const SizedBox(height: 8),

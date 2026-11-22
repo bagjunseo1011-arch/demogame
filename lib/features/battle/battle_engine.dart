@@ -3,10 +3,11 @@ import 'dart:math';
 import '../../core/game_rules.dart';
 import '../../core/quiz_result.dart';
 import '../growth/growth.dart';
+import 'skills.dart';
 
 enum BattlePhase { ready, playerTurn, enemyTurn, win, lose }
 
-enum BattleAction { attack, heavy, guard, potion }
+enum BattleAction { attack, skill, guard, potion }
 
 class Combatant {
   const Combatant({
@@ -27,27 +28,53 @@ sealed class BattleEvent {
 class HitEvent extends BattleEvent {
   const HitEvent({
     required this.byHero,
-    required this.heavy,
     required this.damage,
     required this.hpAfter,
     required this.guarded,
+    this.heavy = false,
+    this.skill,
   });
-  final bool byHero, heavy, guarded;
+  final bool byHero, guarded;
+
+  /// The monster's heavy blow; heroes have skills instead.
+  final bool heavy;
+
+  /// The hero's skill, null for a plain attack.
+  final Skill? skill;
   final int damage, hpAfter;
 }
 
 class DodgeEvent extends BattleEvent {
-  const DodgeEvent({required this.byHero, required this.heavy});
+  const DodgeEvent({required this.byHero, this.heavy = false, this.skill});
 
   /// Whether the hero was the attacker, so the monster is the one who dodged.
   final bool byHero;
   final bool heavy;
+  final Skill? skill;
 }
 
-/// A wrong answer: the hero's attack does nothing.
+/// A wrong answer: the hero's attack or skill does nothing.
 class MissEvent extends BattleEvent {
-  const MissEvent({required this.heavy});
-  final bool heavy;
+  const MissEvent({this.skill});
+  final Skill? skill;
+}
+
+/// A skill's guard or bleed took hold.
+class BuffEvent extends BattleEvent {
+  const BuffEvent({required this.skill});
+  final Skill skill;
+}
+
+/// A skill healed the hero.
+class HealEvent extends BattleEvent {
+  const HealEvent({required this.healed, required this.hpAfter});
+  final int healed, hpAfter;
+}
+
+/// The monster bled at the start of its turn.
+class BleedEvent extends BattleEvent {
+  const BleedEvent({required this.damage, required this.hpAfter});
+  final int damage, hpAfter;
 }
 
 class GuardEvent extends BattleEvent {
@@ -82,6 +109,7 @@ class BattleEngine {
     required this.enemy,
     required this.enemyHeavyEvery,
     required this.random,
+    this.skills = const [],
   }) : heroHp = hero.maxHp,
        enemyHp = enemy.maxHp;
 
@@ -91,14 +119,15 @@ class BattleEngine {
   final int enemyHeavyEvery;
   final Random random;
 
+  /// The skills the hero has learned.
+  final List<Skill> skills;
+
   BattlePhase phase = BattlePhase.ready;
   int heroHp, enemyHp;
 
   /// Player actions taken so far.
   int turn = 0;
 
-  /// Turns until the heavy attack can be used again.
-  int heavyCooldown = 0;
   int potions = GameRules.potionsPerBattle;
 
   /// Every quiz answered so far, in order.
@@ -107,13 +136,24 @@ class BattleEngine {
   /// Question ids already asked, so none comes twice in one battle.
   Set<String> get asked => {for (final a in answers) a.quiz.qid};
 
+  final _cooldowns = <String, int>{};
   int _enemyTurns = 0;
   bool _guarding = false;
+  int _guardTurns = 0;
+  double _guardFactor = 1;
+  int _bleedTurns = 0;
+  int _bleedDamage = 0;
 
   bool get over => phase == BattlePhase.win || phase == BattlePhase.lose;
 
+  /// Player turns until [skill] can be used again.
+  int cooldownOf(Skill skill) => _cooldowns[skill.id] ?? 0;
+
+  bool canUseSkill(Skill skill) =>
+      skills.any((s) => s.id == skill.id) && cooldownOf(skill) == 0;
+
   bool canUse(BattleAction action) => switch (action) {
-    BattleAction.heavy => heavyCooldown == 0,
+    BattleAction.skill => skills.any(canUseSkill),
     BattleAction.potion => potions > 0 && heroHp < hero.maxHp,
     _ => true,
   };
@@ -128,26 +168,32 @@ class BattleEngine {
     return _enemyTurn();
   }
 
-  /// Attacks need the [quiz] answered for them; a wrong one does no damage.
-  List<BattleEvent> act(BattleAction action, {QuizResult? quiz}) {
-    if (phase != BattlePhase.playerTurn || !canUse(action)) {
+  /// Attacks and skills need the [quiz] answered for them; a wrong one does
+  /// nothing. A skill also needs which [skill].
+  List<BattleEvent> act(BattleAction action, {QuizResult? quiz, Skill? skill}) {
+    final asksQuiz =
+        action == BattleAction.attack || action == BattleAction.skill;
+    if (asksQuiz && quiz == null) throw ArgumentError.notNull('quiz');
+    if (action == BattleAction.skill && skill == null) {
+      throw ArgumentError.notNull('skill');
+    }
+    final usable = action == BattleAction.skill
+        ? canUseSkill(skill!)
+        : canUse(action);
+    if (phase != BattlePhase.playerTurn || !usable) {
       throw StateError('$action is not available in $phase');
     }
-    final attacking =
-        action == BattleAction.attack || action == BattleAction.heavy;
-    if (attacking && quiz == null) {
-      throw ArgumentError.notNull('quiz');
-    }
     turn++;
-    if (action != BattleAction.heavy && heavyCooldown > 0) heavyCooldown--;
-    if (attacking) {
-      answers.add((quiz: quiz!, heavy: action == BattleAction.heavy));
+    for (final id in _cooldowns.keys.toList()) {
+      if (_cooldowns[id]! > 0) _cooldowns[id] = _cooldowns[id]! - 1;
     }
+    final used = action == BattleAction.skill ? skill : null;
+    if (used != null) _cooldowns[used.id] = used.cooldown;
+    if (asksQuiz) answers.add((quiz: quiz!, skillId: used?.id));
+
     final events = switch (action) {
-      BattleAction.attack => [
-        _heroAttack(heavy: false, correct: quiz!.correct),
-      ],
-      BattleAction.heavy => [_heroAttack(heavy: true, correct: quiz!.correct)],
+      BattleAction.attack ||
+      BattleAction.skill => _heroAttack(used, correct: quiz!.correct),
       BattleAction.guard => [_guard()],
       BattleAction.potion => [_potion()],
     };
@@ -158,26 +204,51 @@ class BattleEngine {
     return [...events, ..._enemyTurn()];
   }
 
-  BattleEvent _heroAttack({required bool heavy, required bool correct}) {
-    if (heavy) heavyCooldown = GameRules.heavyCooldown;
-    if (!correct) return MissEvent(heavy: heavy);
+  List<BattleEvent> _heroAttack(Skill? skill, {required bool correct}) {
+    if (!correct) return [MissEvent(skill: skill)];
+    final events = <BattleEvent>[];
+    var landed = false;
     if (random.nextDouble() < dodgeChance(enemy.spd, hero.spd)) {
-      return DodgeEvent(byHero: true, heavy: heavy);
+      events.add(DodgeEvent(byHero: true, skill: skill));
+    } else {
+      final damage = rollDamage(hero.atk, enemy.def, skill?.power ?? 1, random);
+      enemyHp = max(0, enemyHp - damage);
+      landed = true;
+      events.add(
+        HitEvent(
+          byHero: true,
+          skill: skill,
+          damage: damage,
+          hpAfter: enemyHp,
+          guarded: false,
+        ),
+      );
     }
-    final damage = rollDamage(
-      hero.atk,
-      enemy.def,
-      heavy ? GameRules.heavyMultiplier : 1,
-      random,
-    );
-    enemyHp = max(0, enemyHp - damage);
-    return HitEvent(
-      byHero: true,
-      heavy: heavy,
-      damage: damage,
-      hpAfter: enemyHp,
-      guarded: false,
-    );
+    if (skill == null || enemyHp == 0) return events;
+    switch (skill.effect) {
+      case SkillEffect.none:
+        break;
+      case SkillEffect.guard:
+        _guardTurns = skill.turns;
+        _guardFactor = skill.amount;
+        events.add(BuffEvent(skill: skill));
+      case SkillEffect.bleed when landed:
+        _bleedTurns = skill.turns;
+        _bleedDamage = max(1, (hero.atk * skill.amount).round());
+        events.add(BuffEvent(skill: skill));
+      case SkillEffect.bleed:
+        break;
+      case SkillEffect.heal:
+        final healed = min(
+          (hero.maxHp * skill.amount).round(),
+          hero.maxHp - heroHp,
+        );
+        if (healed > 0) {
+          heroHp += healed;
+          events.add(HealEvent(healed: healed, hpAfter: heroHp));
+        }
+    }
+    return events;
   }
 
   BattleEvent _guard() {
@@ -197,13 +268,27 @@ class BattleEngine {
 
   List<BattleEvent> _enemyTurn() {
     phase = BattlePhase.enemyTurn;
+    final events = <BattleEvent>[];
+    if (_bleedTurns > 0) {
+      _bleedTurns--;
+      enemyHp = max(0, enemyHp - _bleedDamage);
+      events.add(BleedEvent(damage: _bleedDamage, hpAfter: enemyHp));
+      if (enemyHp == 0) {
+        phase = BattlePhase.win;
+        return events;
+      }
+    }
     _enemyTurns++;
     final heavy = _enemyTurns % enemyHeavyEvery == 0;
-    final guarded = _guarding;
+    // The guard action lasts this turn; a guard skill lasts its turns.
+    final factor = min(
+      _guarding ? GameRules.guardFactor : 1.0,
+      _guardTurns > 0 ? _guardFactor : 1.0,
+    );
     _guarding = false;
-    final BattleEvent event;
+    if (_guardTurns > 0) _guardTurns--;
     if (random.nextDouble() < dodgeChance(hero.spd, enemy.spd)) {
-      event = DodgeEvent(byHero: false, heavy: heavy);
+      events.add(DodgeEvent(byHero: false, heavy: heavy));
     } else {
       final rolled = rollDamage(
         enemy.atk,
@@ -211,19 +296,19 @@ class BattleEngine {
         heavy ? GameRules.enemyHeavyMultiplier : 1,
         random,
       );
-      final damage = guarded
-          ? max(1, (rolled * GameRules.guardFactor).round())
-          : rolled;
+      final damage = factor < 1 ? max(1, (rolled * factor).round()) : rolled;
       heroHp = max(0, heroHp - damage);
-      event = HitEvent(
-        byHero: false,
-        heavy: heavy,
-        damage: damage,
-        hpAfter: heroHp,
-        guarded: guarded,
+      events.add(
+        HitEvent(
+          byHero: false,
+          heavy: heavy,
+          damage: damage,
+          hpAfter: heroHp,
+          guarded: factor < 1,
+        ),
       );
     }
     phase = heroHp == 0 ? BattlePhase.lose : BattlePhase.playerTurn;
-    return [event];
+    return events;
   }
 }

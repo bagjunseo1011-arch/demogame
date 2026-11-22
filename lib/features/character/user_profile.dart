@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
 
@@ -8,12 +10,11 @@ class HeroJob {
     required this.label,
     required this.stats,
     required this.attackSheet,
-    required this.heavySheet,
     required this.attackSound,
     required this.melee,
   });
 
-  final String id, label, attackSheet, heavySheet, attackSound;
+  final String id, label, attackSheet, attackSound;
   final Stats stats;
 
   /// Melee heroes step into the blow; the others stand and shoot.
@@ -31,7 +32,6 @@ const heroJobs = [
       spd: GameRules.startSpd,
     ),
     attackSheet: 'sword-slash',
-    heavySheet: 'heavy-cleave',
     attackSound: 'slash',
     melee: true,
   ),
@@ -40,7 +40,6 @@ const heroJobs = [
     label: '마법사',
     stats: Stats(hp: 98, atk: 12, def: 4, spd: 5),
     attackSheet: 'fire-bolt',
-    heavySheet: 'thunder-bolt',
     attackSound: 'magic',
     melee: false,
   ),
@@ -49,7 +48,6 @@ const heroJobs = [
     label: '궁수',
     stats: Stats(hp: 95, atk: 10, def: 4, spd: 6),
     attackSheet: 'bow-shot',
-    heavySheet: 'bow-power',
     attackSound: 'arrow',
     melee: false,
   ),
@@ -73,6 +71,9 @@ String spriteOf(String look) => switch (look) {
   'archer' => 'archer_m',
   _ => look,
 };
+
+/// The skill every hero of a look's class starts with.
+String firstSkillOf(String look) => '${jobOf(look).id}-1';
 
 /// The class for a stored look.
 HeroJob jobOf(String look) {
@@ -153,7 +154,8 @@ class UserProfile {
     required this.stats,
     required this.statPoints,
     required this.equipment,
-    this.subjectCorrect = const {},
+    required this.skills,
+    this.skillPoints = 0,
     this.streak = 0,
     this.lastClearDate,
     this.titles = const [],
@@ -173,6 +175,7 @@ class UserProfile {
     stats: jobOf(look).stats,
     statPoints: GameRules.startStatPoints,
     equipment: const {},
+    skills: [firstSkillOf(look)],
   );
 
   factory UserProfile.fromMap(Map<String, dynamic> m) => UserProfile(
@@ -183,10 +186,20 @@ class UserProfile {
     stats: Stats.fromMap(Map<String, dynamic>.from(m['stats'] as Map)),
     statPoints: m['statPoints'] as int,
     equipment: Map<String, dynamic>.from(m['equipment'] as Map),
-    // Heroes made before Phase 4 lack these, and before Phase 6 the titles.
-    subjectCorrect: Map<String, int>.from(
-      m['subjectCorrect'] as Map? ?? const {},
+    // Heroes from before v4 know the first skill and get a point for every
+    // level they gained.
+    skills: List<String>.from(
+      m['skills'] as List? ?? [firstSkillOf(m['look'] as String)],
     ),
+    skillPoints:
+        m['skillPoints'] as int? ??
+        min(
+          ((m['level'] as int) - GameRules.startLevel) *
+              GameRules.skillPointsPerLevel,
+          GameRules.skillsPerJob - 1,
+        ),
+    // Heroes made before Phase 4 lack these, and before Phase 6 the titles.
+    // A v2 subjectCorrect map is left in the document and never read.
     streak: m['streak'] as int? ?? 0,
     lastClearDate: m['lastClearDate'] as String?,
     titles: List<String>.from(m['titles'] as List? ?? const []),
@@ -201,8 +214,10 @@ class UserProfile {
   final Stats stats;
   final Map<String, dynamic> equipment;
 
-  /// Correct answers so far, by `QuizCategory.name`.
-  final Map<String, int> subjectCorrect;
+  /// Learned skill ids, `{job}-{n}`. See lib/features/battle/skills.dart.
+  final List<String> skills;
+  final int skillPoints;
+
   final int streak;
   final String? lastClearDate;
   final List<String> titles;
@@ -249,7 +264,8 @@ class UserProfile {
     bool? onboarded,
     int? statPoints,
     Stats? stats,
-    Map<String, int>? subjectCorrect,
+    List<String>? skills,
+    int? skillPoints,
     int? streak,
     String? lastClearDate,
   }) => UserProfile(
@@ -260,7 +276,8 @@ class UserProfile {
     stats: stats ?? this.stats,
     statPoints: statPoints ?? this.statPoints,
     equipment: equipment,
-    subjectCorrect: subjectCorrect ?? this.subjectCorrect,
+    skills: skills ?? this.skills,
+    skillPoints: skillPoints ?? this.skillPoints,
     streak: streak ?? this.streak,
     lastClearDate: lastClearDate ?? this.lastClearDate,
     titles: titles,
@@ -277,7 +294,8 @@ class UserProfile {
     'stats': stats.toMap(),
     'statPoints': statPoints,
     'equipment': equipment,
-    'subjectCorrect': subjectCorrect,
+    'skills': skills,
+    'skillPoints': skillPoints,
     'streak': streak,
     'lastClearDate': lastClearDate,
     'titles': titles,

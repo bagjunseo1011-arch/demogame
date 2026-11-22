@@ -20,14 +20,14 @@ final stage = Stage.fromMap('w1-3', {
   },
 });
 
-BattleAnswer answer(String qid, {bool correct = true, bool heavy = false}) => (
+BattleAnswer answer(String qid, {bool correct = true, String? skill}) => (
   quiz: QuizResult(
     qid: qid,
     correct: correct,
     category: QuizCategory.grammar,
-    difficulty: heavy ? 3 : 1,
+    difficulty: skill == null ? 1 : 3,
   ),
-  heavy: heavy,
+  skillId: skill,
 );
 
 SettlePlan plan({
@@ -43,7 +43,7 @@ SettlePlan plan({
   stage: stage,
   won: won,
   turns: turns,
-  answers: answers ?? [answer('a'), answer('b', heavy: true)],
+  answers: answers ?? [answer('a'), answer('b', skill: 'knight-1')],
   date: '2026-11-11',
   bestTurns: bestTurns,
   wrongDocs: wrongDocs,
@@ -65,6 +65,15 @@ void main() {
       expect(p.user['exp'], 60);
       expect(p.user['lastClearDate'], '2026-11-11');
       expect(p.progress, {'cleared': true, 'bestTurns': 5});
+    });
+
+    test('레벨업하면 기술 포인트를 저장하고 배운 기술도 함께 쓴다', () {
+      final p = plan(
+        profile: UserProfile.newHero('knight_m').copyWith(exp: 90),
+      );
+      expect(p.reward.leveledUp, isTrue);
+      expect(p.user['skillPoints'], 1);
+      expect(p.user['skills'], ['knight-1']);
     });
 
     test('최소 턴은 더 적을 때만 바뀐다', () {
@@ -107,7 +116,7 @@ void main() {
           answer('old'),
           answer('new'),
           answer('miss', correct: false),
-          answer('miss2', correct: false, heavy: true),
+          answer('miss2', correct: false, skill: 'knight-1'),
         ],
         wrongDocs: {'old', 'miss'},
       );
@@ -117,7 +126,12 @@ void main() {
   });
 
   test('전투 기록에 스테이지, 결과, 턴, 답안, 보상을 남긴다', () {
-    final p = plan(answers: [answer('a', heavy: true, correct: false)]);
+    final p = plan(
+      answers: [
+        answer('a', skill: 'knight-1', correct: false),
+        answer('b'),
+      ],
+    );
     expect(p.battle['stageId'], 'w1-3');
     expect(p.battle['result'], 'win');
     expect(p.battle['turns'], 5);
@@ -127,12 +141,13 @@ void main() {
         'correct': false,
         'category': 'grammar',
         'difficulty': 3,
-        'heavy': true,
+        'skillId': 'knight-1',
       },
+      {'qid': 'b', 'correct': true, 'category': 'grammar', 'difficulty': 1},
     ]);
     expect(
       BattleReward.fromMap(p.battle['reward'] as Map<String, dynamic>).exp,
-      30,
+      10 + 30,
     );
     expect(plan(won: false).battle['result'], 'lose');
   });

@@ -11,6 +11,7 @@ import '../../core/theme.dart';
 import '../auth/auth_providers.dart';
 import '../exam/exam.dart';
 import '../../fx/pixel_fx.dart';
+import '../battle/skills.dart';
 import 'user_profile.dart';
 
 class CharacterScreen extends ConsumerWidget {
@@ -106,6 +107,21 @@ class CharacterScreen extends ConsumerWidget {
             child: Text('스탯 포인트 ${p.statPoints} 분배'),
           ),
         ],
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            title: const Text('기술'),
+            subtitle: Text(
+              learnedSkills(p).map((s) => s.name).join(', '),
+              style: const TextStyle(color: pixelDim),
+            ),
+            trailing: Text(
+              learnable(p).isNotEmpty ? '배우기 ${p.skillPoints}' : '보기',
+              style: const TextStyle(color: pixelGold),
+            ),
+            onTap: () => context.push('/character/skills'),
+          ),
+        ),
         const SizedBox(height: 12),
         for (final slot in equipmentSlots.keys) _SlotTile(p, slot),
         const SizedBox(height: 12),
