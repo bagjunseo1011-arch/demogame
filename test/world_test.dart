@@ -1,10 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_quest/core/game_rules.dart';
 import 'package:study_quest/features/battle/skills.dart';
-import 'package:study_quest/features/stage/world.dart';
 import 'package:study_quest/features/character/user_profile.dart';
+import 'package:study_quest/features/stage/world.dart';
+import 'package:study_quest/fx/pixel_sheet.dart';
 
 import 'balance.dart';
 
@@ -150,23 +152,45 @@ void main() {
       final sheets = [job.attackSheet, for (final s in skillsOf(job.id)) s.fx];
       for (final sheet in sheets) {
         expect(File('assets/fx/fx_$sheet.png').existsSync(), isTrue);
+        // the battle lines this hit up with the hero's, and deals damage on it
+        final info = SheetInfo.fromJson(
+          jsonDecode(File('assets/fx/fx_$sheet.json').readAsStringSync())
+              as Map<String, dynamic>,
+        );
+        expect(info.hits, hasLength(1), reason: sheet);
       }
       expect(File('assets/sfx/${job.attackSound}.wav').existsSync(), isTrue);
     }
     for (final look in heroLooks) {
       expect(File('assets/heroes/${look.id}.png').existsSync(), isTrue);
+      final skills = skillsOf(jobOf(look.id).id).map((s) => s.id);
       for (final anim in [
         'idle',
         'attack',
-        'heavy',
         'guard',
         'hurt',
         'heal',
         'death',
+        ...skills,
       ]) {
         expect(
           File('assets/fx/hero_${look.id}_$anim.json').existsSync(),
           isTrue,
+          reason: '${look.id} $anim',
+        );
+      }
+      // the attack and every skill say when their blow lands, inside the sheet
+      for (final anim in ['attack', ...skills]) {
+        final info = SheetInfo.fromJson(
+          jsonDecode(
+                File('assets/fx/hero_${look.id}_$anim.json').readAsStringSync(),
+              )
+              as Map<String, dynamic>,
+        );
+        expect(info.hits, hasLength(1), reason: '${look.id} $anim');
+        expect(
+          info.hits.single.seconds,
+          inExclusiveRange(0, info.seconds),
           reason: '${look.id} $anim',
         );
       }

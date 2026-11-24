@@ -34,3 +34,32 @@ for id in meadow cave ruins; do fx scenes/$id; done
 fx impacts/hit-spark
 fx impacts/crit-hit
 fx spawn/poof
+
+# id name [opts-json] [fps] [shift] [hit]: a skill effect without a body, as assets/fx/fx_<name>.
+# shift moves it that many px right (onto the monster, 62 px off); hit sets when it lands, for effects
+# without their own timing or whose first hit is not the one that reaches the monster.
+skill() {
+  local id=$1 name=$2 opts=${3:-} fps=${4:-30} shift=${5:-0} hit=${6:-} src=${1#*/}
+  node tools/render.mjs "$id" --sheet --no-actor --fps "$fps" ${opts:+--opts "$opts"}
+  cp "records/$id/$src.png" "$ROOT/assets/fx/fx_$name.png"
+  node -e '
+    const fs = require("fs"), [from, to, shift, hit] = process.argv.slice(1), j = JSON.parse(fs.readFileSync(from, "utf8")), p = j.meta.pixelfx;
+    p.pivot[0] -= +shift;
+    if (hit) p.act = { ...p.act, hits: [{ t: +hit, freeze: 0.12, shake: 0.22, amp: 2, push: 2.4 }] };
+    fs.writeFileSync(to, JSON.stringify(j, null, 1));
+  ' "records/$id/$src.json" "$ROOT/assets/fx/fx_$name.json" "$shift" "$hit"
+}
+skill melee/spin-slash spin-slash '' 20
+skill melee/sword-slash blood-slash '{"palette":["#14040a","#3a0a14","#6a101c","#a01824","#d42a30","#ff5a50","#ff9a8a"]}'
+skill hero/quake-short quake '' 12 31 0.45
+skill melee/thrust thrust
+skill hero/fire-blast fire-blast '' 20
+skill impacts/shield-block mana-shield '{"palette":["#140a26","#2b1252","#481c88","#6b2cc0","#9a48ec","#c684ff","#ecc8ff","#ffffff"]}' 20
+skill hero/fire-ring-short fire-ring '' 12 0 0.6
+skill hero/smite-short smite '' 12 62 0.7
+skill hero/meteor-short meteor '' 12 62 0.8
+skill hero/aimed-shot aimed-shot '' 20
+skill impacts/heavy-landing heavy-landing '' 20
+skill hero/poison-arrow poison-arrow
+skill hero/arrow-volley arrow-volley
+skill hero/wind-arrow wind-arrow '' 20

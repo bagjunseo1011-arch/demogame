@@ -25,7 +25,6 @@ import '../stage/world.dart';
 const _heroAnims = [
   'idle',
   'attack',
-  'heavy',
   'guard',
   'hurt',
   'heal',
@@ -248,7 +247,7 @@ class _BattleState extends ConsumerState<_Battle>
     final names = {
       'back': _backdrops[_setup.stage.world]!,
       'monster': _monster.image,
-      for (final anim in _heroAnims)
+      for (final anim in [..._heroAnims, for (final s in _setup.skills) s.id])
         'body_$anim': 'hero_${widget.sprite}_$anim',
       for (final fx in effects) fx: fx,
       'spark': 'hit-spark',
@@ -388,25 +387,34 @@ class _BattleState extends ConsumerState<_Battle>
     _bodyT = 0;
   }
 
-  /// Starts the hero's attack. Melee effects wait for the swing; the ranged
-  /// sheets are timed to their effects, which start with them.
+  /// Starts the hero's attack: the attack or skill's own sheet, with its
+  /// effect started so that both sheets' hits fall together. Melee heroes
+  /// step in just before the blow (not for a guard skill).
   Future<void> _attack({
     required Skill? skill,
     required VoidCallback onHit,
   }) async {
     final job = widget.job;
-    final strong = skill != null;
-    _pose(strong ? 'heavy' : 'attack');
-    if (job.melee) {
+    final anim = skill?.id ?? 'attack';
+    final fx = 'fx_${skill?.fx ?? job.attackSheet}';
+    _pose(anim);
+    double hitOf(String sheet) =>
+        _sheets![sheet]!.info.hits.firstOrNull?.seconds ?? 0;
+    final lead = max(0.0, hitOf('body_$anim') - hitOf(fx));
+    if (job.melee && skill?.effect != SkillEffect.guard) {
       _bodyTarget = -4;
-      await _wait(strong ? 0.5 : 0.36);
+      await _wait(max(0, lead - 0.12));
       if (!mounted) return;
       _bodyTarget = 13;
+      await _wait(min(lead, 0.12));
+    } else {
+      await _wait(lead);
     }
+    if (!mounted) return;
     final soundAtHit = job.attackSound == 'arrow';
     if (!soundAtHit) Sound.play(job.attackSound);
     await _heroAct(
-      'fx_${skill?.fx ?? job.attackSheet}',
+      fx,
       onHit: () {
         if (soundAtHit) Sound.play(job.attackSound);
         onHit();
@@ -440,8 +448,8 @@ class _BattleState extends ConsumerState<_Battle>
     final guard = e.skill.effect == SkillEffect.guard;
     Sound.play(guard ? 'guard' : 'hit');
     _ctrl.show(e);
+    // the skill's own sheet has already shown the stance
     if (guard) {
-      _pose('guard');
       _number('방어↑', GameRules.heroX.toDouble(), pixelGreen);
     } else {
       _number('출혈', _monsterHome, pixelRed);

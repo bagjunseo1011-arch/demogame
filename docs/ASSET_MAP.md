@@ -32,11 +32,42 @@
 |---|---|---|---|---|---|
 | 대기 | **신규** `hero/idle` | 루프 | 미정 | 검을 든 호흡 루프. 공격 첫 포즈와 맞춤 | - |
 | 공격 | `melee/sword-slash` | 49 | 150x116 | 약 1.6초 | ✅ |
-| 강공격 | `melee/heavy-cleave` | 78 | 220x128 | 약 2.6초. 대검으로 바뀌는 점은 감수 | ✅ |
+| 강타 (v4 전 강공격) | `melee/heavy-cleave` | 78 | 220x128 | 약 2.6초. 대검으로 바뀌는 점은 감수 | ✅ |
 | 방어 | `impacts/shield-block` | 34 | 148x104 | 몬스터 타격 시 재생 | ✅ |
 | 포션 | `holy/heal` | 58 | 80x104 | | ✅ |
 | 레벨업 | `ui/level-up` | 109 | 188x150 | 결과 화면에서 재생. 외형별 act 시트 | ✅ |
 | 패배 | `spawn/shatter-death` | 100 | 172x96 | 얼음 연출 | ✅ |
+
+### v4 기술과 영웅 동작 (2026-11-24)
+
+영웅 동작은 `scripts/animate_heroes.cjs`가 스프라이트를 망토·두 다리·몸·무기 팔·무기로 잘라 그린다. 몸은 엉덩이, 팔은 어깨, 무기는 손을 축으로 돌고, 돌린 부위는 8배 Scale2x 사본에서 읽는다(RotSprite). 시트는 `hero_<외형>_<동작>`이고 동작은 `idle attack guard hurt heal death`와 기술 id 6개다. 공격·기술 시트의 JSON `act.hits[0].t`가 타격(원거리는 발사) 시각이고, 전투는 효과의 타격이 이 시각에 오도록 효과를 늦게 시작한다. 효과는 `scripts/export_fx.sh`의 `skill` 줄로 몸 없이 내보낸다.
+
+| 기술 | 효과 시트 | 소스 | 비고 |
+|---|---|---|---|
+| 기사 기본 공격 | `fx_sword-slash` | `melee/sword-slash` | 기존 |
+| 강타 | `fx_heavy-cleave` | `melee/heavy-cleave` | 기존 |
+| 방패 올리기 | `fx_shield-block` | `impacts/shield-block` | 기존 |
+| 회전 베기 | `fx_spin-slash` | `melee/spin-slash` | 20fps |
+| 출혈 베기 | `fx_blood-slash` | `melee/sword-slash` | `PAL.blood` |
+| 대지 가르기 | `fx_quake` | `hero/quake-short` → `nature/quake` | 1초에서 사라짐, 12fps, 몬스터 쪽으로 31px, 타격 0.45초 |
+| 수호의 일격 | `fx_thrust` | `melee/thrust` | |
+| 마법사 기본 공격 | `fx_fire-bolt` | `hero/fire-bolt` | 기존 |
+| 화염구 | `fx_fire-blast` | `hero/fire-blast` | 신규. 충전이 길고 불덩이 2배, 20fps |
+| 마나 방벽 | `fx_mana-shield` | `impacts/shield-block` | `PAL.arcane`, 20fps |
+| 번개 | `fx_thunder-bolt` | `hero/thunder-bolt` | 기존 |
+| 화상 | `fx_fire-ring` | `hero/fire-ring-short` → `fire/fire-ring` | 1초에서 사라짐, 12fps, 타격 0.6초 |
+| 치유의 빛 | `fx_smite` | `hero/smite-short` → `holy/smite` | 1초에서 사라짐, 12fps, 몬스터 위(62px), 타격 0.7초 |
+| 유성 | `fx_meteor` | `hero/meteor-short` → `fire/meteor` | 1.15초에서 사라짐, 12fps, 몬스터 위(62px), 타격 0.8초 |
+| 궁수 기본 공격 | `fx_bow-shot` | `hero/bow-shot` | 기존 |
+| 조준 사격 | `fx_aimed-shot` | `hero/aimed-shot` | 신규. 화살 끝 냉광, 흰 궤적, 20fps |
+| 회피 자세 | `fx_heavy-landing` | `impacts/heavy-landing` | 착지 먼지, 20fps |
+| 관통 화살 | `fx_bow-power` | `hero/bow-power` | 기존 |
+| 독화살 | `fx_poison-arrow` | `hero/poison-arrow` | 신규. 초록 화살 |
+| 연사 | `fx_arrow-volley` | `hero/arrow-volley` | 신규. 화살 3발, 마지막이 타격 |
+| 바람의 화살 | `fx_wind-arrow` | `hero/wind-arrow` | 신규. 초록빛 충전과 궤적, 20fps |
+
+- 새 효과 시트 14개는 합쳐 1.43MB다. 연기 꼬리가 긴 효과 4개는 `fx_src/hero/_trim.js`로 앞부분만 쓰고 0.3초 동안 사라지게 했다.
+- `-short` 효과와 신규 효과는 `node tools/check.mjs` 통과. 남은 경고는 `wind-arrow`의 "손이 4px 모자람"(기존 `bow-power`와 같은 기본 캐릭터 자세, 게임에서는 그리지 않음)과 `smite-short`의 빛 번짐이다.
 
 ### 주인공 외형
 

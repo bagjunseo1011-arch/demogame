@@ -1,0 +1,446 @@
+{
+ "frames": [
+  {
+   "filename": "fire-ring-short 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 1",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 2",
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 3",
+   "frame": {
+    "x": 672,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 4",
+   "frame": {
+    "x": 0,
+    "y": 128,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 5",
+   "frame": {
+    "x": 224,
+    "y": 128,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 6",
+   "frame": {
+    "x": 448,
+    "y": 128,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 7",
+   "frame": {
+    "x": 672,
+    "y": 128,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 8",
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 9",
+   "frame": {
+    "x": 224,
+    "y": 256,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 10",
+   "frame": {
+    "x": 448,
+    "y": 256,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 11",
+   "frame": {
+    "x": 672,
+    "y": 256,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 12",
+   "frame": {
+    "x": 0,
+    "y": 384,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 13",
+   "frame": {
+    "x": 224,
+    "y": 384,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 14",
+   "frame": {
+    "x": 448,
+    "y": 384,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 15",
+   "frame": {
+    "x": 672,
+    "y": 384,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 16",
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fire-ring-short 17",
+   "frame": {
+    "x": 224,
+    "y": 512,
+    "w": 224,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 128
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "fire-ring-short.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 896,
+   "h": 640
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "fire-ring-short",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "hero/fire-ring-short",
+   "name": "fire-ring-short",
+   "fps": 12,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    224,
+    128
+   ],
+   "pivot": [
+    112,
+    92
+   ],
+   "columns": 4,
+   "act": {
+    "hits": [
+     {
+      "t": 0.6,
+      "freeze": 0.12,
+      "shake": 0.22,
+      "amp": 2,
+      "push": 2.4
+     }
+    ]
+   }
+  }
+ }
+}

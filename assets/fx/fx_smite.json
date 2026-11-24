@@ -1,0 +1,446 @@
+{
+ "frames": [
+  {
+   "filename": "smite-short 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 1",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 2",
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 3",
+   "frame": {
+    "x": 672,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 4",
+   "frame": {
+    "x": 0,
+    "y": 176,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 5",
+   "frame": {
+    "x": 224,
+    "y": 176,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 6",
+   "frame": {
+    "x": 448,
+    "y": 176,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 7",
+   "frame": {
+    "x": 672,
+    "y": 176,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 8",
+   "frame": {
+    "x": 0,
+    "y": 352,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 9",
+   "frame": {
+    "x": 224,
+    "y": 352,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 10",
+   "frame": {
+    "x": 448,
+    "y": 352,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 11",
+   "frame": {
+    "x": 672,
+    "y": 352,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 12",
+   "frame": {
+    "x": 0,
+    "y": 528,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 13",
+   "frame": {
+    "x": 224,
+    "y": 528,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 14",
+   "frame": {
+    "x": 448,
+    "y": 528,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 15",
+   "frame": {
+    "x": 672,
+    "y": 528,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 16",
+   "frame": {
+    "x": 0,
+    "y": 704,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  },
+  {
+   "filename": "smite-short 17",
+   "frame": {
+    "x": 224,
+    "y": 704,
+    "w": 224,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 176
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "smite-short.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 896,
+   "h": 880
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "smite-short",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "hero/smite-short",
+   "name": "smite-short",
+   "fps": 12,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    224,
+    176
+   ],
+   "pivot": [
+    50,
+    148
+   ],
+   "columns": 4,
+   "act": {
+    "hits": [
+     {
+      "t": 0.7,
+      "freeze": 0.12,
+      "shake": 0.22,
+      "amp": 2,
+      "push": 2.4
+     }
+    ]
+   }
+  }
+ }
+}

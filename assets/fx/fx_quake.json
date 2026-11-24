@@ -1,0 +1,446 @@
+{
+ "frames": [
+  {
+   "filename": "quake-short 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 1",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 2",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 3",
+   "frame": {
+    "x": 0,
+    "y": 104,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 4",
+   "frame": {
+    "x": 288,
+    "y": 104,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 5",
+   "frame": {
+    "x": 576,
+    "y": 104,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 6",
+   "frame": {
+    "x": 0,
+    "y": 208,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 7",
+   "frame": {
+    "x": 288,
+    "y": 208,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 8",
+   "frame": {
+    "x": 576,
+    "y": 208,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 9",
+   "frame": {
+    "x": 0,
+    "y": 312,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 10",
+   "frame": {
+    "x": 288,
+    "y": 312,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 11",
+   "frame": {
+    "x": 576,
+    "y": 312,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 12",
+   "frame": {
+    "x": 0,
+    "y": 416,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 13",
+   "frame": {
+    "x": 288,
+    "y": 416,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 14",
+   "frame": {
+    "x": 576,
+    "y": 416,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 15",
+   "frame": {
+    "x": 0,
+    "y": 520,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 16",
+   "frame": {
+    "x": 288,
+    "y": 520,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  },
+  {
+   "filename": "quake-short 17",
+   "frame": {
+    "x": 576,
+    "y": 520,
+    "w": 288,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 104
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "quake-short.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 864,
+   "h": 624
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "quake-short",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "hero/quake-short",
+   "name": "quake-short",
+   "fps": 12,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    288,
+    104
+   ],
+   "pivot": [
+    113,
+    88
+   ],
+   "columns": 3,
+   "act": {
+    "hits": [
+     {
+      "t": 0.45,
+      "freeze": 0.12,
+      "shake": 0.22,
+      "amp": 2,
+      "push": 2.4
+     }
+    ]
+   }
+  }
+ }
+}
