@@ -19,19 +19,11 @@ import '../growth/growth.dart';
 import '../quiz/quiz_panel.dart';
 import 'battle_controller.dart';
 import 'battle_engine.dart';
+import 'skill_icon.dart';
 import 'skills.dart';
 import '../stage/world.dart';
 
-const _heroAnims = [
-  'idle',
-  'attack',
-  'guard',
-  'hurt',
-  'heal',
-  'death',
-];
-
-const _backdrops = {0: 'ruins', 1: 'meadow', 2: 'cave', 3: 'ruins'};
+const _heroAnims = ['idle', 'attack', 'guard', 'hurt', 'heal', 'death'];
 
 class BattleScreen extends ConsumerWidget {
   const BattleScreen({super.key, required this.stageId, this.examId});
@@ -245,7 +237,7 @@ class _BattleState extends ConsumerState<_Battle>
       'fx_heal',
     };
     final names = {
-      'back': _backdrops[_setup.stage.world]!,
+      'back': worldBackdrops[_setup.stage.world]!,
       'monster': _monster.image,
       for (final anim in [..._heroAnims, for (final s in _setup.skills) s.id])
         'body_$anim': 'hero_${widget.sprite}_$anim',
@@ -645,7 +637,28 @@ class _BattleState extends ConsumerState<_Battle>
         ),
         body: LayoutBuilder(
           builder: (context, box) {
-            final scale = artScale(context, box.maxWidth, GameRules.stageWidth);
+            // The stage gives way to the controls on short screens, and
+            // shrinks while a question is up so the question has the room.
+            final full = min(
+              artScale(context, box.maxWidth, GameRules.stageWidth),
+              artScale(
+                context,
+                max(0.0, box.maxHeight - 400) *
+                    GameRules.stageWidth /
+                    GameRules.stageHeight,
+                GameRules.stageWidth,
+              ),
+            );
+            final scale = _asking == null
+                ? full
+                : min(
+                    full,
+                    artScale(
+                      context,
+                      box.maxWidth * 0.55,
+                      GameRules.stageWidth,
+                    ),
+                  );
             final levelUp =
                 _banner != null &&
                 !_celebrated &&
@@ -654,6 +667,10 @@ class _BattleState extends ConsumerState<_Battle>
             final column = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: _HpBars(setup: _setup, state: state),
+                ),
                 Center(
                   child: SizedBox(
                     width: GameRules.stageWidth * scale,
@@ -661,7 +678,6 @@ class _BattleState extends ConsumerState<_Battle>
                     child: Stack(
                       children: [
                         Positioned.fill(child: _stage(scale)),
-                        _HpBars(setup: _setup, state: state),
                         for (final n in _numbers)
                           _FloatingNumber(
                             key: ValueKey(n.id),
@@ -673,22 +689,87 @@ class _BattleState extends ConsumerState<_Battle>
                     ),
                   ),
                 ),
-                Expanded(
-                  child: _asking == null
-                      ? _Log(state: state)
-                      : SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                          child: SafeArea(top: false, child: _quiz()),
-                        ),
-                ),
-                if (_asking == null)
+                if (_asking != null)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: SafeArea(top: false, child: _quiz()),
+                    ),
+                  )
+                else if (over) ...[
+                  // the rewards pop in once the level-up effect is over
+                  Expanded(
+                    child: levelUp
+                        ? const SizedBox.shrink()
+                        : SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                            child: _resultCard(),
+                          ),
+                  ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                    child: SafeArea(
-                      top: false,
-                      child: over ? _result() : _actions(),
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    child: SafeArea(top: false, child: _resultButtons()),
+                  ),
+                ] else ...[
+                  // the log takes what is left; a screen too short for even a
+                  // small log (landscape, large text) scrolls instead
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (_, rest) => SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: rest.maxHeight,
+                          ),
+                          child: IntrinsicHeight(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      16,
+                                      12,
+                                      16,
+                                      8,
+                                    ),
+                                    child: SizedBox(
+                                      height: 72,
+                                      child: PixelPanel(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 8,
+                                        ),
+                                        child: _Log(state: state),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: _skills(),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    4,
+                                    12,
+                                    12,
+                                  ),
+                                  child: SafeArea(
+                                    top: false,
+                                    child: _actions(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
+                ],
               ],
             );
             return Stack(
@@ -715,83 +796,103 @@ class _BattleState extends ConsumerState<_Battle>
           child: CustomPaint(painter: _StagePainter(this, scale)),
         );
 
+  bool get _live => !_playing && _sheets != null;
+
+  /// Attack, defend and potion; skills have their own tiles above.
   Widget _actions() {
     final e = _engine;
-    final live = !_playing && _sheets != null;
-    void act(BattleAction a) => switch (a) {
-      BattleAction.attack => setState(() {
-        _asking = a;
-        _askingSkill = null;
-      }),
-      BattleAction.skill => _pickSkill(),
-      _ => _play(_ctrl.act(a)),
-    };
-    Widget button(BattleAction a, String label) => Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: FilledButton(
-          onPressed: live && e.canUse(a) ? () => act(a) : null,
-          child: Text(label),
-        ),
-      ),
-    );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    void act(BattleAction a) => a == BattleAction.attack
+        ? setState(() {
+            _asking = a;
+            _askingSkill = null;
+          })
+        : _play(_ctrl.act(a));
+    Widget button(BattleAction a, String label, {bool main = false}) =>
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: main
+                ? FilledButton(
+                    onPressed: _live && e.canUse(a) ? () => act(a) : null,
+                    child: Text(label),
+                  )
+                : OutlinedButton(
+                    onPressed: _live && e.canUse(a) ? () => act(a) : null,
+                    child: Text(label),
+                  ),
+          ),
+        );
+    return Row(
       children: [
-        Row(
-          children: [
-            button(BattleAction.attack, '공격'),
-            button(BattleAction.skill, '기술'),
-          ],
-        ),
-        Row(
-          children: [
-            button(BattleAction.guard, '방어'),
-            button(BattleAction.potion, '포션 ${e.potions}'),
-          ],
-        ),
+        button(BattleAction.attack, '공격', main: true),
+        button(BattleAction.guard, '방어'),
+        button(BattleAction.potion, '포션 ${e.potions}'),
       ],
     );
   }
 
-  /// Lists the learned skills; picking a ready one asks its question.
-  Future<void> _pickSkill() async {
-    final skill = await showModalBottomSheet<Skill>(
-      context: context,
-      backgroundColor: pixelPanel,
-      shape: const RoundedRectangleBorder(),
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Text('기술', style: TextStyle(color: pixelGold)),
-            ),
-            for (final s in _setup.skills)
-              ListTile(
-                enabled: _engine.canUseSkill(s),
-                title: Text(
-                  _engine.cooldownOf(s) > 0
-                      ? '${s.name} (${_engine.cooldownOf(s)}턴)'
-                      : s.name,
-                ),
-                subtitle: Text(
-                  s.summary,
+  /// The job's six skills, two to a row: ready, resting, or not learned yet.
+  /// A ready one asks its question.
+  Widget _skills() {
+    final job = widget.job;
+    final level = _startedWith?.level ?? 1;
+    final all = skillsOf(job.id);
+    Widget tile(Skill s) {
+      final learned = _setup.skills.contains(s);
+      final rest = learned ? _engine.cooldownOf(s) : 0;
+      final ready = learned && _live && _engine.canUseSkill(s);
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: _SkillTile(
+            skill: s,
+            note: !learned
+                ? (level >= s.level ? '미습득' : 'Lv ${s.level} 해금')
+                : rest > 0
+                ? '$rest턴 후 사용'
+                : skillCost(s),
+            learned: learned,
+            onTap: ready
+                ? () => setState(() {
+                    _asking = BattleAction.skill;
+                    _askingSkill = s;
+                  })
+                : null,
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+          child: Row(
+            children: [
+              const Text('기술', style: TextStyle(color: pixelGold)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${job.label} Lv $level · ${_setup.skills.length}/${all.length} 습득',
+                  textAlign: TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: pixelDim),
                 ),
-                onTap: () => Navigator.of(context).pop(s),
               ),
-          ],
+            ],
+          ),
         ),
-      ),
+        for (var i = 0; i < all.length; i += 2)
+          Row(
+            children: [
+              tile(all[i]),
+              if (i + 1 < all.length) tile(all[i + 1]) else const Spacer(),
+            ],
+          ),
+      ],
     );
-    if (skill == null || !mounted) return;
-    setState(() {
-      _asking = BattleAction.skill;
-      _askingSkill = skill;
-    });
   }
 
   Widget _quiz() {
@@ -813,87 +914,256 @@ class _BattleState extends ConsumerState<_Battle>
     );
   }
 
-  Widget _result() {
+  /// What the battle earned. The lines pop in one after another and the
+  /// numbers count up from zero.
+  Widget _resultCard() {
     final won = _engine.phase == BattlePhase.win;
     final stage = _setup.stage;
     final item = stage.equipment;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              won ? '승리! ${_engine.turn}턴' : '패배',
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(color: won ? pixelGold : pixelRed),
+    final lines = <Widget>[
+      if (_reward case final r?) ...[
+        _CountUp(r.exp, (n) => '정답 ${r.correct} / ${r.asked} · EXP +$n'),
+        if (_engine.answers.where((a) => a.quiz.explained).length
+            case final read when read > 0)
+          Text(
+            '해설 확인 $read문제 · EXP +${read * GameRules.expPerExplanation} 포함',
+            style: const TextStyle(color: pixelGreen),
+          ),
+        if (r.leveledUp)
+          Text(
+            '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}'
+            '${r.skillPoints > 0 ? ' · 기술 포인트 +${r.skillPoints}' : ''}',
+            style: const TextStyle(color: pixelGold),
+          ),
+        for (final (i, label) in statLabels.indexed)
+          if (r.bonus.values[i] > 0) Text('$label +${r.bonus.values[i]}'),
+        if (r.gold > 0) _CountUp(r.gold, (n) => '골드 +$n', color: pixelGold),
+        if (won) Text('연속 출석 ${r.streak}일'),
+      ] else if (_settled == null)
+        const Text('결과를 저장하는 중...'),
+      if (won) ...[
+        if (item != null &&
+            !(_startedWith?.owned.containsKey(item.id) ?? false))
+          Text('장비 획득: ${item.name}'),
+        if (_title case final title?
+            when !(_startedWith?.titles.contains(title) ?? false))
+          Text('칭호 획득: $title'),
+      ] else
+        const Text('맞힌 문제의 EXP는 받았습니다. 다시 도전하세요.'),
+    ];
+    return PixelPanel(
+      // saved rewards replace the waiting line, so they pop in afresh
+      key: ValueKey(_reward != null),
+      border: won ? pixelGold : pixelRed,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            won ? '승리! ${_engine.turn}턴' : '패배',
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(color: won ? pixelGold : pixelRed),
+          ),
+          const SizedBox(height: 8),
+          for (final (i, line) in lines.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: _PopIn(index: i, child: line),
             ),
-            const SizedBox(height: 8),
-            if (_reward case final r?) ...[
-              Text('정답 ${r.correct} / ${r.asked} · EXP +${r.exp}'),
-              if (r.leveledUp)
-                Text(
-                  '레벨 업! Lv.${r.toLevel} · 스탯 포인트 +${r.statPoints}'
-                  '${r.skillPoints > 0 ? ' · 기술 포인트 +${r.skillPoints}' : ''}',
-                  style: const TextStyle(color: pixelGold),
-                ),
-              for (final (i, label) in statLabels.indexed)
-                if (r.bonus.values[i] > 0) Text('$label +${r.bonus.values[i]}'),
-              if (r.gold > 0) Text('골드 +${r.gold}'),
-              if (won) Text('연속 출석 ${r.streak}일'),
-            ] else if (_settled == null)
-              const Text('결과를 저장하는 중...'),
-            if (won) ...[
-              if (item != null &&
-                  !(_startedWith?.owned.containsKey(item.id) ?? false))
-                Text('장비 획득: ${item.name}'),
-              if (_title case final title?
-                  when !(_startedWith?.titles.contains(title) ?? false))
-                Text('칭호 획득: $title'),
-            ] else
-              const Text('맞힌 문제의 EXP는 받았습니다. 다시 도전하세요.'),
-            if (_settled == false) ...[
-              const SizedBox(height: 4),
-              const Text('보상을 저장하지 못했습니다.', style: TextStyle(color: pixelRed)),
-              const SizedBox(height: 4),
-              OutlinedButton(
-                onPressed: _settling ? null : _settle,
-                child: const Text('다시 시도'),
-              ),
-            ],
-            if (_reward?.leveledUp ?? false) ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () =>
-                          context.pushReplacement('/character/stats'),
-                      child: const Text('스탯 분배하기'),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () =>
-                          context.pushReplacement('/character/skills'),
-                      child: const Text('기술 배우기'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 8),
-            FilledButton(
-              onPressed: _settled != true ? null : () => context.pop(),
-              child: const Text('월드맵으로'),
+          if (_settled == false) ...[
+            const SizedBox(height: 4),
+            const Text('보상을 저장하지 못했습니다.', style: TextStyle(color: pixelRed)),
+            const SizedBox(height: 4),
+            OutlinedButton(
+              onPressed: _settling ? null : _settle,
+              child: const Text('다시 시도'),
             ),
           ],
+        ],
+      ),
+    );
+  }
+
+  Widget _resultButtons() {
+    final r = _reward;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (r != null && r.leveledUp)
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => context.pushReplacement('/character/stats'),
+                  child: const Text('스탯 분배하기'),
+                ),
+              ),
+              if (r.skillPoints > 0) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        context.pushReplacement('/character/skills'),
+                    child: const Text('기술 배우기'),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        const SizedBox(height: 8),
+        FilledButton(
+          onPressed: _settled != true ? null : () => context.pop(),
+          child: const Text('월드맵으로'),
+        ),
+      ],
+    );
+  }
+}
+
+/// A skill's tile in battle: its icon, name and what is in its way, if any.
+class _SkillTile extends StatelessWidget {
+  const _SkillTile({
+    required this.skill,
+    required this.note,
+    required this.learned,
+    required this.onTap,
+  });
+  final Skill skill;
+  final String note;
+  final bool learned;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = onTap != null;
+    final fg = ready ? pixelText : pixelDim;
+    return Semantics(
+      button: true,
+      enabled: ready,
+      label: '${skill.name}, $note',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        onTap: onTap,
+        // Ink, not Container: the press ripple must show on top of it
+        child: Ink(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: ready ? pixelPanel : pixelBg,
+            border: Border(
+              top: BorderSide(color: ready ? pixelGold : pixelLine, width: 2),
+              left: BorderSide(color: ready ? pixelGold : pixelLine, width: 2),
+              right: BorderSide(color: ready ? pixelGold : pixelLine, width: 2),
+              // ready tiles stand up like the buttons
+              bottom: BorderSide(
+                color: ready ? const Color(0xFF9A6A12) : pixelLine,
+                width: ready ? 4 : 2,
+              ),
+            ),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 46),
+            child: Row(
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  color: pixelLine,
+                  child: Icon(
+                    learned ? skillIcon(skill) : Icons.lock_outline,
+                    size: 18,
+                    color: ready ? pixelGold : pixelDim,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        skill.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: fg),
+                      ),
+                      Text(
+                        note,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: pixelDim, fontSize: 10),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
+}
+
+/// Fades and slides its child in, [index] beats after the screen shows it.
+class _PopIn extends StatefulWidget {
+  const _PopIn({required this.index, required this.child});
+  final int index;
+  final Widget child;
+
+  @override
+  State<_PopIn> createState() => _PopInState();
+}
+
+class _PopInState extends State<_PopIn> {
+  bool _shown = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(Duration(milliseconds: 150 + 180 * widget.index), () {
+      if (mounted) setState(() => _shown = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = _shown || MediaQuery.disableAnimationsOf(context);
+    return AnimatedSlide(
+      offset: shown ? Offset.zero : const Offset(0, 0.6),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutBack,
+      child: AnimatedOpacity(
+        opacity: shown ? 1 : 0,
+        duration: const Duration(milliseconds: 220),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// Counts [value] up from zero into [text].
+class _CountUp extends StatelessWidget {
+  const _CountUp(this.value, this.text, {this.color});
+  final int value;
+  final String Function(int) text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<int>(
+    tween: IntTween(begin: 0, end: value),
+    duration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 700),
+    builder: (_, n, _) => Text(text(n), style: TextStyle(color: color)),
+  );
 }
 
 /// The level-up effect over the finished battle. Taps pass through it.
@@ -951,23 +1221,18 @@ class _HpBars extends StatelessWidget {
   final BattleState state;
 
   @override
-  Widget build(BuildContext context) => Positioned(
-    left: 8,
-    right: 8,
-    top: 8,
-    child: Row(
-      children: [
-        Expanded(child: _HpBar('나', state.heroHp, setup.hero.maxHp)),
-        const SizedBox(width: 16),
-        Expanded(
-          child: _HpBar(
-            setup.monster.name,
-            state.enemyHp,
-            setup.monster.stats.maxHp,
-          ),
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: _HpBar('나', state.heroHp, setup.hero.maxHp)),
+      const SizedBox(width: 16),
+      Expanded(
+        child: _HpBar(
+          setup.monster.name,
+          state.enemyHp,
+          setup.monster.stats.maxHp,
         ),
-      ],
-    ),
+      ),
+    ],
   );
 }
 
@@ -1078,23 +1343,21 @@ class _Log extends StatelessWidget {
   final BattleState state;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-    child: Align(
-      alignment: Alignment.topLeft,
-      child: ListView(
-        reverse: true,
-        children: [
-          for (final (i, line) in state.log.reversed.indexed)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Text(
-                line,
-                style: TextStyle(color: i == 0 ? pixelText : pixelDim),
-              ),
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topLeft,
+    child: ListView(
+      reverse: true,
+      shrinkWrap: true,
+      children: [
+        for (final (i, line) in state.log.reversed.indexed)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Text(
+              line,
+              style: TextStyle(color: i == 0 ? pixelText : pixelDim),
             ),
-        ],
-      ),
+          ),
+      ],
     ),
   );
 }

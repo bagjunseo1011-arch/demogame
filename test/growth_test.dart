@@ -21,12 +21,14 @@ BattleAnswer answer({
   bool correct = true,
   String? skill,
   QuizCategory category = QuizCategory.grammar,
+  bool explained = false,
 }) => (
   quiz: QuizResult(
     qid: 'q',
     correct: correct,
     category: category,
     difficulty: skill == null ? 1 : 3,
+    explained: explained,
   ),
   skillId: skill,
 );
@@ -62,6 +64,32 @@ void main() {
       expect(r.reward.quizExp, 30);
       expect(r.reward.correct, 2);
       expect(r.reward.asked, 4);
+    });
+
+    test('정답 뒤 해설을 열면 5 EXP를 더 받는다', () {
+      final r = grant(
+        hero(),
+        answers: [
+          answer(explained: true),
+          answer(skill: 'knight-1', explained: true),
+          answer(),
+        ],
+      );
+      expect(r.reward.quizExp, 10 + 5 + 20 + 5 + 10);
+      expect(r.reward.correct, 3);
+    });
+
+    test('해설 확인은 정답에만 보너스가 붙는다', () {
+      final r = grant(
+        hero(),
+        answers: [answer(correct: false, explained: true)],
+      );
+      expect(r.reward.quizExp, 0);
+    });
+
+    test('해설을 열었는지는 전투 기록에 남고, 열지 않은 답의 기록은 예전과 같다', () {
+      expect(answer(explained: true).quiz.toMap()['explained'], isTrue);
+      expect(answer().quiz.toMap().containsKey('explained'), isFalse);
     });
 
     test('이기면 스테이지 EXP와 골드를 더 받는다', () {

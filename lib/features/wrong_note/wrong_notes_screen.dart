@@ -72,35 +72,66 @@ class _Notes extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) {
         final (wrong, question) = notes[i];
-        return Card(
-          // The list is live: state must stay with its question when it reorders.
-          key: ValueKey(question.id),
-          clipBehavior: Clip.antiAlias,
-          child: ExpansionTile(
-            shape: const Border(),
-            collapsedShape: const Border(),
-            iconColor: pixelGold,
-            collapsedIconColor: pixelDim,
-            title: Text(question.text, style: readingText),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                '${wrong.resolved ? '해결됨' : '복습 대기'} · '
-                '${question.category.label} · 오답 ${wrong.wrongCount}회 · '
-                '${koreanDateTime(wrong.lastWrongAt)}',
-                style: TextStyle(color: wrong.resolved ? pixelDim : pixelGold),
-              ),
-            ),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            children: [
-              QuestionReview(question, picked: wrong.lastPicked),
-              const SizedBox(height: 12),
-              AiExplanation(question: question, picked: wrong.lastPicked),
-            ],
-          ),
-        );
+        // The list is live: state must stay with its question when it reorders.
+        return _NoteTile(wrong, question, key: ValueKey(question.id));
       },
+    );
+  }
+}
+
+/// One wrong answer. Opened, it stands up from the page with its review.
+class _NoteTile extends StatefulWidget {
+  const _NoteTile(this.wrong, this.question, {super.key});
+  final WrongAnswer wrong;
+  final Question question;
+
+  @override
+  State<_NoteTile> createState() => _NoteTileState();
+}
+
+class _NoteTileState extends State<_NoteTile> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final wrong = widget.wrong;
+    final question = widget.question;
+    return PixelPanel(
+      border: _open ? pixelGold : pixelLine,
+      padding: EdgeInsets.zero,
+      shadow: _open,
+      child: Material(
+        type: MaterialType.transparency,
+        child: ExpansionTile(
+          onExpansionChanged: (open) => setState(() => _open = open),
+          shape: const Border(),
+          collapsedShape: const Border(),
+          iconColor: pixelGold,
+          collapsedIconColor: pixelDim,
+          title: Text(
+            question.text,
+            maxLines: _open ? null : 2,
+            overflow: _open ? null : TextOverflow.ellipsis,
+            style: readingText,
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '${wrong.resolved ? '해결됨' : '복습 대기'} · '
+              '${question.category.label} · 오답 ${wrong.wrongCount}회 · '
+              '${koreanDateTime(wrong.lastWrongAt)}',
+              style: TextStyle(color: wrong.resolved ? pixelDim : pixelGold),
+            ),
+          ),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          children: [
+            QuestionReview(question, picked: wrong.lastPicked),
+            const SizedBox(height: 12),
+            AiExplanation(question: question, picked: wrong.lastPicked),
+          ],
+        ),
+      ),
     );
   }
 }

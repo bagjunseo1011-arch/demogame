@@ -12,6 +12,36 @@ const pixelGreen = Color(0xFF6FD26A);
 /// A hard, unblurred drop shadow: panels sit above the page like pixel cards.
 const pixelShadow = [BoxShadow(color: Color(0xFF07060B), offset: Offset(6, 6))];
 
+/// A card that sits above the page: flat fill, a 2 px border and a hard shadow.
+class PixelPanel extends StatelessWidget {
+  const PixelPanel({
+    super.key,
+    required this.child,
+    this.border = pixelLine,
+    this.color = pixelPanel,
+    this.padding = const EdgeInsets.all(16),
+    this.shadow = true,
+  });
+  final Widget child;
+  final Color border, color;
+  final EdgeInsetsGeometry padding;
+  final bool shadow;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    // The shadow falls into the page margin on the right. Never null: a margin
+    // that comes and goes would remount the child and lose its state.
+    margin: shadow ? const EdgeInsets.only(bottom: 6) : EdgeInsets.zero,
+    padding: padding,
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: border, width: 2),
+      boxShadow: shadow ? pixelShadow : null,
+    ),
+    child: child,
+  );
+}
+
 /// Draws a button as a raised pixel block: light top edge, thick dark bottom
 /// edge that flattens when pressed, so the button sinks under the finger.
 Widget Function(BuildContext, Set<WidgetState>, Widget?) _bevel(

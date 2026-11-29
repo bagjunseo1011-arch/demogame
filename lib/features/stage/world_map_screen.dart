@@ -46,10 +46,31 @@ class WorldMapScreen extends ConsumerWidget {
                   ),
             for (final number in worldNames.keys) ...[
               const SizedBox(height: 16),
-              Text(
-                '월드 $number · ${worldNames[number]}',
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: pixelGold),
+              Row(
+                children: [
+                  Text(
+                    '월드 $number · ${worldNames[number]}',
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: pixelGold),
+                  ),
+                  const SizedBox(width: 8),
+                  // a glimpse of the world's battle backdrop
+                  if (worldBackdrops[number] case final backdrop?)
+                    ExcludeSemantics(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: pixelLine, width: 2),
+                        ),
+                        child: PixelFx(
+                          name: backdrop,
+                          artWidth: 180,
+                          artHeight: 150,
+                          origin: Offset.zero,
+                          scale: 0.25,
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: 8),
               for (final stage in w.stages.where((s) => s.world == number))
@@ -104,11 +125,21 @@ class _DdayCard extends StatelessWidget {
     final ready = level >= exam.targetLevel;
     return Padding(
       padding: const EdgeInsets.only(top: 16),
-      child: Card(
+      child: PixelPanel(
+        border: ready && !cleared ? pixelRed : pixelLine,
+        padding: EdgeInsets.zero,
         child: ListTile(
           enabled: ready && !cleared,
+          leading: ExcludeSemantics(
+            child: PixelFx(
+              name: monster.image,
+              artWidth: 124,
+              artHeight: 128,
+              scale: 0.4,
+            ),
+          ),
           title: Text(
-            'D-day 보스 ${monster.name}',
+            'D-day 보스 · ${monster.name}',
             style: const TextStyle(color: pixelRed),
           ),
           subtitle: Padding(
@@ -160,30 +191,40 @@ class _StageTile extends StatelessWidget {
     final label = stage.isBoss
         ? '보스 ${monster.name}'
         : '${stage.world}-${stage.order} ${monster.name}';
-    return Card(
-      child: ListTile(
-        enabled: open,
-        title: Text(
-          label,
-          style: stage.isBoss && open
-              ? const TextStyle(color: pixelGold)
+    // cleared green, the next one up gold, locked dim
+    final cleared = best != null;
+    final next = open && !cleared;
+    final accent = !open
+        ? pixelDim
+        : cleared
+        ? pixelGreen
+        : pixelGold;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: next ? const Color(0xFF2A2533) : pixelPanel,
+          border: Border.all(color: next ? pixelGold : pixelLine, width: 2),
+        ),
+        child: ListTile(
+          enabled: open,
+          title: Text(label, style: TextStyle(color: open ? accent : null)),
+          trailing: Text(
+            !open
+                ? '잠김'
+                : cleared
+                ? '클리어 · 최소 $best턴'
+                : '도전',
+            style: TextStyle(color: accent),
+          ),
+          onTap: open
+              ? () => showDialog<void>(
+                  barrierDismissible: false,
+                  context: context,
+                  builder: (_) => _EnterDialog(stage: stage, monster: monster),
+                )
               : null,
         ),
-        trailing: Text(
-          !open
-              ? '잠김'
-              : best == null
-              ? '도전'
-              : '클리어 · 최소 $best턴',
-          style: const TextStyle(color: pixelDim),
-        ),
-        onTap: open
-            ? () => showDialog<void>(
-                barrierDismissible: false,
-                context: context,
-                builder: (_) => _EnterDialog(stage: stage, monster: monster),
-              )
-            : null,
       ),
     );
   }

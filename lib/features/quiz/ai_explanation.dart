@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../core/theme.dart';
+import '../auth/auth_providers.dart';
 import 'question.dart';
 import 'question_views.dart';
 
@@ -137,6 +140,17 @@ Stream<String> _streamExplanation(Question q, int? picked) async* {
   throw failure!;
 }
 
+/// Keeps an AI explanation the learner flagged as wrong under
+/// users/{uid}/reports, where the existing rules already let them write.
+/// Whoever checks the bank reads them with a collection-group query.
+Future<void> reportExplanation(Question q, int? picked, String text) =>
+    userDoc(FirebaseAuth.instance.currentUser!.uid).collection('reports').add({
+      'qid': q.id,
+      'picked': picked,
+      'text': text,
+      'at': FieldValue.serverTimestamp(),
+    });
+
 /// A button for a tailored explanation that fills in as it is written. A
 /// failure only shows a note here: the basic explanation stays above it.
 class AiExplanation extends StatefulWidget {
@@ -150,6 +164,7 @@ class AiExplanation extends StatefulWidget {
 
 class _AiExplanationState extends State<AiExplanation> {
   bool _loading = false, _failed = false;
+  bool _reporting = false, _reported = false;
   String _text = '';
   StreamSubscription<String>? _sub;
 
@@ -183,6 +198,21 @@ class _AiExplanationState extends State<AiExplanation> {
     );
   }
 
+  Future<void> _report() async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _reporting = true);
+    try {
+      await reportExplanation(widget.question, widget.picked, _text.trim());
+      if (mounted) setState(() => _reported = true);
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('신고를 보내지 못했습니다. 다시 시도해 주세요.')),
+      );
+    } finally {
+      if (mounted) setState(() => _reporting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     const failNote = Text(
@@ -190,14 +220,29 @@ class _AiExplanationState extends State<AiExplanation> {
       style: TextStyle(color: pixelRed),
     );
     if (_text.isNotEmpty) {
+      final answer = choiceLetter(widget.question.answer);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('AI 맞춤 해설', style: TextStyle(color: pixelGold)),
+          Text(
+            'AI 맞춤 해설 · 정답 $answer 기준',
+            style: const TextStyle(color: pixelGold),
+          ),
           const SizedBox(height: 4),
           Text(_text.trim(), style: readingText),
           if (_loading) const Text('...', style: TextStyle(color: pixelDim)),
           if (_failed) ...[const SizedBox(height: 4), failNote],
+          if (!_loading)
+            _reported
+                ? const Text(
+                    '신고했습니다. 기본 해설과 정답을 기준으로 봐 주세요.',
+                    style: TextStyle(color: pixelDim),
+                  )
+                : TextButton.icon(
+                    onPressed: _reporting ? null : _report,
+                    icon: const Icon(Icons.flag_outlined, size: 18),
+                    label: const Text('해설이 이상해요'),
+                  ),
         ],
       );
     }

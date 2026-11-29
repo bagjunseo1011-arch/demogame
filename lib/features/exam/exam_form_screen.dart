@@ -129,72 +129,89 @@ class _ExamFormScreenState extends State<ExamFormScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (widget.first) ...[
-                  const Text('준비 중인 시험을 등록하면 그 시험 문제로 전투합니다.'),
-                  const SizedBox(height: 16),
-                ],
-                const Text('시험 종류'),
-                const SizedBox(height: 8),
-                SegmentedButton<ExamType>(
-                  showSelectedIcon: false,
-                  style: SegmentedButton.styleFrom(
-                    shape: const RoundedRectangleBorder(),
-                    minimumSize: const Size(48, 48),
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      if (widget.first) ...[
+                        const Text('준비 중인 시험을 등록하면 그 시험 문제로 전투합니다.'),
+                        const SizedBox(height: 16),
+                      ],
+                      const Text('시험 종류'),
+                      const SizedBox(height: 8),
+                      SegmentedButton<ExamType>(
+                        showSelectedIcon: false,
+                        style: SegmentedButton.styleFrom(
+                          shape: const RoundedRectangleBorder(),
+                          minimumSize: const Size(48, 48),
+                        ),
+                        segments: [
+                          for (final t in ExamType.values)
+                            ButtonSegment(value: t, label: Text(t.label)),
+                        ],
+                        selected: {_type},
+                        onSelectionChanged: (s) =>
+                            setState(() => _type = s.first),
+                      ),
+                      const SizedBox(height: 24),
+                      const Text('시험일'),
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: _pickDate,
+                        child: Text(date == null ? '날짜 선택' : koreanDate(date)),
+                      ),
+                      const SizedBox(height: 8),
+                      if (_type == ExamType.engineer)
+                        TextButton(
+                          onPressed: _pickFromQnet,
+                          child: const Text('큐넷 일정 불러오기 (정보처리기사)'),
+                        )
+                      else
+                        const Text(
+                          '토익은 시험일을 직접 선택해 주세요.',
+                          style: TextStyle(color: pixelDim),
+                        ),
+                      const SizedBox(height: 24),
+                      TextField(
+                        controller: _level,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        decoration: const InputDecoration(
+                          labelText: '목표 레벨',
+                          helperText: '시험 전날 D-day 보스에 도전할 수 있는 레벨입니다.',
+                        ),
+                      ),
+                      if (_error != null) ...[
+                        const SizedBox(height: 12),
+                        Text(_error!, style: const TextStyle(color: pixelRed)),
+                      ],
+                    ],
                   ),
-                  segments: [
-                    for (final t in ExamType.values)
-                      ButtonSegment(value: t, label: Text(t.label)),
-                  ],
-                  selected: {_type},
-                  onSelectionChanged: (s) => setState(() => _type = s.first),
                 ),
-                const SizedBox(height: 24),
-                const Text('시험일'),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  onPressed: _pickDate,
-                  child: Text(date == null ? '날짜 선택' : koreanDate(date)),
-                ),
-                const SizedBox(height: 8),
-                if (_type == ExamType.engineer)
-                  TextButton(
-                    onPressed: _pickFromQnet,
-                    child: const Text('큐넷 일정 불러오기'),
-                  )
-                else
-                  const Text(
-                    '토익은 시험일을 직접 선택해 주세요.',
-                    style: TextStyle(color: pixelDim),
-                  ),
-                const SizedBox(height: 24),
-                TextField(
-                  controller: _level,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
-                    labelText: '목표 레벨',
-                    helperText: '시험 전날 D-day 보스에 도전할 수 있는 레벨입니다.',
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      FilledButton(
+                        onPressed: _busy ? null : _save,
+                        child: const Text('등록'),
+                      ),
+                      if (widget.first) ...[
+                        const SizedBox(height: 8),
+                        TextButton(
+                          onPressed: _busy ? null : _skip,
+                          child: const Text('나중에 등록하기'),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(_error!, style: const TextStyle(color: pixelRed)),
-                ],
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _busy ? null : _save,
-                  child: const Text('등록'),
-                ),
-                if (widget.first) ...[
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: _busy ? null : _skip,
-                    child: const Text('나중에 등록하기'),
-                  ),
-                ],
               ],
             ),
           ),

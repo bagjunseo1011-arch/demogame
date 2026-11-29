@@ -43,12 +43,25 @@ class Question {
   final String explanation;
   final String source;
 
-  QuizResult grade(int picked) => QuizResult(
+  QuizResult grade(int picked, {bool explained = false}) => QuizResult(
     qid: id,
     correct: picked == answer,
     category: category,
     difficulty: difficulty,
+    explained: explained,
   );
+}
+
+/// The order a missed question's choices are shown in when it is asked
+/// again: choice i on screen is `choices[order[i]]`. The right answer never
+/// stays where it was, so a remembered position does not help.
+List<int> reviewOrder(Question q, Random random) {
+  final order = [for (var i = 0; i < q.choices.length; i++) i];
+  if (order.length < 2) return order;
+  do {
+    order.shuffle(random);
+  } while (order.indexOf(q.answer) == q.answer);
+  return order;
 }
 
 /// A users/{uid}/wrongAnswers/{qid} document.

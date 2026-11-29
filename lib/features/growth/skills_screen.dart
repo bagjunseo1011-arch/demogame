@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme.dart';
 import '../auth/auth_providers.dart';
+import '../battle/skill_icon.dart';
 import '../battle/skills.dart';
 import '../character/user_profile.dart';
 
@@ -48,53 +49,152 @@ class _SkillsScreenState extends ConsumerState<SkillsScreen> {
     final p = ref.watch(profileProvider).value;
     if (p == null) return const Scaffold();
     final ready = learnable(p);
+    final all = skillsOf(p.job.id);
     return Scaffold(
-      appBar: AppBar(title: const Text('기술')),
+      appBar: AppBar(title: const Text('기술 배우기')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            '기술 포인트 ${p.skillPoints}',
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(color: pixelGold),
+          PixelPanel(
+            border: pixelGold,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${p.job.label} · Lv ${p.level}',
+                        style: const TextStyle(color: pixelDim),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text('보유 기술 포인트'),
+                      const SizedBox(height: 4),
+                      const Text(
+                        '레벨업할 때마다 1P를 얻어요',
+                        style: TextStyle(color: pixelDim),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  '${p.skillPoints}P',
+                  style: Theme.of(context).textTheme.headlineMedium
+                      ?.copyWith(color: pixelGold),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 4),
-          const Text(
-            '레벨이 오를 때마다 기술 포인트 1개를 받습니다. 기술도 문제를 맞혀야 발동합니다.',
-            style: TextStyle(color: pixelDim),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(child: Text('${p.job.label} 기술')),
+              Text(
+                '${learnedSkills(p).length}/${all.length} 습득',
+                style: const TextStyle(color: pixelDim),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          for (final s in skillsOf(p.job.id))
+          const SizedBox(height: 8),
+          for (final s in all)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Card(
-                child: ListTile(
-                  title: Text('${s.name} · Lv.${s.level}'),
-                  subtitle: Text(
-                    s.summary,
-                    style: const TextStyle(color: pixelDim),
-                  ),
-                  trailing: p.skills.contains(s.id)
-                      ? const Text('배움', style: TextStyle(color: pixelGreen))
-                      : ready.contains(s)
-                      ? Semantics(
-                          label: '${s.name} 배우기',
-                          button: true,
-                          excludeSemantics: true,
-                          child: FilledButton(
-                            onPressed: _saving == null ? () => _learn(s) : null,
-                            child: const Text('배우기'),
-                          ),
-                        )
-                      : Text(
-                          p.level < s.level ? 'Lv.${s.level} 필요' : '포인트 필요',
-                          style: const TextStyle(color: pixelDim),
-                        ),
-                ),
+              child: _SkillCard(
+                skill: s,
+                learned: p.skills.contains(s.id),
+                locked: p.level < s.level,
+                ready: ready.contains(s),
+                onLearn: ready.contains(s) && _saving == null
+                    ? () => _learn(s)
+                    : null,
               ),
             ),
+          const SizedBox(height: 8),
+          const Text(
+            '기술을 배울 때 1P를 써요. 기술도 문제를 맞혀야 발동합니다.',
+            style: TextStyle(color: pixelDim),
+          ),
         ],
       ),
     );
   }
+}
+
+/// One skill: what it does and costs, and whether it can be learned.
+class _SkillCard extends StatelessWidget {
+  const _SkillCard({
+    required this.skill,
+    required this.learned,
+    required this.locked,
+    required this.ready,
+    required this.onLearn,
+  });
+  final Skill skill;
+  final bool learned, locked, ready;
+  final VoidCallback? onLearn;
+
+  @override
+  Widget build(BuildContext context) => PixelPanel(
+    border: ready ? pixelGold : pixelLine,
+    color: locked ? pixelBg : pixelPanel,
+    padding: const EdgeInsets.all(12),
+    shadow: false,
+    child: Row(
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          color: pixelLine,
+          child: Icon(
+            skillIcon(skill),
+            size: 22,
+            color: locked ? pixelDim : pixelGold,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                skill.name,
+                style: TextStyle(color: locked ? pixelDim : pixelText),
+              ),
+              const SizedBox(height: 4),
+              Text(skillEffect(skill), style: const TextStyle(color: pixelDim)),
+              const SizedBox(height: 2),
+              Text(skillCost(skill), style: const TextStyle(color: pixelDim)),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        if (learned)
+          const Text('배움', style: TextStyle(color: pixelGreen))
+        else if (locked)
+          Semantics(
+            label: 'Lv ${skill.level} 해금',
+            excludeSemantics: true,
+            child: Row(
+              children: [
+                const Icon(Icons.lock_outline, size: 16, color: pixelDim),
+                const SizedBox(width: 4),
+                Text(
+                  'Lv ${skill.level}',
+                  style: const TextStyle(color: pixelDim),
+                ),
+              ],
+            ),
+          )
+        else
+          FilledButton(
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              minimumSize: const Size(48, 48),
+            ),
+            onPressed: onLearn,
+            child: Text('배우기 1P', semanticsLabel: '${skill.name} 배우기'),
+          ),
+      ],
+    ),
+  );
 }

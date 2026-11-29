@@ -3,8 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
+import '../../fx/pixel_fx.dart';
 import '../auth/auth_providers.dart';
-import 'hero_sprite.dart';
 import 'user_profile.dart';
 
 class CreateCharacterScreen extends StatefulWidget {
@@ -74,7 +74,9 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                         controller: _name,
                         maxLength: heroNameMax,
                         textInputAction: TextInputAction.done,
-                        decoration: const InputDecoration(labelText: '이름'),
+                        decoration: const InputDecoration(
+                          labelText: '이름 (최대 $heroNameMax자)',
+                        ),
                       ),
                       const SizedBox(height: 8),
                       const Text('함께 공부할 캐릭터를 골라 주세요.'),
@@ -82,9 +84,16 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
                       GridView.count(
                         crossAxisCount: 2,
                         shrinkWrap: true,
-                        childAspectRatio: 1.15,
+                        childAspectRatio: 1.05,
                         physics: const NeverScrollableScrollPhysics(),
-                        children: [for (final l in heroLooks) _lookTile(l)],
+                        children: [
+                          for (final l in heroLooks)
+                            _LookTile(
+                              look: l,
+                              selected: l.id == _look,
+                              onTap: () => setState(() => _look = l.id),
+                            ),
+                        ],
                       ),
                       if (_error != null) ...[
                         const SizedBox(height: 12),
@@ -105,31 +114,92 @@ class _CreateCharacterScreenState extends State<CreateCharacterScreen> {
       ),
     );
   }
+}
 
-  Widget _lookTile(({String id, String label}) look) {
-    final selected = look.id == _look;
+/// A hero to choose: idles in its box; chosen, it rises a little and swings
+/// its weapon once.
+class _LookTile extends StatefulWidget {
+  const _LookTile({
+    required this.look,
+    required this.selected,
+    required this.onTap,
+  });
+  final ({String id, String label}) look;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_LookTile> createState() => _LookTileState();
+}
+
+class _LookTileState extends State<_LookTile> {
+  bool _swinging = false;
+
+  @override
+  void didUpdateWidget(_LookTile old) {
+    super.didUpdateWidget(old);
+    if (widget.selected != old.selected) {
+      _swinging = widget.selected && !MediaQuery.disableAnimationsOf(context);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = widget.selected;
+    final anim = _swinging ? 'attack' : 'idle';
     return Semantics(
       button: true,
       selected: selected,
-      label: look.label,
+      label: widget.look.label,
+      excludeSemantics: true,
+      onTap: widget.onTap,
       child: InkWell(
-        onTap: () => setState(() => _look = look.id),
-        child: Container(
-          margin: const EdgeInsets.all(4),
-          padding: const EdgeInsets.symmetric(vertical: 8),
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 120),
+          margin: EdgeInsets.fromLTRB(4, selected ? 0 : 4, 4, selected ? 8 : 4),
           decoration: BoxDecoration(
             color: pixelPanel,
             border: Border.all(
               color: selected ? pixelGold : pixelLine,
-              width: 2,
+              width: selected ? 3 : 2,
             ),
+            boxShadow: selected ? pixelShadow : null,
           ),
-          child: Column(
-            children: [
-              HeroSprite(look.id, height: 96),
-              const SizedBox(height: 8),
-              ExcludeSemantics(child: Text(look.label)),
-            ],
+          child: LayoutBuilder(
+            builder: (context, box) => Column(
+              children: [
+                Expanded(
+                  child: ClipRect(
+                    child: OverflowBox(
+                      maxWidth: double.infinity,
+                      maxHeight: double.infinity,
+                      alignment: Alignment.bottomCenter,
+                      child: PixelFx(
+                        key: ValueKey(anim),
+                        name: 'hero_${widget.look.id}_$anim',
+                        artWidth: 130,
+                        artHeight: 110,
+                        origin: const Offset(60, 100),
+                        scale: artScale(context, box.maxWidth, 100),
+                        onDone: _swinging
+                            ? () => setState(() => _swinging = false)
+                            : null,
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    widget.look.label,
+                    style: TextStyle(color: selected ? pixelGold : null),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

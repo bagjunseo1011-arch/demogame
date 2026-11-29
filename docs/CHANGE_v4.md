@@ -16,6 +16,10 @@
 | 전투 기록 | `answers[].heavy` | `answers[].skillId`(일반 공격은 없음) | 예전 기록의 `heavy`는 읽지 않는다 |
 | 영웅 동작 | 포즈 1장에서 팔·무기·망토만 움직임 | 몸 전체가 준비 → 휘두름 → 타격 멈춤 → 복귀 | `scripts/animate_heroes.cjs` 재작성 |
 | 화면 | v2 배치 | Figma 와이어프레임 배치 + 픽셀 테마 | 4단계 |
+| 복습 문제 | 보기 순서 그대로 | 보기를 섞고 정답이 원래 자리에 남지 않음 | 5단계(동료 피드백) |
+| 정답 뒤 | 0.7초 뒤 자동 진행 | "해설 보기 +5 EXP" / "다음" 선택. 해설을 열면 2초 뒤 진행 | 5단계, `answers[].explained` |
+| AI 해설 | 결과만 표시 | "정답 X 기준" 표시, "해설이 이상해요" 신고(`users/{uid}/reports`) | 5단계 |
+| 학습 탭 | D-day, 오답 노트 | + 과목별 정답률과 취약 과목 | 5단계, 전투 기록에서 계산 |
 
 ## 2. 결정 사항
 
@@ -97,3 +101,4 @@
 | v4-2 | 강공격 삭제, 기술 시스템 | `skills.dart`(신규), `battle_engine.dart`, `battle_controller.dart`, `battle_screen.dart`, `quiz_panel.dart`, `growth.dart`, `world.dart`, `user_profile.dart`, 기술 화면(신규), `test/balance.dart` |
 | v4-3 | 영웅 애니메이션 재생성, 기술 효과 | `scripts/animate_heroes.cjs`, `assets/fx/hero_*`, `fx_src/`, `battle_screen.dart`(재생 시각) |
 | v4-4 | Figma 와이어프레임 반영 | `lib/features/**/*_screen.dart`, `lib/core/theme.dart`, Figma 파일(기술 화면 추가) |
+| v4-5 | 동료 피드백 4개: 복습 보기 섞기, 해설 확인 보너스, AI 해설 신고, 과목별 정답률 | `question.dart`, `quiz_panel.dart`, `growth.dart`, `game_rules.dart`, `ai_explanation.dart`, `study_screen.dart`, `quiz_result.dart` |

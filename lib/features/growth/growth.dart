@@ -40,7 +40,7 @@ class BattleReward {
     asked: m['asked'] as int,
   );
 
-  /// All EXP paid, [quizExp] of it for right answers.
+  /// All EXP paid, [quizExp] of it for right answers and explanations read.
   final int exp, quizExp, gold, fromLevel, toLevel, statPoints, streak;
   final int skillPoints;
   final int correct, asked;
@@ -79,7 +79,8 @@ class BattleReward {
     0,
     (sum, a) =>
         sum +
-        (a.skillId == null ? GameRules.expPerCorrect : GameRules.expPerSkill),
+        (a.skillId == null ? GameRules.expPerCorrect : GameRules.expPerSkill) +
+        (a.quiz.explained ? GameRules.expPerExplanation : 0),
   );
   final gained = quizExp + (won ? stageExp : 0);
   var level = p.level;

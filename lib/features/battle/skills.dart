@@ -77,7 +77,14 @@ class Skill {
 /// Every skill, six per job in the order they are learned.
 // Numbers are tuned with test/balance.dart; see docs/CHANGE_v4.md.
 const allSkills = [
-  Skill('knight-1', '강타', level: 1, power: 1.3, cooldown: 2, fx: 'heavy-cleave'),
+  Skill(
+    'knight-1',
+    '강타',
+    level: 1,
+    power: 1.3,
+    cooldown: 2,
+    fx: 'heavy-cleave',
+  ),
   Skill(
     'knight-2',
     '방패 올리기',
@@ -180,7 +187,14 @@ const allSkills = [
     fx: 'meteor',
     hard: true,
   ),
-  Skill('archer-1', '조준 사격', level: 1, power: 1.3, cooldown: 2, fx: 'aimed-shot'),
+  Skill(
+    'archer-1',
+    '조준 사격',
+    level: 1,
+    power: 1.3,
+    cooldown: 2,
+    fx: 'aimed-shot',
+  ),
   Skill(
     'archer-2',
     '회피 자세',

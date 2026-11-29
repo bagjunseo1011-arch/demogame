@@ -25,7 +25,7 @@ class QuestionReview extends StatelessWidget {
           ),
         ),
       const SizedBox(height: 4),
-      Text(question.explanation, style: readingText),
+      Text('해설: ${question.explanation}', style: readingText),
     ],
   );
 

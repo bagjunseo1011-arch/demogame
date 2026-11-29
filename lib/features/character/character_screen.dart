@@ -6,14 +6,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/dates.dart';
 import '../../core/game_rules.dart';
-import '../../core/notifications.dart';
 import '../../core/theme.dart';
 import '../auth/auth_providers.dart';
-import '../exam/exam.dart';
 import '../../fx/pixel_fx.dart';
 import '../battle/skills.dart';
 import 'user_profile.dart';
 
+/// The character tab: the hero, level and stats, equipment and skills.
+/// Reminders, sound and signing out live in the settings tab.
 class CharacterScreen extends ConsumerWidget {
   const CharacterScreen({super.key});
 
@@ -22,35 +22,53 @@ class CharacterScreen extends ConsumerWidget {
     final p = ref.watch(profileProvider).value;
     if (p == null) return const SizedBox.shrink();
     final need = GameRules.expToLevelUp(p.level);
+    final scale = artScale(context, MediaQuery.sizeOf(context).width, 130);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Center(
-          child: PixelFx(
-            name: 'hero_${p.sprite}_idle',
-            artWidth: 130,
-            artHeight: 110,
-            origin: const Offset(60, 100),
-            scale: artScale(context, MediaQuery.sizeOf(context).width, 130),
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              // a shadow under the feet keeps the hero standing on something
+              Container(
+                width: 44 * scale,
+                height: 6 * scale,
+                margin: EdgeInsets.only(bottom: 7 * scale),
+                decoration: const ShapeDecoration(
+                  color: Color(0x66000000),
+                  shape: OvalBorder(),
+                ),
+              ),
+              PixelFx(
+                name: 'hero_${p.sprite}_idle',
+                artWidth: 130,
+                // the sheet's headroom is for swings; idling needs none
+                artHeight: 68,
+                origin: const Offset(60, 60),
+                scale: scale,
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         if (p.name.isNotEmpty)
           Text(
             p.name,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
+        const SizedBox(height: 4),
         Text(
-          'Lv.${p.level} ${p.job.label}',
+          [
+            'Lv.${p.level} ${p.job.label}',
+            if (p.titles.isNotEmpty) p.titles.last,
+          ].join(' · '),
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium
-              ?.copyWith(color: pixelGold),
+          style: const TextStyle(color: pixelDim),
         ),
-        if (p.titles.isNotEmpty)
-          Text(p.titles.last, textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        Text('EXP ${p.exp} / $need'),
+        const SizedBox(height: 16),
+        Text('EXP ${p.exp} / $need', style: const TextStyle(color: pixelDim)),
         const SizedBox(height: 4),
         LinearProgressIndicator(
           value: p.exp / need,
@@ -63,41 +81,30 @@ class CharacterScreen extends ConsumerWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('골드 ${p.gold}'),
+            Text('골드 ${p.gold}', style: const TextStyle(color: pixelGold)),
             Text('연속 출석 ${p.streakOn(seoulToday())}일'),
           ],
         ),
-        const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                ExcludeSemantics(
-                  child: SizedBox(
-                    height: 220,
-                    child: _StatRadar(p.battleStats),
-                  ),
+        const SizedBox(height: 16),
+        ExcludeSemantics(
+          child: SizedBox(height: 200, child: _StatRadar(p.battleStats)),
+        ),
+        const SizedBox(height: 24),
+        PixelPanel(
+          border: pixelGold,
+          padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+          child: Column(
+            children: [
+              for (final (i, label) in statLabels.indexed)
+                _Row(
+                  '$label ${p.battleStats.values[i]}',
+                  p.gearBonus.values[i] > 0
+                      ? '장비 +${p.gearBonus.values[i]}'
+                      : '',
                 ),
-                const SizedBox(height: 16),
-                for (final (i, label) in statLabels.indexed)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(label),
-                        Text(
-                          p.gearBonus.values[i] > 0
-                              ? '${p.battleStats.values[i]} '
-                                    '(장비 +${p.gearBonus.values[i]})'
-                              : '${p.stats.values[i]}',
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+              const Divider(color: pixelLine, height: 16),
+              for (final slot in equipmentSlots.keys) _SlotRow(p, slot),
+            ],
           ),
         ),
         if (p.statPoints > 0) ...[
@@ -122,44 +129,34 @@ class CharacterScreen extends ConsumerWidget {
             onTap: () => context.push('/character/skills'),
           ),
         ),
-        const SizedBox(height: 12),
-        for (final slot in equipmentSlots.keys) _SlotTile(p, slot),
-        const SizedBox(height: 12),
-        const _NotificationSwitch(),
-        Card(
-          child: SwitchListTile(
-            title: const Text('소리'),
-            value: p.soundOn,
-            onChanged: (on) =>
-                userDoc(FirebaseAuth.instance.currentUser!.uid)
-                    .update({'soundOn': on})
-                    .ignore(),
-          ),
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton(
-          onPressed: () =>
-              showLicensePage(context: context, applicationName: '스터디 퀘스트'),
-          child: const Text('오픈소스 라이선스'),
-        ),
-        const SizedBox(height: 8),
-        const OutlinedButton(onPressed: _signOut, child: Text('로그아웃')),
       ],
     );
   }
 }
 
-Future<void> _signOut() async {
-  await disableNotifications();
-  await FirebaseAuth.instance.signOut();
+class _Row extends StatelessWidget {
+  const _Row(this.left, this.right);
+  final String left, right;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(child: Text(left)),
+        Text(right, style: const TextStyle(color: pixelDim)),
+        const SizedBox(width: 8),
+      ],
+    ),
+  );
 }
 
 Future<void> _equip(String slot, String? id) =>
     userDoc(FirebaseAuth.instance.currentUser!.uid)
         .update({'equipment.$slot': id});
 
-class _SlotTile extends StatelessWidget {
-  const _SlotTile(this.profile, this.slot);
+class _SlotRow extends StatelessWidget {
+  const _SlotRow(this.profile, this.slot);
   final UserProfile profile;
   final String slot;
 
@@ -201,14 +198,16 @@ class _SlotTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = profile.equipped(slot);
-    return Card(
-      child: ListTile(
-        title: Text(equipmentSlots[slot]!),
-        trailing: Text(
-          item == null ? '비어 있음' : '${item.name} (${_bonusText(item)})',
-          style: const TextStyle(color: pixelDim),
+    return InkWell(
+      onTap: () => _pick(context),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Center(
+          child: _Row(
+            equipmentSlots[slot]!,
+            item == null ? '비어 있음' : '${item.name} (${_bonusText(item)})',
+          ),
         ),
-        onTap: () => _pick(context),
       ),
     );
   }
@@ -218,51 +217,6 @@ String _bonusText(Equipment item) => [
   for (final (i, label) in statLabels.indexed)
     if (item.bonus.values[i] > 0) '$label +${item.bonus.values[i]}',
 ].join(', ');
-
-class _NotificationSwitch extends ConsumerStatefulWidget {
-  const _NotificationSwitch();
-
-  @override
-  ConsumerState<_NotificationSwitch> createState() =>
-      _NotificationSwitchState();
-}
-
-class _NotificationSwitchState extends ConsumerState<_NotificationSwitch> {
-  bool? _on;
-
-  @override
-  void initState() {
-    super.initState();
-    notificationsEnabled().then((on) {
-      if (mounted) setState(() => _on = on);
-    });
-  }
-
-  Future<void> _toggle(bool on) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final exams = ref.read(examsProvider).value ?? const <Exam>[];
-    final enabled = on
-        ? await enableNotifications(exams)
-        : await disableNotifications().then((_) => false);
-    if (!mounted) return;
-    setState(() => _on = enabled);
-    if (on && !enabled) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('기기 설정에서 알림을 허용해 주세요.')),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Card(
-    child: SwitchListTile(
-      title: const Text('학습 알림'),
-      subtitle: const Text('매일 20시, 시험 전날', style: TextStyle(color: pixelDim)),
-      value: _on ?? false,
-      onChanged: _on == null ? null : _toggle,
-    ),
-  );
-}
 
 class _StatRadar extends StatelessWidget {
   const _StatRadar(this.stats);

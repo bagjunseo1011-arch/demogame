@@ -55,66 +55,125 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final left = p.statPoints - _spent;
     return Scaffold(
       appBar: AppBar(title: const Text('스탯 분배')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            '남은 포인트 $left',
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(color: pixelGold),
-          ),
-          const SizedBox(height: 12),
-          for (final (i, label) in statLabels.indexed)
-            _StatRow(
-              label: label,
-              value: p.stats.values[i],
-              added: _spend[i] * GameRules.statPointGain[i],
-              onAdd: left > 0 ? () => setState(() => _spend[i]++) : null,
-              onRemove: _spend[i] > 0
-                  ? () => setState(() => _spend[i]--)
-                  : null,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(
+                    '남은 포인트 $left',
+                    style: Theme.of(context).textTheme.headlineMedium
+                        ?.copyWith(color: pixelGold),
+                  ),
+                  const SizedBox(height: 16),
+                  for (final (i, label) in statLabels.indexed)
+                    _StatRow(
+                      label: label,
+                      gain: GameRules.statPointGain[i],
+                      points: p.statPoints,
+                      value: p.stats.values[i],
+                      added: _spend[i] * GameRules.statPointGain[i],
+                      onAdd: left > 0
+                          ? () => setState(() => _spend[i]++)
+                          : null,
+                      onRemove: _spend[i] > 0
+                          ? () => setState(() => _spend[i]--)
+                          : null,
+                    ),
+                ],
+              ),
             ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _spent > 0 && left >= 0 && !_saving ? _apply : null,
-            child: const Text('적용'),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: FilledButton(
+                onPressed: _spent > 0 && left >= 0 && !_saving ? _apply : null,
+                child: const Text('적용'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
+/// A stat with its - and + buttons. Spending a point pops the number and
+/// grows the bar, which is full when every point goes here.
 class _StatRow extends StatelessWidget {
   const _StatRow({
     required this.label,
+    required this.gain,
+    required this.points,
     required this.value,
     required this.added,
     required this.onAdd,
     required this.onRemove,
   });
   final String label;
-  final int value, added;
+  final int gain, points, value, added;
   final VoidCallback? onAdd, onRemove;
 
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(child: Text(label)),
-      Text(
-        added > 0 ? '${value + added} (+$added)' : '$value',
-        style: TextStyle(color: added > 0 ? pixelGold : pixelText),
+  Widget _button(String tip, IconData icon, VoidCallback? onPressed) => Tooltip(
+    message: tip,
+    child: OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: EdgeInsets.zero,
       ),
-      IconButton(
-        onPressed: onRemove,
-        tooltip: '$label 줄이기',
-        icon: const Icon(Icons.remove),
-      ),
-      IconButton(
-        onPressed: onAdd,
-        tooltip: '$label 올리기',
-        icon: const Icon(Icons.add),
-      ),
-    ],
+      onPressed: onPressed,
+      child: Icon(icon, size: 18),
+    ),
   );
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    final pop = Duration(milliseconds: still ? 0 : 180);
+    final full = value + points * gain;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('$label (1포인트 +$gain)')),
+              AnimatedSwitcher(
+                duration: pop,
+                transitionBuilder: (child, a) => ScaleTransition(
+                  scale: Tween(begin: 1.5, end: 1.0).animate(a),
+                  child: child,
+                ),
+                layoutBuilder: (current, _) => current ?? const SizedBox(),
+                child: Text(
+                  added > 0 ? '${value + added} (+$added)' : '$value',
+                  key: ValueKey(added),
+                  style: TextStyle(color: added > 0 ? pixelGold : pixelText),
+                ),
+              ),
+              const SizedBox(width: 12),
+              _button('$label 줄이기', Icons.remove, onRemove),
+              const SizedBox(width: 8),
+              _button('$label 올리기', Icons.add, onAdd),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ExcludeSemantics(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: full == 0 ? 0 : (value + added) / full),
+              duration: pop,
+              builder: (_, v, _) => LinearProgressIndicator(
+                value: v,
+                minHeight: 6,
+                color: added > 0 ? pixelGold : pixelDim,
+                backgroundColor: pixelLine,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

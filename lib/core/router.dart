@@ -11,6 +11,7 @@ import '../features/exam/exam_form_screen.dart';
 import '../features/exam/study_screen.dart';
 import '../features/growth/stats_screen.dart';
 import '../features/growth/skills_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/stage/world_map_screen.dart';
 import '../features/wrong_note/wrong_notes_screen.dart';
 
@@ -97,6 +98,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           _tab('/study', const StudyScreen()),
           _tab('/battle', const WorldMapScreen()),
           _tab('/character', const CharacterScreen()),
+          _tab('/settings', const SettingsScreen()),
         ],
       ),
     ],
@@ -125,6 +127,7 @@ class _TabShell extends StatelessWidget {
           NavigationDestination(icon: Icon(Icons.menu_book), label: '학습'),
           NavigationDestination(icon: Icon(Icons.shield), label: '전투'),
           NavigationDestination(icon: Icon(Icons.person), label: '캐릭터'),
+          NavigationDestination(icon: Icon(Icons.settings), label: '설정'),
         ],
       ),
     );

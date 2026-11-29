@@ -13,6 +13,9 @@ import '../battle/battle_engine.dart';
 
 const worldNames = {1: '초원', 2: '동굴', 3: '폐허'};
 
+/// Each world's battle backdrop (0 is the D-day boss's).
+const worldBackdrops = {0: 'ruins', 1: 'meadow', 2: 'cave', 3: 'ruins'};
+
 /// A monsters/{mid} document. [image] names its sheet in assets/fx.
 class Monster {
   const Monster({

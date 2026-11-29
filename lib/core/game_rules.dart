@@ -17,6 +17,9 @@ abstract final class GameRules {
 
   static const expPerCorrect = 10;
   static const expPerSkill = 20;
+
+  /// Opening the explanation after a right answer.
+  static const expPerExplanation = 5;
   static const statPointsPerLevel = 3;
   static const skillPointsPerLevel = 1;
 

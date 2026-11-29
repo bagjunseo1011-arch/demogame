@@ -102,6 +102,42 @@ void main() {
     });
   });
 
+  group('복습 보기 순서', () {
+    test('다시 나온 오답은 정답 위치가 바뀌고 보기는 하나도 빠지지 않는다', () {
+      for (var answer = 0; answer < 4; answer++) {
+        final question = Question.fromMap('q', {
+          'examType': 'toeic',
+          'category': 'grammar',
+          'question': 'Q',
+          'choices': ['a', 'b', 'c', 'd'],
+          'answer': answer,
+          'explanation': 'E',
+        });
+        for (var seed = 0; seed < 50; seed++) {
+          final order = reviewOrder(question, Random(seed));
+          expect(order.toSet(), {0, 1, 2, 3});
+          expect(order.indexOf(answer), isNot(answer));
+        }
+      }
+    });
+  });
+
+  group('과목별 정답률', () {
+    test('전투 기록의 답을 과목마다 맞힌 수와 푼 수로 센다', () {
+      final t = tallyAnswers([
+        {'category': 'grammar', 'correct': true},
+        {'category': 'grammar', 'correct': false},
+        {'category': 'engineer', 'correct': true},
+        {'category': 'subject-from-v1', 'correct': true},
+        {'correct': true},
+      ]);
+      expect(t[QuizCategory.grammar], (right: 1, asked: 2));
+      expect(t[QuizCategory.engineer], (right: 1, asked: 1));
+      expect(t.containsKey(QuizCategory.vocab), isFalse);
+      expect(t.length, 2);
+    });
+  });
+
   group('출제', () {
     final mixed = [
       for (var i = 0; i < 6; i++) q('easy$i', difficulty: 1 + i % 2),
