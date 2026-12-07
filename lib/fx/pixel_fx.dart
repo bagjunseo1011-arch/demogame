@@ -10,6 +10,15 @@ double artScale(BuildContext context, double width, int artWidth) {
   return n / dpr;
 }
 
+/// Largest whole-pixel scale for art [artHeight] tall in [height], kept in [lo]..[hi].
+double fitArtHeight(
+  double height,
+  int artHeight,
+  double dpr,
+  double lo,
+  double hi,
+) => ((height * dpr / artHeight).floor() / dpr).clamp(lo, hi);
+
 /// Calls [onTick] with seconds elapsed since the last frame.
 mixin FrameTicker<T extends StatefulWidget>
     on State<T>, SingleTickerProviderStateMixin<T> {

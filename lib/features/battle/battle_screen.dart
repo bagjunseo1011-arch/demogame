@@ -131,6 +131,11 @@ class _BattleState extends ConsumerState<_Battle>
   /// Bumped every frame for the stage painter alone.
   final _frame = ValueNotifier(0);
 
+  /// Height the bars and the question took at the last layout; the stage
+  /// gets the rest. Null until measured, and then the stage stays small.
+  final _barsKey = GlobalKey(), _questionKey = GlobalKey();
+  double? _questionRoom;
+
   Map<String, PixelSheet>? _sheets;
 
   /// The hero's own animation; idle when null.
@@ -638,7 +643,9 @@ class _BattleState extends ConsumerState<_Battle>
         body: LayoutBuilder(
           builder: (context, box) {
             // The stage gives way to the controls on short screens, and
-            // shrinks while a question is up so the question has the room.
+            // while a question is up it shrinks only as far as the question
+            // needs (never below the old 55% width), so tall phones keep a
+            // big stage and short ones scroll as before.
             final full = min(
               artScale(context, box.maxWidth, GameRules.stageWidth),
               artScale(
@@ -649,16 +656,24 @@ class _BattleState extends ConsumerState<_Battle>
                 GameRules.stageWidth,
               ),
             );
-            final scale = _asking == null
-                ? full
-                : min(
-                    full,
-                    artScale(
-                      context,
-                      box.maxWidth * 0.55,
-                      GameRules.stageWidth,
-                    ),
-                  );
+            var scale = full;
+            if (_asking != null) {
+              final small = min(
+                full,
+                artScale(context, box.maxWidth * 0.55, GameRules.stageWidth),
+              );
+              scale = switch (_questionRoom) {
+                final room? => fitArtHeight(
+                  box.maxHeight - room,
+                  GameRules.stageHeight,
+                  MediaQuery.devicePixelRatioOf(context),
+                  small,
+                  full,
+                ),
+                null => small,
+              };
+              WidgetsBinding.instance.addPostFrameCallback(_measureQuestion);
+            }
             final levelUp =
                 _banner != null &&
                 !_celebrated &&
@@ -668,6 +683,7 @@ class _BattleState extends ConsumerState<_Battle>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
+                  key: _barsKey,
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                   child: _HpBars(setup: _setup, state: state),
                 ),
@@ -693,7 +709,23 @@ class _BattleState extends ConsumerState<_Battle>
                   Expanded(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      child: SafeArea(top: false, child: _quiz()),
+                      // the panel rebuilds alone when the explanation opens
+                      child:
+                          NotificationListener<SizeChangedLayoutNotification>(
+                            onNotification: (_) {
+                              WidgetsBinding.instance.addPostFrameCallback(
+                                _measureQuestion,
+                              );
+                              return true;
+                            },
+                            child: SizeChangedLayoutNotifier(
+                              child: SafeArea(
+                                key: _questionKey,
+                                top: false,
+                                child: _quiz(),
+                              ),
+                            ),
+                          ),
                     ),
                   )
                 else if (over) ...[
@@ -893,6 +925,19 @@ class _BattleState extends ConsumerState<_Battle>
           ),
       ],
     );
+  }
+
+  /// Re-reads the question's height after layout; it grows when the
+  /// explanation opens, and then the stage steps down to make room.
+  void _measureQuestion(Duration _) {
+    if (!mounted || _asking == null) return;
+    final bars = _barsKey.currentContext?.size?.height;
+    final question = _questionKey.currentContext?.size?.height;
+    if (bars == null || question == null) return;
+    final room = bars + question + 28; // the question's scroll padding
+    if (_questionRoom == null || (room - _questionRoom!).abs() > 0.5) {
+      setState(() => _questionRoom = room);
+    }
   }
 
   Widget _quiz() {
