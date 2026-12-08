@@ -596,7 +596,7 @@
     "examType": "toeic",
     "category": "vocab",
     "difficulty": 2,
-    "question": "The museum is ------- from the subway station by a short walk.",
+    "question": "The museum is easily ------- from the subway station.",
     "choices": [
       "accessible",
       "sensitive",
@@ -860,7 +860,7 @@
       "우연적 응집도"
     ],
     "answer": 0,
-    "explanation": "모듈의 요소가 하나의 기능만 수행하는 기능적 응집도가 가장 강합니다.",
+    "explanation": "응집도가 강할수록 모듈 독립성이 높습니다. 모듈의 요소가 하나의 기능만 수행하는 기능적 응집도가 가장 강합니다.",
     "source": "자체 제작"
   },
   {
@@ -1308,7 +1308,7 @@
       "ud"
     ],
     "answer": 2,
-    "explanation": "슬라이스는 시작 인덱스를 포함하고 끝 인덱스를 제외하므로 1, 2번 문자입니다.",
+    "explanation": "슬라이스는 시작 인덱스를 포함하고 끝 인덱스를 제외하므로 인덱스 1, 2인 t와 u입니다.",
     "source": "자체 제작"
   },
   {
@@ -1516,7 +1516,7 @@
       "피싱"
     ],
     "answer": 0,
-    "explanation": "입력값 검증과 바인딩 변수로 SQL 인젝션을 막습니다.",
+    "explanation": "SQL 인젝션은 입력 칸에 SQL 문을 넣어 데이터베이스를 조작하는 공격입니다. 입력값 검증과 바인딩 변수로 막습니다.",
     "source": "자체 제작"
   },
   {
@@ -1532,7 +1532,7 @@
       "스니핑"
     ],
     "answer": 1,
-    "explanation": "XSS는 출력 값을 이스케이프해 막습니다.",
+    "explanation": "XSS는 심어 둔 스크립트가 다른 사용자의 브라우저에서 실행되는 공격으로, 출력 값을 이스케이프해 막습니다. CSRF는 사용자가 모르게 요청을 보내게 하는 공격입니다.",
     "source": "자체 제작"
   },
   {
