@@ -17,8 +17,9 @@ ui-debug.log
 dart_defines.json
 *firebase-adminsdk*.json
 
-# Deck build
-deck/node_modules/
+# Deck build and planning docs (local only)
+deck/
+docs/
 
 # Claude Code
 .claude/
