@@ -19,3 +19,7 @@ dart_defines.json
 
 # Deck build
 deck/node_modules/
+
+# Claude Code
+CLAUDE.md
+CLAUDE.local.md
