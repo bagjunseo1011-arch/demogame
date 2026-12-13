@@ -17,9 +17,10 @@ ui-debug.log
 dart_defines.json
 *firebase-adminsdk*.json
 
-# Deck build and planning docs (local only)
+# Deck build and docs the report does not cite (local only)
 deck/
-docs/
+docs/ASSET_MAP.md
+docs/FEATURE_SPEC.md
 
 # Claude Code
 .claude/
